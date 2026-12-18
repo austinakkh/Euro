@@ -49,3 +49,21 @@ src-tauri/target/
 
 # Logs
 *.log
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database backups
+/backups/
+*.dump
+*.backup
+*.mdf
+*.ldf
+
+# Temporary mock data
+/src/data/mock/*.json
+
+/database/seeds/*.csv
+/src/data/mock/*.json
