@@ -392,3 +392,193 @@
   width: 18px;
   height: 18px;
 }
+
+/* Team CRUD dialogs */
+
+.team-dialog {
+  width: 460px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  margin: auto;
+  padding: 0;
+
+  background: #ffffff;
+  color: #243447;
+
+  border: 1px solid #92b8d5;
+  border-radius: 4px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  overflow: auto;
+}
+
+.team-dialog::backdrop {
+  background: rgba(20, 35, 50, 0.35);
+}
+
+.team-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 7px 12px;
+
+  background: #dcecf8;
+  border-bottom: 1px solid var(--border);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.team-dialog-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  color: #243447;
+
+  cursor: pointer;
+}
+
+.team-dialog-header button:hover {
+  background: #c5e1f3;
+}
+
+.team-dialog-header button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.team-dialog-body {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+  padding: 20px;
+
+  font-size: 13px;
+}
+
+.team-dialog-field {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.team-dialog-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+
+  padding: 4px 8px;
+
+  background: #ffffff;
+  color: #243447;
+
+  border: 1px solid var(--border);
+  border-radius: 2px;
+
+  font: inherit;
+}
+
+.team-dialog-field input:focus {
+  outline: 1px solid var(--primary);
+  border-color: var(--primary);
+}
+
+.team-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 6px;
+  padding: 8px 12px;
+
+  background: #edf5fc;
+  border-top: 1px solid var(--border);
+}
+
+.team-dialog-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+  min-width: 85px;
+  min-height: 30px;
+  padding: 4px 12px;
+
+  background: #ffffff;
+  color: #243447;
+
+  border: 1px solid var(--border);
+  border-radius: 2px;
+
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.team-dialog-actions button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.team-dialog-actions button:hover:not(:disabled) {
+  background: #d1e7f6;
+}
+
+.team-dialog-actions button.team-save-button {
+  background: #2878b5;
+  border-color: #2878b5;
+  color: #ffffff;
+}
+
+.team-dialog-actions button.team-save-button:hover:not(:disabled) {
+  background: #21679d;
+}
+
+.team-dialog-actions button.team-delete-button {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.team-dialog-actions button.team-delete-button:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.team-dialog-error {
+  padding: 8px 10px;
+
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+.team-delete-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 12px;
+
+  background: #f4f8fc;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 420px) {
+  .team-dialog-field {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

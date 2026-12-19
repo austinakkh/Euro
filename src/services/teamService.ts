@@ -1,8 +1,9 @@
-
 import type { Team } from "../types/team";
 import teamData from "../data/mock/team.json";
+import teamAndLeagueData from "../data/mock/teamAndLeague.json";
 
 const STORAGE_KEY = "euro_mock_teams";
+const ID_KEY = "euro_mock_team_last_id";
 
 function getAll(): Team[] {
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -21,20 +22,43 @@ function saveAll(teams: Team[]): void {
   );
 }
 
+function validate(
+  data: Omit<Team, "id">
+): Omit<Team, "id"> {
+  const cleaned = {
+    englishName: data.englishName.trim(),
+    myanmarName: data.myanmarName.trim(),
+    netName: data.netName.trim(),
+  };
+
+  if (!cleaned.englishName) {
+    throw new Error("English Name is required.");
+  }
+
+  if (!cleaned.myanmarName) {
+    throw new Error("Myanmar Name is required.");
+  }
+
+  return cleaned;
+}
+
 function create(data: Omit<Team, "id">): Team {
   const teams = getAll();
+  const cleaned = validate(data);
 
   const nextId =
-    teams.reduce(
-      (max, team) => Math.max(max, team.id),
-      0
+    Math.max(
+      Number(localStorage.getItem(ID_KEY) || 0),
+      ...teamData.map((team) => team.id),
+      ...teams.map((team) => team.id)
     ) + 1;
 
   const newTeam: Team = {
-    ...data,
+    ...cleaned,
     id: nextId,
   };
 
+  localStorage.setItem(ID_KEY, String(nextId));
   saveAll([...teams, newTeam]);
 
   return newTeam;
@@ -47,25 +71,45 @@ function update(updatedTeam: Team): Team {
     throw new Error("Team not found.");
   }
 
+  const cleanedTeam: Team = {
+    ...validate(updatedTeam),
+    id: updatedTeam.id,
+  };
+
   saveAll(
     teams.map((team) =>
-      team.id === updatedTeam.id
-        ? updatedTeam
+      team.id === cleanedTeam.id
+        ? cleanedTeam
         : team
     )
   );
 
-  return updatedTeam;
+  return cleanedTeam;
 }
 
 function remove(id: number): void {
-  saveAll(
-    getAll().filter((team) => team.id !== id)
+  const teams = getAll();
+
+  if (!teams.some((team) => team.id === id)) {
+    throw new Error("Team not found.");
+  }
+
+  const hasLeague = teamAndLeagueData.some(
+    (item) => item.teamId === id
   );
+
+  if (hasLeague) {
+    throw new Error(
+      "ဤအသင်းသည် လိဂ်တစ်ခုတွင် ပါဝင်နေသောကြောင့် ဖျက်၍မရပါ။"
+    );
+  }
+
+  saveAll(teams.filter((team) => team.id !== id));
 }
 
 function reset(): void {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ID_KEY);
 }
 
 export const teamService = {

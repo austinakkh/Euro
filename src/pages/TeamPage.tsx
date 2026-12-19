@@ -1,12 +1,15 @@
-
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
+import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
+
 import {
   RefreshCw,
   PlusCircle,
   Pencil,
   Trash2,
   LogOut,
+  Save,
+  X,
 } from "lucide-react";
 
 import { teamService } from "../services/teamService";
@@ -14,6 +17,14 @@ import type { Team, TeamSortOrder } from "../types/team";
 import "../styles/team.css";
 
 const PAGE_SIZE = 100;
+
+const EMPTY_FORM = {
+  englishName: "",
+  myanmarName: "",
+  netName: "",
+};
+
+type DialogMode = "new" | "edit" | "delete" | null;
 
 export default function TeamPage() {
   const navigate = useNavigate();
@@ -24,6 +35,7 @@ export default function TeamPage() {
 
   const [englishSearch, setEnglishSearch] = useState("");
   const [myanmarSearch, setMyanmarSearch] = useState("");
+
   const [sortOrder, setSortOrder] =
     useState<TeamSortOrder>("english");
 
@@ -31,6 +43,18 @@ export default function TeamPage() {
     useState<number | null>(null);
 
   const [page, setPage] = useState(1);
+
+  const [dialogMode, setDialogMode] =
+    useState<DialogMode>(null);
+
+  const [form, setForm] = useState({ ...EMPTY_FORM });
+  const [error, setError] = useState("");
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const selectedTeam = teams.find(
+    (team) => team.id === selectedId
+  );
 
   const filteredTeams = useMemo(() => {
     const english = englishSearch.trim().toLowerCase();
@@ -61,10 +85,119 @@ export default function TeamPage() {
     currentPage * PAGE_SIZE
   );
 
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!dialog) return;
+
+    if (dialogMode && !dialog.open) {
+      dialog.showModal();
+    } else if (!dialogMode && dialog.open) {
+      dialog.close();
+    }
+  }, [dialogMode]);
+
   function refresh() {
     setTeams(teamService.getAll());
     setSelectedId(null);
     setPage(1);
+  }
+
+  function openNew() {
+    setForm({ ...EMPTY_FORM });
+    setError("");
+    setDialogMode("new");
+  }
+
+  function openEdit(team: Team) {
+    setSelectedId(team.id);
+
+    setForm({
+      englishName: team.englishName,
+      myanmarName: team.myanmarName,
+      netName: team.netName,
+    });
+
+    setError("");
+    setDialogMode("edit");
+  }
+
+  function openDelete() {
+    if (!selectedTeam) return;
+
+    setError("");
+    setDialogMode("delete");
+  }
+
+  function closeDialog() {
+    setDialogMode(null);
+    setError("");
+    setForm({ ...EMPTY_FORM });
+  }
+
+  function saveTeam(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+
+    try {
+      let savedTeam: Team;
+
+      if (dialogMode === "new") {
+        savedTeam = teamService.create(form);
+      } else if (dialogMode === "edit" && selectedTeam) {
+        savedTeam = teamService.update({
+          ...form,
+          id: selectedTeam.id,
+        });
+      } else {
+        return;
+      }
+
+      const updatedTeams = teamService.getAll();
+
+      const sortedTeams = [...updatedTeams].sort((a, b) =>
+        sortOrder === "english"
+          ? a.englishName.localeCompare(b.englishName, "en")
+          : a.myanmarName.localeCompare(b.myanmarName, "my")
+      );
+
+      const index = sortedTeams.findIndex(
+        (team) => team.id === savedTeam.id
+      );
+
+      setTeams(updatedTeams);
+      setEnglishSearch("");
+      setMyanmarSearch("");
+      setSelectedId(savedTeam.id);
+      setPage(Math.floor(index / PAGE_SIZE) + 1);
+
+      closeDialog();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to save team."
+      );
+    }
+  }
+
+  function deleteTeam() {
+    if (!selectedTeam) return;
+
+    try {
+      teamService.remove(selectedTeam.id);
+
+      setTeams(teamService.getAll());
+      setSelectedId(null);
+
+      closeDialog();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to delete team."
+      );
+    }
   }
 
   return (
@@ -76,6 +209,7 @@ export default function TeamPage() {
       <div className="team-filters">
         <label className="team-search-field">
           <span>English Name</span>
+
           <input
             value={englishSearch}
             onChange={(event) => {
@@ -88,6 +222,7 @@ export default function TeamPage() {
 
         <label className="team-search-field">
           <span>Myanmar Name</span>
+
           <input
             value={myanmarSearch}
             onChange={(event) => {
@@ -159,10 +294,12 @@ export default function TeamPage() {
                     : ""
                 }
                 onClick={() => setSelectedId(team.id)}
+                onDoubleClick={() => openEdit(team)}
               >
                 <td>
                   {(currentPage - 1) * PAGE_SIZE + index + 1}
                 </td>
+
                 <td>{team.englishName}</td>
                 <td>{team.myanmarName}</td>
                 <td>{team.netName}</td>
@@ -218,17 +355,25 @@ export default function TeamPage() {
           <span>Refresh</span>
         </button>
 
-        <button disabled title="Coming next">
+        <button onClick={openNew}>
           <PlusCircle />
           <span>New</span>
         </button>
 
-        <button disabled title="Coming next">
+        <button
+          disabled={!selectedTeam}
+          onClick={() => {
+            if (selectedTeam) openEdit(selectedTeam);
+          }}
+        >
           <Pencil />
           <span>Edit</span>
         </button>
 
-        <button disabled title="Coming next">
+        <button
+          disabled={!selectedTeam}
+          onClick={openDelete}
+        >
           <Trash2 />
           <span>Delete</span>
         </button>
@@ -238,6 +383,157 @@ export default function TeamPage() {
           <span>Exit</span>
         </button>
       </footer>
+
+      <dialog
+        ref={dialogRef}
+        className="team-dialog"
+        aria-labelledby="team-dialog-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeDialog();
+        }}
+      >
+        {dialogMode && (
+          <>
+            <div className="team-dialog-header">
+              <span id="team-dialog-title">
+                {dialogMode === "new" && "New Team"}
+                {dialogMode === "edit" && "Edit Team"}
+                {dialogMode === "delete" && "Delete Team"}
+              </span>
+
+              <button
+                type="button"
+                aria-label="Close dialog"
+                onClick={closeDialog}
+              >
+                <X />
+              </button>
+            </div>
+
+            {dialogMode === "delete" ? (
+              <>
+                <div className="team-dialog-body">
+                  <p>Are you sure you want to delete this team?</p>
+
+                  <div className="team-delete-info">
+                    <strong>
+                      {selectedTeam?.englishName}
+                    </strong>
+
+                    <span>
+                      {selectedTeam?.myanmarName}
+                    </span>
+                  </div>
+
+                  {error && (
+                    <div className="team-dialog-error" role="alert">
+                      {error}
+                    </div>
+                  )}
+                </div>
+
+                <div className="team-dialog-actions">
+                  <button
+                    type="button"
+                    onClick={closeDialog}
+                    autoFocus
+                  >
+                    <X />
+                    Cancel
+                  </button>
+
+                  <button
+                    type="button"
+                    className="team-delete-button"
+                    onClick={deleteTeam}
+                  >
+                    <Trash2 />
+                    Delete
+                  </button>
+                </div>
+              </>
+            ) : (
+              <form onSubmit={saveTeam}>
+                <div className="team-dialog-body">
+                  <label className="team-dialog-field">
+                    <span>English Name *</span>
+
+                    <input
+                      required
+                      autoFocus
+                      value={form.englishName}
+                      onChange={(event) =>
+                        setForm({
+                          ...form,
+                          englishName: event.target.value,
+                        })
+                      }
+                    />
+                  </label>
+
+                  <label className="team-dialog-field">
+                    <span>Myanmar Name *</span>
+
+                    <input
+                      required
+                      value={form.myanmarName}
+                      onChange={(event) =>
+                        setForm({
+                          ...form,
+                          myanmarName: event.target.value,
+                        })
+                      }
+                    />
+                  </label>
+
+                  <label className="team-dialog-field">
+                    <span>Net Name</span>
+
+                    <input
+                      value={form.netName}
+                      onChange={(event) =>
+                        setForm({
+                          ...form,
+                          netName: event.target.value,
+                        })
+                      }
+                    />
+                  </label>
+
+                  {error && (
+                    <div className="team-dialog-error" role="alert">
+                      {error}
+                    </div>
+                  )}
+                </div>
+
+                <div className="team-dialog-actions">
+                  <button
+                    type="button"
+                    onClick={closeDialog}
+                  >
+                    <X />
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="team-save-button"
+                    disabled={
+                      !form.englishName.trim() ||
+                      !form.myanmarName.trim()
+                    }
+                  >
+                    <Save />
+                    Save
+                  </button>
+                </div>
+              </form>
+            )}
+          </>
+        )}
+      </dialog>
     </section>
   );
 }
