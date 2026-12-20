@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { scheduleService } from "../../services/scheduleService";
 
 import {
     BadgeDollarSign,
@@ -265,18 +267,67 @@ function RibbonGroupView({ items }: { items: RibbonGroup }) {
   );
 }
 
-export default function Ribbon() {
+type RibbonProps = {
+  scheduleDate: string;
+  setScheduleDate: (date: string) => void;
+};
+
+export default function Ribbon({
+  scheduleDate,
+  setScheduleDate,
+}: RibbonProps) {
   const [activeTab, setActiveTab] = useState<RibbonTab>("Home");
 
-  const [scheduleDate, setScheduleDate] = useState(() => {
-    const now = new Date();
+  const [schedules, setSchedules] = useState(
+  () => scheduleService.getAll()
+);
 
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
+const [newScheduleDate, setNewScheduleDate] = useState("");
+const [scheduleDialogOpen, setScheduleDialogOpen] = useState(false);
+const [scheduleError, setScheduleError] = useState("");
 
-    return `${year}-${month}-${day}`;
-  });
+const scheduleDialogRef = useRef<HTMLDialogElement>(null);
+
+useEffect(() => {
+  const dialog = scheduleDialogRef.current;
+
+  if (!dialog) return;
+
+  if (scheduleDialogOpen && !dialog.open) {
+    dialog.showModal();
+  } else if (!scheduleDialogOpen && dialog.open) {
+    dialog.close();
+  }
+}, [scheduleDialogOpen]);
+
+function openScheduleDialog() {
+  const now = new Date();
+
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  setNewScheduleDate(`${year}-${month}-${day}`);
+  setScheduleError("");
+  setScheduleDialogOpen(true);
+}
+
+function saveSchedule() {
+  try {
+    const created = scheduleService.create(newScheduleDate);
+
+    setSchedules(scheduleService.getAll());
+    setScheduleDate(created.date);
+    setScheduleDialogOpen(false);
+    setScheduleError("");
+  } catch (error) {
+    setScheduleError(
+      error instanceof Error
+        ? error.message
+        : "Unable to create schedule."
+    );
+  }
+}
 
   const [unitPrice, setUnitPrice] = useState("100");
 
@@ -305,25 +356,41 @@ export default function Ribbon() {
         {activeTab === "Home" ? (
           <>
             <div className="ribbon-group">
-              <RibbonButton
-                item={{
-                  label: "အပတ်စဉ်သစ်",
-                  path: "/schedules/new",
-                  icon: FolderPlus,
-                }}
-              />
+              <button
+  type="button"
+  className="ribbon-button"
+  onClick={openScheduleDialog}
+>
+  <FolderPlus size={32} strokeWidth={1.8} />
+
+  <span className="ribbon-label">
+    အပတ်စဉ်သစ်
+  </span>
+</button>
             </div>
 
             <div className="ribbon-group ribbon-fields">
               <div className="ribbon-field">
                 <label htmlFor="schedule-date">အပတ်စဉ်</label>
 
-                <input
-                  id="schedule-date"
-                  type="date"
-                  value={scheduleDate}
-                  onChange={(event) => setScheduleDate(event.target.value)}
-                />
+                <select
+  id="schedule-date"
+  value={scheduleDate}
+  onChange={(event) => setScheduleDate(event.target.value)}
+>
+  {schedules.length === 0 && (
+    <option value=""></option>
+  )}
+
+  {schedules.map((schedule) => (
+    <option
+      key={schedule.date}
+      value={schedule.date}
+    >
+      {schedule.date.split("-").reverse().join("/")}
+    </option>
+  ))}
+</select>
               </div>
 
               <div className="ribbon-field">
@@ -350,6 +417,64 @@ export default function Ribbon() {
           ))
         )}
       </div>
+      <dialog
+  ref={scheduleDialogRef}
+  className="schedule-dialog"
+  onCancel={(event) => {
+    event.preventDefault();
+    setScheduleDialogOpen(false);
+  }}
+>
+  <div className="schedule-dialog-header">
+    အပတ်စဉ်သစ်
+  </div>
+
+  <form
+    onSubmit={(event) => {
+      event.preventDefault();
+      saveSchedule();
+    }}
+  >
+    <div className="schedule-dialog-body">
+      <label htmlFor="new-schedule-date">
+        အပတ်စဉ်
+      </label>
+
+      <input
+        id="new-schedule-date"
+        type="date"
+        required
+        value={newScheduleDate}
+        onChange={(event) => {
+          setNewScheduleDate(event.target.value);
+          setScheduleError("");
+        }}
+      />
+
+      {scheduleError && (
+        <div className="schedule-error" role="alert">
+          {scheduleError}
+        </div>
+      )}
+    </div>
+
+    <div className="schedule-dialog-actions">
+      <button
+        type="button"
+        onClick={() => setScheduleDialogOpen(false)}
+      >
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        className="schedule-save-button"
+      >
+        Save
+      </button>
+    </div>
+  </form>
+</dialog>
     </nav>
   );
 }

@@ -1,6 +1,6 @@
 import type { Team } from "../types/team";
 import teamData from "../data/mock/team.json";
-import teamAndLeagueData from "../data/mock/teamAndLeague.json";
+import { teamAndLeagueService } from "./teamAndLeagueService";
 
 const STORAGE_KEY = "euro_mock_teams";
 const ID_KEY = "euro_mock_team_last_id";
@@ -87,24 +87,28 @@ function update(updatedTeam: Team): Team {
   return cleanedTeam;
 }
 
-function remove(id: number): void {
+function remove(id: number, force = false): void {
   const teams = getAll();
 
   if (!teams.some((team) => team.id === id)) {
     throw new Error("Team not found.");
   }
 
-  const hasLeague = teamAndLeagueData.some(
-    (item) => item.teamId === id
-  );
+  const hasLeague = teamAndLeagueService.hasTeam(id);
 
-  if (hasLeague) {
+  if (hasLeague && !force) {
     throw new Error(
-      "ဤအသင်းသည် လိဂ်တစ်ခုတွင် ပါဝင်နေသောကြောင့် ဖျက်၍မရပါ။"
+      "ဤအသင်းသည် လိဂ်တစ်ခုတွင် ပါဝင်နေပါသည်။ ဆက်လက်ဖျက်ပါက သက်ဆိုင်ရာ လိဂ်ချိတ်ဆက်မှုများပါ ဖျက်သွားမည်ဖြစ်ပါသည်။"
     );
   }
 
-  saveAll(teams.filter((team) => team.id !== id));
+  if (hasLeague && force) {
+    teamAndLeagueService.removeByTeam(id);
+  }
+
+  saveAll(
+    teams.filter((team) => team.id !== id)
+  );
 }
 
 function reset(): void {

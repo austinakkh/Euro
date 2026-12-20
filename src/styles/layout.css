@@ -410,3 +410,117 @@
 .ribbon-button[href="#/settings/money"] > svg {
   color: #65a30d;
 }
+
+/* Schedule dropdown */
+
+.ribbon-field select {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+
+  padding: 3px 6px;
+
+  background: #ffffff;
+  border: 1px solid #a8c4d8;
+  border-radius: 3px;
+
+  color: #243447;
+  font-size: 13px;
+}
+
+.ribbon button.ribbon-button {
+  font-family: inherit;
+}
+
+/* New Schedule Dialog */
+
+.schedule-dialog {
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  margin: auto;
+  padding: 0;
+
+  background: #ffffff;
+  color: #243447;
+
+  border: 1px solid #92b8d5;
+  border-radius: 4px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.schedule-dialog::backdrop {
+  background: rgba(20, 35, 50, 0.35);
+}
+
+.schedule-dialog-header {
+  padding: 10px 14px;
+
+  background: #dcecf8;
+  border-bottom: 1px solid #b8c9d8;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.schedule-dialog-body {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+  padding: 20px;
+}
+
+.schedule-dialog-body input {
+  height: 32px;
+  padding: 4px 8px;
+
+  background: #ffffff;
+  color: #243447;
+
+  border: 1px solid #a8c4d8;
+  border-radius: 2px;
+
+  font: inherit;
+}
+
+.schedule-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 6px;
+  padding: 10px;
+
+  background: #edf5fc;
+  border-top: 1px solid #b8c9d8;
+}
+
+.schedule-dialog-actions button {
+  min-width: 85px;
+  min-height: 30px;
+  padding: 4px 12px;
+
+  background: #ffffff;
+  color: #243447;
+
+  border: 1px solid #b8c9d8;
+  border-radius: 2px;
+
+  cursor: pointer;
+}
+
+.schedule-dialog-actions .schedule-save-button {
+  background: #2878b5;
+  border-color: #2878b5;
+  color: #ffffff;
+}
+
+.schedule-error {
+  padding: 8px;
+
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+
+  color: #b91c1c;
+  font-size: 12px;
+}

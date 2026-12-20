@@ -1,0 +1,296 @@
+/* ========================================
+   MATCH PAGE
+======================================== */
+
+.match-page {
+  display: flex;
+  flex-direction: column;
+
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 4px;
+  box-sizing: border-box;
+
+  background: #edf5fc;
+  border: 1px solid #a0c5e8;
+
+  color: #243447;
+  overflow: hidden;
+}
+
+.match-page * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   MATCH TABLE
+======================================== */
+
+.match-table-wrapper {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  background: #ffffff;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.match-table {
+  width: 100%;
+  min-width: 950px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  font-size: 14px;
+}
+
+.match-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
+  height: 30px;
+  padding: 4px 8px;
+
+  background: #c8e0f2;
+  color: #243447;
+
+  border-right: 1px solid #a0c5e8;
+  border-bottom: 1px solid #a0c5e8;
+
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.match-table td {
+  height: 30px;
+  padding: 3px 8px;
+
+  border-right: 1px solid #d7e5f0;
+  border-bottom: 1px solid #d7e5f0;
+
+  text-align: center;
+  white-space: nowrap;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  cursor: pointer;
+}
+
+.match-table tbody tr:nth-child(even) {
+  background: #f5f9fc;
+}
+
+.match-table tbody tr:hover {
+  background: #e4f1fa;
+}
+
+/* Row indicator */
+
+.match-row-indicator {
+  background: #dcecf8;
+  color: #243447;
+  padding: 0 !important;
+}
+
+/* Team colors */
+
+.match-home-team {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.match-away-team {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+/* HDP and O/U */
+
+.match-hdp {
+  background: #ffd4d4;
+  color: #243447;
+  font-weight: 600;
+}
+
+.match-ou {
+  background: #fff4c2;
+  color: #243447;
+  font-weight: 600;
+}
+
+/* Selected row */
+
+.match-table tbody tr.match-row-selected td {
+  background: #2878b5;
+  color: #ffffff;
+}
+
+.match-table tbody tr.match-row-selected .match-hdp {
+  background: #ffd4d4;
+  color: #243447;
+}
+
+/* End and Close checkboxes */
+
+.match-table input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+
+  margin: 0;
+  vertical-align: middle;
+
+  accent-color: #2878b5;
+}
+
+/* ========================================
+   BOTTOM TOOLBAR
+======================================== */
+
+.match-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  min-height: 58px;
+  padding: 6px 8px;
+  gap: 12px;
+
+  background: #edf5fc;
+  border-top: 1px solid #a0c5e8;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: thin;
+}
+
+.match-status-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.match-main-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+.match-action-button {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  height: 42px;
+  padding: 5px 10px;
+  gap: 6px;
+
+  background: #dcecf8;
+  border: 1px solid #a0c5e8;
+  border-radius: 3px;
+
+  color: #243447;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.match-action-button span {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.match-action-button svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+
+.match-action-button:hover:not(:disabled) {
+  background: #c5e1f3;
+  border-color: #2878b5;
+}
+
+.match-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* ========================================
+   ICON COLORS
+======================================== */
+
+.match-icon-blue {
+  color: #007fa8;
+}
+
+.match-icon-green {
+  color: #16a34a;
+}
+
+.match-icon-red {
+  color: #dc2626;
+}
+
+.match-icon-yellow {
+  color: #b8860b;
+}
+
+/* Inline cell editor */
+
+.match-inline-input {
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+
+  margin: 0;
+  padding: 0 4px;
+
+  background: #ffffff;
+  color: #243447;
+
+  border: 1px solid #2878b5;
+  border-radius: 0;
+  outline: none;
+
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
+
+.match-hdp,
+.match-ou {
+  cursor: text !important;
+}

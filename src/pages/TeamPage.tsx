@@ -15,6 +15,7 @@ import {
 import { teamService } from "../services/teamService";
 import type { Team, TeamSortOrder } from "../types/team";
 import "../styles/team.css";
+import { teamAndLeagueService } from "../services/teamAndLeagueService";
 
 const PAGE_SIZE = 100;
 
@@ -29,32 +30,26 @@ type DialogMode = "new" | "edit" | "delete" | null;
 export default function TeamPage() {
   const navigate = useNavigate();
 
-  const [teams, setTeams] = useState<Team[]>(
-    () => teamService.getAll()
-  );
+  const [teams, setTeams] = useState<Team[]>(() => teamService.getAll());
 
   const [englishSearch, setEnglishSearch] = useState("");
   const [myanmarSearch, setMyanmarSearch] = useState("");
 
-  const [sortOrder, setSortOrder] =
-    useState<TeamSortOrder>("english");
+  const [sortOrder, setSortOrder] = useState<TeamSortOrder>("english");
 
-  const [selectedId, setSelectedId] =
-    useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const [page, setPage] = useState(1);
 
-  const [dialogMode, setDialogMode] =
-    useState<DialogMode>(null);
+  const [dialogMode, setDialogMode] = useState<DialogMode>(null);
 
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [error, setError] = useState("");
+  const [forceDelete, setForceDelete] = useState(false);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const selectedTeam = teams.find(
-    (team) => team.id === selectedId
-  );
+  const selectedTeam = teams.find((team) => team.id === selectedId);
 
   const filteredTeams = useMemo(() => {
     const english = englishSearch.trim().toLowerCase();
@@ -64,25 +59,22 @@ export default function TeamPage() {
       .filter(
         (team) =>
           team.englishName.toLowerCase().includes(english) &&
-          team.myanmarName.includes(myanmar)
+          team.myanmarName.includes(myanmar),
       )
       .sort((a, b) =>
         sortOrder === "english"
           ? a.englishName.localeCompare(b.englishName, "en")
-          : a.myanmarName.localeCompare(b.myanmarName, "my")
+          : a.myanmarName.localeCompare(b.myanmarName, "my"),
       );
   }, [teams, englishSearch, myanmarSearch, sortOrder]);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredTeams.length / PAGE_SIZE)
-  );
+  const totalPages = Math.max(1, Math.ceil(filteredTeams.length / PAGE_SIZE));
 
   const currentPage = Math.min(page, totalPages);
 
   const visibleTeams = filteredTeams.slice(
     (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE
+    currentPage * PAGE_SIZE,
   );
 
   useEffect(() => {
@@ -126,12 +118,14 @@ export default function TeamPage() {
     if (!selectedTeam) return;
 
     setError("");
+    setForceDelete(false);
     setDialogMode("delete");
   }
 
   function closeDialog() {
     setDialogMode(null);
     setError("");
+    setForceDelete(false);
     setForm({ ...EMPTY_FORM });
   }
 
@@ -158,12 +152,10 @@ export default function TeamPage() {
       const sortedTeams = [...updatedTeams].sort((a, b) =>
         sortOrder === "english"
           ? a.englishName.localeCompare(b.englishName, "en")
-          : a.myanmarName.localeCompare(b.myanmarName, "my")
+          : a.myanmarName.localeCompare(b.myanmarName, "my"),
       );
 
-      const index = sortedTeams.findIndex(
-        (team) => team.id === savedTeam.id
-      );
+      const index = sortedTeams.findIndex((team) => team.id === savedTeam.id);
 
       setTeams(updatedTeams);
       setEnglishSearch("");
@@ -173,11 +165,7 @@ export default function TeamPage() {
 
       closeDialog();
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to save team."
-      );
+      setError(err instanceof Error ? err.message : "Unable to save team.");
     }
   }
 
@@ -185,26 +173,29 @@ export default function TeamPage() {
     if (!selectedTeam) return;
 
     try {
-      teamService.remove(selectedTeam.id);
+      if (!forceDelete && teamAndLeagueService.hasTeam(selectedTeam.id)) {
+        setError(
+          "ဤအသင်းသည် လိဂ်တစ်ခုတွင် ပါဝင်နေပါသည်။ ဆက်လက်ဖျက်ပါက သက်ဆိုင်ရာ လိဂ်ချိတ်ဆက်မှုများပါ ဖျက်သွားမည်ဖြစ်ပါသည်။",
+        );
+
+        setForceDelete(true);
+        return;
+      }
+
+      teamService.remove(selectedTeam.id, forceDelete);
 
       setTeams(teamService.getAll());
       setSelectedId(null);
 
       closeDialog();
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to delete team."
-      );
+      setError(err instanceof Error ? err.message : "Unable to delete team.");
     }
   }
 
   return (
     <section className="team-page">
-      <header className="team-header">
-        အသင်းများ
-      </header>
+      <header className="team-header">အသင်းများ</header>
 
       <div className="team-filters">
         <label className="team-search-field">
@@ -288,17 +279,11 @@ export default function TeamPage() {
             {visibleTeams.map((team, index) => (
               <tr
                 key={team.id}
-                className={
-                  selectedId === team.id
-                    ? "team-row-selected"
-                    : ""
-                }
+                className={selectedId === team.id ? "team-row-selected" : ""}
                 onClick={() => setSelectedId(team.id)}
                 onDoubleClick={() => openEdit(team)}
               >
-                <td>
-                  {(currentPage - 1) * PAGE_SIZE + index + 1}
-                </td>
+                <td>{(currentPage - 1) * PAGE_SIZE + index + 1}</td>
 
                 <td>{team.englishName}</td>
                 <td>{team.myanmarName}</td>
@@ -318,9 +303,7 @@ export default function TeamPage() {
       </div>
 
       <div className="team-pagination">
-        <span>
-          Total: {filteredTeams.length.toLocaleString()} teams
-        </span>
+        <span>Total: {filteredTeams.length.toLocaleString()} teams</span>
 
         <div className="team-page-controls">
           <button
@@ -357,7 +340,7 @@ export default function TeamPage() {
 
         <button onClick={openNew}>
           <PlusCircle />
-          <span>New</span>
+          <span>အသစ်</span>
         </button>
 
         <button
@@ -367,20 +350,17 @@ export default function TeamPage() {
           }}
         >
           <Pencil />
-          <span>Edit</span>
+          <span>ပြင်ရန်</span>
         </button>
 
-        <button
-          disabled={!selectedTeam}
-          onClick={openDelete}
-        >
+        <button disabled={!selectedTeam} onClick={openDelete}>
           <Trash2 />
-          <span>Delete</span>
+          <span>ဖျက်ရန်</span>
         </button>
 
         <button onClick={() => navigate("/")}>
           <LogOut />
-          <span>Exit</span>
+          <span>ထွက်ရန်</span>
         </button>
       </footer>
 
@@ -417,13 +397,9 @@ export default function TeamPage() {
                   <p>Are you sure you want to delete this team?</p>
 
                   <div className="team-delete-info">
-                    <strong>
-                      {selectedTeam?.englishName}
-                    </strong>
+                    <strong>{selectedTeam?.englishName}</strong>
 
-                    <span>
-                      {selectedTeam?.myanmarName}
-                    </span>
+                    <span>{selectedTeam?.myanmarName}</span>
                   </div>
 
                   {error && (
@@ -434,11 +410,7 @@ export default function TeamPage() {
                 </div>
 
                 <div className="team-dialog-actions">
-                  <button
-                    type="button"
-                    onClick={closeDialog}
-                    autoFocus
-                  >
+                  <button type="button" onClick={closeDialog} autoFocus>
                     <X />
                     Cancel
                   </button>
@@ -449,7 +421,7 @@ export default function TeamPage() {
                     onClick={deleteTeam}
                   >
                     <Trash2 />
-                    Delete
+                    {forceDelete ? "Delete Anyway" : "Delete"}
                   </button>
                 </div>
               </>
@@ -509,10 +481,7 @@ export default function TeamPage() {
                 </div>
 
                 <div className="team-dialog-actions">
-                  <button
-                    type="button"
-                    onClick={closeDialog}
-                  >
+                  <button type="button" onClick={closeDialog}>
                     <X />
                     Cancel
                   </button>
@@ -521,8 +490,7 @@ export default function TeamPage() {
                     type="submit"
                     className="team-save-button"
                     disabled={
-                      !form.englishName.trim() ||
-                      !form.myanmarName.trim()
+                      !form.englishName.trim() || !form.myanmarName.trim()
                     }
                   >
                     <Save />

@@ -10,6 +10,10 @@ const TeamPage = lazy(() => import("./pages/TeamPage"));
 
 const LeaguePage = lazy(() => import("./pages/LeaguePage"));
 
+const SalesPage = lazy(() => import("./pages/SalesPage"));
+
+const MatchPage = lazy(() => import("./pages/MatchPage"));
+
 const placeholderRoutes = [
   {
     path: "schedules",
@@ -20,16 +24,8 @@ const placeholderRoutes = [
     title: "အပတ်စဉ်သစ်",
   },
   {
-    path: "matches",
-    title: "ပွဲစဉ်များ",
-  },
-  {
     path: "results",
     title: "ဂိုးရလဒ်များ",
-  },
-  {
-    path: "sales",
-    title: "အရောင်း",
   },
   {
     path: "slips",
@@ -142,12 +138,16 @@ export default function App() {
     <HashRouter>
       <Suspense fallback={<div>Loading...</div>}>
         <Routes>
-          <Route element={<MainLayout />}>
+  <Route path="sales" element={<SalesPage />} />
+
+  <Route element={<MainLayout />}>
             <Route index element={<HomePage />} />
 
             <Route path="teams" element={<TeamPage />} />
 
             <Route path="leagues" element={<LeaguePage />} />
+
+            <Route path="matches" element={<MatchPage />} />
 
             {placeholderRoutes.map((route) => (
               <Route
