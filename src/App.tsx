@@ -12,6 +12,7 @@ const TeamPage = lazy(() => import("./pages/TeamPage"));
 
 const LeaguePage = lazy(() => import("./pages/LeaguePage"));
 
+const SlipsPage = lazy(() => import("./pages/SlipsPage"));
 const SalesPage = lazy(() => import("./pages/SalesPage"));
 
 const ResultsPage = lazy(() => import("./pages/ResultsPage"));
@@ -27,10 +28,7 @@ const placeholderRoutes = [
     title: "အပတ်စဉ်သစ်",
   },
 
-  {
-    path: "slips",
-    title: "စလစ်များ",
-  },
+
   {
     path: "customers",
     title: "ထိုးသားများ",
@@ -140,6 +138,7 @@ export default function App() {
     <ScheduleContext.Provider value={{ scheduleDate, setScheduleDate, unitPrice, setUnitPrice }}><HashRouter>
       <Suspense fallback={<div>Loading...</div>}>
         <Routes>
+  <Route path="slips" element={<SlipsPage />} />
   <Route path="sales" element={<SalesPage />} />
 
   <Route element={<MainLayout />}>

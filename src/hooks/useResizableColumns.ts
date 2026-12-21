@@ -71,6 +71,6 @@ export function useResizableColumns(storageKey: string, defaults: (string | unde
     const next = adjusted(measure(), index, delta);
     if (next) { setWidths(next); persist(next); }
   }
-  return { tableRef, dragging, columnWidths: widths ? widths.map(width => `${width}%`) : defaults, widths, startResize, moveResize, endResize, nudge };
+  return { tableRef, dragging, columnWidths: widths ? widths.map(width => `${width}%`) : defaults, header: { widths, startResize, moveResize, endResize, nudge } };
 }
 

@@ -2,6 +2,7 @@
 import type { Ref } from "react";
 import type { Match } from "../../types/match";
 import type { SaleOddsDraft, SaleSelection } from "../../types/sales";
+import { formatSaleBalance } from "../../services/salesDraft";
 import { handleSaleEnter } from "../../utils/entryKeyboard";
 
 type NumberFieldProps = {
@@ -50,7 +51,7 @@ export default function SalesForm(props: SalesFormProps) {
       <div className="sales-field"><span>ပေးငွေ</span><NumberField label="Payment" value={payment} onChange={onPaymentChange} inputRef={paymentRef} onEnter={onAddItem} /></div>
     </div>
     <div className="sales-form-group sales-balance-group">
-      <div className="sales-field"><span>ကျန်ငွေ</span><NumberField label="Balance" value="0.00" readOnly /></div>
+      <div className="sales-field"><span>ကျန်ငွေ</span><NumberField label="Balance" value={formatSaleBalance(totalPayment, payment)} readOnly /></div>
       <div className="sales-field"><span>ကော်</span><NumberField label="Commission" value={selection?.kind === "Body" ? bodyCommission : goalCommission} readOnly /></div>
       <div className="sales-body-goal"><span>Body :</span><NumberField label="Body" value={bodyCommission} readOnly /><span>Goal :</span><NumberField label="Goal" value={goalCommission} readOnly /></div>
     </div>

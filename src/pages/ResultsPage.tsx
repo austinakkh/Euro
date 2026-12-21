@@ -16,7 +16,7 @@ export default function ResultsPage() {
 
 function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
   const { matches, visibleMatches, page, setPage, totalPages, teamName, refreshMatches } = useScheduleMatches(scheduleDate);
-  const resize = useResizableColumns("euro_ui_results_columns_v1", ["5%", "29%", "8%", "6%", "8%", "29%", "7%", "8%"]);
+  const { tableRef, dragging, columnWidths, header } = useResizableColumns("euro_ui_results_columns_v1", ["5%", "29%", "8%", "6%", "8%", "29%", "7%", "8%"]);
   const [myanmar, setMyanmar] = useState(true);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [address, setAddress] = useState("");
@@ -63,9 +63,9 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
     <section className="results-page">
       <div className="results-left">
         <div className="results-table-scroll">
-          <table ref={resize.tableRef} data-resizing={resize.dragging} className="results-table resizable-table">
-            <colgroup>{resize.columnWidths.map((width, index) => <col key={index} style={{ width }} />)}</colgroup>
-            <ResizableTableHeader resize={resize} columns={["No.", "Home Team", "Home", "-VS-", "Away", "Away Team", "End", "Close"].map(label => ({ label }))} />
+          <table ref={tableRef} data-resizing={dragging} className="results-table resizable-table">
+            <colgroup>{columnWidths.map((width, index) => <col key={index} style={{ width }} />)}</colgroup>
+            <ResizableTableHeader resize={header} columns={["No.", "Home Team", "Home", "-VS-", "Away", "Away Team", "End", "Close"].map(label => ({ label }))} />
             <tbody>
               {visibleMatches.map((match, index) => <tr key={match.id} className={selectedId === match.id ? "results-selected" : ""} onClick={() => setSelectedId(match.id)}>
                 <td><button type="button" aria-label={`Select match ${(page - 1) * 100 + index + 1}`} onClick={() => setSelectedId(match.id)}>{(page - 1) * 100 + index + 1}</button></td>

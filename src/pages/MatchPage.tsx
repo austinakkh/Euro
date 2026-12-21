@@ -88,7 +88,7 @@ function MatchWorkspace({ scheduleDate }: { scheduleDate: string }) {
     setEditingValue(value);
   }
 
-  function saveEditing() {
+  function saveEditing(rowIndex: number) {
     if (!editingCell) return;
 
     try {
@@ -97,7 +97,13 @@ function MatchWorkspace({ scheduleDate }: { scheduleDate: string }) {
       matchService.updateField(editingCell.id, editingCell.field, formatted);
 
       refreshMatches();
-      setEditingCell(null);
+      const nextField = editingCell.field === "hdp" ? "overUnder" : "hdp";
+      const nextMatch = matches[nextField === "hdp" ? rowIndex + 1 : rowIndex];
+      if (nextMatch) {
+        startEditing(nextMatch.id, nextField, nextMatch[nextField]);
+      } else {
+        setEditingCell(null);
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : "";
 
@@ -221,7 +227,7 @@ function MatchWorkspace({ scheduleDate }: { scheduleDate: string }) {
                   <td
                     key={field}
                     className={field === "hdp" ? "match-hdp" : "match-ou"}
-                    onDoubleClick={() =>
+                    onClick={() =>
                       startEditing(match.id, field, match[field])
                     }
                   >
@@ -241,7 +247,7 @@ function MatchWorkspace({ scheduleDate }: { scheduleDate: string }) {
                         onKeyDown={(event) => {
                           if (event.key === "Enter") {
                             event.preventDefault();
-                            saveEditing();
+                            saveEditing(index);
                           }
 
                           if (event.key === "Escape") {

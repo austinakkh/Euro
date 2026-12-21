@@ -22,6 +22,7 @@ export interface TemporarySaleItem {
   units: number;
   odd: number;
   payment: number;
+  unitPrice?: number;
   hdp: string;
   score: string;
   commission: number;
@@ -31,6 +32,8 @@ export interface SavedSaleBatch {
   id: string;
   scheduleDate: string;
   savedAt: string;
+  paidCents?: number;
+  slipNumber?: number;
   items: TemporarySaleItem[];
 }
 

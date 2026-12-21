@@ -4,7 +4,7 @@ import "../../styles/resizable-table.css";
 type Header = { label: string; title?: string };
 export default function ResizableTableHeader({ columns, resize }: {
   columns: Header[];
-  resize: ReturnType<typeof useResizableColumns>;
+  resize: ReturnType<typeof useResizableColumns>["header"];
 }) {
   return <thead><tr>{columns.map((column, index) => <th key={index} scope="col" title={column.title ?? column.label}>
     <span className="table-header-label">{column.label}</span>

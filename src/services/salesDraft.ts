@@ -1,6 +1,14 @@
 ﻿import type { SaleOddsDraft, SaleSelection, TemporarySaleItem } from "../types/sales";
 import { formatMatchOdds } from "../utils/matchOdds";
 
+export function formatSaleBalance(amount: string, payment: string): string {
+  const paid = payment.trim() || "0";
+  if (!/^\d+(\.\d{0,2})?$/.test(paid)) return "";
+  const paidCents = Math.round(Number(paid) * 100);
+  if (!Number.isSafeInteger(paidCents)) return "";
+  return ((Math.round(Number(amount) * 100) - paidCents) / 100).toFixed(2);
+}
+
 export function getSaleOdds(selection: SaleSelection): SaleOddsDraft {
   const formatted = formatMatchOdds(selection.kind === "Body" ? selection.match.hdp : selection.match.overUnder);
   const parts = formatted.match(/^(\d+)\((-?\d+)\)$/)!;
@@ -14,7 +22,7 @@ export function validateSaleOdds(odds: SaleOddsDraft) {
 }
 
 export function validateSaleUnits(value: string): number {
-  if (!/^\d+(\.\d+)?$/.test(value.trim()) || !Number.isFinite(Number(value)) || Number(value) < 0) throw new Error("ယူနစ်ကို သုည သို့မဟုတ် သုညထက်ကြီးသော ပမာဏ ထည့်သွင်းပါ။");
+  if (!/^\d+(\.\d+)?$/.test(value.trim()) || !Number.isFinite(Number(value)) || Number(value) <= 0) throw new Error("ယူနစ်ကို သုညထက်ကြီးသော ပမာဏ ထည့်သွင်းပါ။");
   return Number(value);
 }
 

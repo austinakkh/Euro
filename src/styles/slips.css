@@ -1,0 +1,88 @@
+.slips-page {
+  display: grid;
+  grid-template-rows: 25px auto minmax(0, 2fr) minmax(0, 3fr);
+  height: 100dvh;
+  gap: 4px;
+  padding: 0 4px 4px;
+  box-sizing: border-box;
+  background: #edf8fc;
+  color: #18344f;
+  font-size: 12px;
+}
+.slips-page > * { min-width: 0; }
+.slips-page header, .slip-panel h2 {
+  display: flex;
+  align-items: center;
+  color: white;
+  background: #2878b5;
+  padding: 0 7px;
+  font: inherit;
+  font-weight: 600;
+}
+.slips-page header { justify-content: space-between; margin: 0 -4px; }
+.slips-page button, .slips-page select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+.slips-page button { display: inline-grid; place-items: center; }
+.slips-page header button:hover { background: #bc2323; }
+.slip-tools { display: flex; gap: 5px; overflow-x: auto; }
+.slip-tools label, .slip-tools button {
+  display: grid;
+  flex: none;
+  text-align: center;
+  border: 1px solid #9cc4e3;
+  border-radius: 3px;
+}
+.slip-tools label { background: #285476; color: white; line-height: 24px; }
+.slip-tools select { width: 165px; background: white; color: #18344f; height: 26px; }
+.slip-tools button { min-width: 68px; background: #dbeeff; }
+.slip-tools button:enabled:hover { background: #bcdef7; }
+.slips-page button:disabled { opacity: .55; cursor: default; }
+.slip-panel {
+  display: grid;
+  grid-template-rows: 26px minmax(0, 1fr);
+  background: white;
+  border: 1px solid #9cc4e3;
+}
+.slip-panel h2 { justify-content: center; position: relative; margin: 0; background: #285476; }
+.slip-pager { display: flex; align-items: center; position: absolute; right: 6px; }
+.slip-scroll { overflow: auto; }
+.slip-scroll table { width: 100%; min-width: 880px; border-spacing: 0; text-align: center; }
+.slip-scroll th, .slip-scroll td {
+  height: 27px;
+  padding: 1px 5px;
+  border-right: 1px solid #c9dfef;
+  border-bottom: 1px solid #c9dfef;
+  overflow-wrap: anywhere;
+}
+.slip-scroll thead, .slip-scroll tfoot {
+  position: sticky;
+  background: #c8e0f2;
+  font-weight: 600;
+}
+.slip-scroll thead { top: 0; }
+.slip-scroll tfoot { bottom: 0; }
+.slip-scroll tbody tr:nth-child(even) { background: #f3f8fc; }
+.slip-panel:first-of-type tbody tr { cursor: pointer; }
+.slip-scroll tbody tr:hover { background: #fff8cc; }
+.slip-scroll tbody tr.active { background: #2878b5; color: white; }
+.slip-scroll svg { vertical-align: middle; }
+
+.slip-scroll tbody tr { cursor: pointer; }
+.slip-scroll td.slip-edit { padding: 0; width: 8%; }
+.slip-edit input {
+  width: 100%;
+  min-width: 0;
+  height: 27px;
+  text-align: center;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+}
+.slip-edit input:hover { border-color: #619fcf; }
+.slip-edit input:focus { background: white; color: #18344f; outline: 2px solid #147db2; outline-offset: -2px; }
+.slip-tools [role="alert"] { align-self: center; color: #a62117; background: #fff1ef; padding: 4px; }

@@ -247,3 +247,92 @@ Status: Completed
 - Increased goal-results team names to 13px with wrapping and 30px rows.
 - Changed lower Body status from (L) to (A); positive/zero Body values use (H), and Goal retains (O)/(U).
 - No tests, lint or build checks run, following the user's instruction.
+
+## Match odds entry
+
+- One click selects the full HDP or O/U value. Enter saves and selects O/U, then the next row's HDP. The final O/U ends editing.
+- Production build passed. Project lint reported 12 errors.
+
+## Sale unit entry
+
+- Enter in Unit calculates payment and adds the temporary transaction immediately. Manual payment entry remains available. Save still commits the list.
+- Build passed. Project lint still reports 12 existing errors in other files.
+
+## Sale totals and payment display
+
+- Styled read-only unit and amount totals like the locked Unit field. Payment defaults to the draft total and remains editable. Amount and automatic Payment display whole numbers while transaction values retain their precision.
+- Build passed. Lint still reports 12 existing errors.
+
+## Sale amount precision
+
+- Restored two decimal places for read-only Amount. Automatic Payment still rounds to a whole number. Build passed. Lint reports the same 12 existing errors.
+
+## Delete temporary Sale rows
+
+- Selecting or adding a temporary row focuses it. Delete removes the focused selection through the existing remove action. Form inputs keep normal keyboard editing.
+- Build passed. Lint reported the same 12 existing errors.
+
+## Live Sale balance
+
+- The read-only balance displays Amount minus Payment to two decimal places as the user types. Empty payment counts as zero and overpayment produces a negative balance.
+- Build and seven calculation checks passed. Lint still reports 12 existing errors.
+
+## Sale odds keyboard navigation
+
+- Enter saves and selects O/U after HDP, then HDP on the following row across pages. The final O/U ends editing. Invalid odds and Escape do not advance.
+- Six handler checks passed. Build passed. Project lint reported 12 existing errors.
+
+## Confirm favorite team changes
+
+- Right-clicking either Sale team opens a Burmese confirmation beside the pointer. OK applies the favorite change. Close or Escape cancels.
+- Production build passed. Lint still reports 12 existing errors.
+
+## Sale Unit total border
+
+- Added a blue border and light background to the centered Unit total beneath the temporary rows. Build passed. Lint still reports 12 existing errors.
+
+## Stable Sale entry layout
+
+- Entry warnings and save confirmations share the fixed-height title bar. Warnings take priority and expose the full text on hover. Neither message adds a row above the transaction tables.
+- Production build passed. Lint still reports 12 existing errors.
+
+## Full-page slips and positive Sale units
+
+- Both entry paths reject zero units with a Burmese warning. Saving also checks each row. Saving opens the newest slip in the full-page Slips route.
+- Added schedule and account filters, totals, selection and paginated details. Print and messaging are disabled. Machine and operator data are unavailable.
+- At startup the app removes pre-slip sales across schedules once per browser storage origin, as requested. New slips retain their received payment.
+- Production build and isolated service checks passed. Headless Edge verified zero rejection, saving and opening a 500-unit slip with 50,000.00 amount, 40,000.00 paid and 10,000.00 balance. Lint still reports 12 existing errors.
+
+## Saved slip editing and removal
+
+- Added inline units, goal line, signed adjustment and commission editing. Enter or blur saves and Escape cancels. Delete or the row remove button deletes a single detail or a whole slip. Removing the final detail removes its slip.
+- Recalculate amounts, rounded received payments, balances, counts and totals. Preserve unrelated slips, match settings and customer rates.
+- Service checks with in-memory storage and an isolated Edge session covered editing, validation, cancellation and both Delete shortcuts.
+
+## Slips row controls
+
+- Removed per-row delete icons from both Slips tables. The Delete key still removes the focused slip or detail row.
+
+## Continue Sale after saving
+
+- Successful saves keep Sale open, refresh balances, clear the draft and select the odds field. Saved slips remain available through the ribbon.
+
+## Column resizing lint fixes
+
+- Separated the table ref from header controls and render values in both Sale tables and Results. All 12 React ref errors are fixed. Project lint and production build passed. Headless Edge verified keyboard resizing and saved widths in all three tables.
+
+## Reset Sale odds after entry
+
+- Successful add and save reset the price fields to 0, 0, 1. Validation failures retain entered values. Lint, production build and isolated Edge checks passed, including preservation of the saved odds.
+
+## Clear Sale selection on save
+
+- Successful saves clear focus, match and team selection, type and row highlights. Selecting a new team still focuses odds. Lint, build and isolated Edge checks passed.
+
+## Clear match and team after adding a draft
+
+- Adding a temporary transaction clears match, team, type and match highlight while retaining the new draft selection. Lint, build and isolated Edge checks for reset and Delete passed.
+
+## Preserve deleted slip numbers
+
+- New slips no longer reuse deleted numbers. Tests covered deleting 4 and creating 5, removing the last detail, emptying a schedule and separate schedules. Lint and build passed.

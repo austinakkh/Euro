@@ -117,3 +117,19 @@
 - The user confirmed that right-click changes which existing team is upper/red, rather than replacing a match team. setFavoriteTeam validates membership and patches only homeFavorite using the latest stored match data.
 - Refresh the match list and the active selection after a favorite change without moving entry focus or resetting per-entry odds. Previously created draft/saved entries retain their recorded direction and odds; new entries use the current favorite flag.
 - Lower Body balance labels now use (A), superseding the earlier (L) convention. Goal status labels remain (O)/(U).
+
+## Sale slip storage and navigation
+
+Each successful Sale batch is one slip. The lazy /slips route sits outside MainLayout like /sales. It reads the same schedule-scoped snapshots as Sale. Slip numbers use the one-based append order within a schedule before filtering. UUIDs remain the stored IDs. Amount sums line payments in cents. The received payment is stored independently as paidCents, with balance derived at display time. Account filters select entire slips.
+
+The authorized one-time startup cleanup scans only euro_mock_saved_sales: keys and removes batches without paidCents across all schedules. The euro_sales_slips_v1_initialized marker is written after completion. New-format slips survive retries. Other data is untouched. Match balances are derived from the remaining batches.
+
+## Saved slip revisions
+
+Slip changes use schedule, batch UUID and item UUID. Revisions read current local data and persist the whole schedule in a single write after validation. Surviving slips retain their numbers, with initial numbers derived from append order for existing records. Removing the last item removes the batch.
+
+Sale records the unit price on new calculated lines. For older lines or manual amounts, the editor derives an effective price from the saved amount, units and commission. A 100% commission without a known price cannot be reduced safely. Odds edits change only the saved line. Unit and commission edits recalculate the line amount. When the slip amount changes the received payment resets to the rounded total, including for previously manual payments. Sale reads match balances from the revised saved rows.
+
+## Slip number continuity
+
+Each schedule stores its highest deleted slip number before removing a slip or its final detail. New numbers advance past both the highest surviving number and the highest recorded deletion. Earlier deletions without a stored record cannot be reconstructed.
