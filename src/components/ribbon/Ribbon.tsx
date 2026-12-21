@@ -1,3 +1,4 @@
+﻿import { lazy, Suspense } from "react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useEffect, useRef } from "react";
@@ -236,10 +237,21 @@ const otherTabs: Record<Exclude<RibbonTab, "Home">, RibbonGroup[]> = {
   ],
 };
 
+const CustomerDialog = lazy(() => import("../customers/CustomerDialog"));
+const DiscountDialog = lazy(() => import("../commissions/DiscountDialog"));
+
 const tabs: RibbonTab[] = ["Home", "Reports", "Settings", "Other Setup"];
 
 function RibbonButton({ item }: { item: RibbonItem }) {
   const Icon = item.icon;
+  const [discountOpen, setDiscountOpen] = useState(false);
+  const [customerOpen, setCustomerOpen] = useState(false);
+  if (item.path === "/customers") {
+    return <><button type="button" className="ribbon-button" title={item.label} onClick={() => setCustomerOpen(true)}><Icon size={32} strokeWidth={1.8} aria-hidden="true" /><span className="ribbon-label">{item.label}</span></button>{customerOpen && <Suspense fallback={null}><CustomerDialog onClose={() => setCustomerOpen(false)} /></Suspense>}</>;
+  }
+  if (item.path === "/commissions") {
+    return <><button type="button" className="ribbon-button" title={item.label} onClick={() => setDiscountOpen(true)}><Icon size={32} strokeWidth={1.8} aria-hidden="true" /><span className="ribbon-label">{item.label}</span></button>{discountOpen && <Suspense fallback={null}><DiscountDialog onClose={() => setDiscountOpen(false)} /></Suspense>}</>;
+  }
 
   return (
     <NavLink
@@ -268,11 +280,14 @@ function RibbonGroupView({ items }: { items: RibbonGroup }) {
 }
 
 type RibbonProps = {
+  unitPrice: string;
+  setUnitPrice: (value: string) => void;
   scheduleDate: string;
   setScheduleDate: (date: string) => void;
 };
 
 export default function Ribbon({
+  unitPrice, setUnitPrice,
   scheduleDate,
   setScheduleDate,
 }: RibbonProps) {
@@ -329,7 +344,7 @@ function saveSchedule() {
   }
 }
 
-  const [unitPrice, setUnitPrice] = useState("100");
+
 
   return (
     <nav className="ribbon" aria-label="Application menu">
@@ -478,3 +493,6 @@ function saveSchedule() {
     </nav>
   );
 }
+
+
+

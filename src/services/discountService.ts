@@ -1,0 +1,52 @@
+﻿import { customerService } from "./customerService";
+export interface DiscountSettings {
+  bodyCommission: string;
+  goalCommission: string;
+  /** Legacy value retained for compatibility; commission and discount are one rate. */
+  discount: string;
+}
+
+const STORAGE_KEY = "euro_mock_discounts";
+export function getDiscountAccounts() {
+  return [{ id: "$CASH", name: "$CASH" }, ...customerService.getAll().map(({ id, name }) => ({ id, name }))];
+}
+const EMPTY: DiscountSettings = { bodyCommission: "", goalCommission: "", discount: "" };
+
+function validate(settings: DiscountSettings) {
+  for (const value of [settings.bodyCommission, settings.goalCommission]) {
+    if (value.trim() === "" || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 100) {
+      throw new Error("Enter a valid commission / discount percentage from 0 to 100.");
+    }
+  }
+}
+
+function get(accountId: string): DiscountSettings {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return { ...EMPTY };
+  const records: unknown = JSON.parse(raw);
+  if (!records || typeof records !== "object" || Array.isArray(records)) throw new Error("Unable to read saved discounts.");
+  const value: unknown = (records as Record<string, unknown>)[accountId];
+  if (value === undefined) return { ...EMPTY };
+  if (!value || typeof value !== "object" || !("bodyCommission" in value) || !("goalCommission" in value) || !("discount" in value) || typeof value.bodyCommission !== "string" || typeof value.goalCommission !== "string" || typeof value.discount !== "string") throw new Error("Unable to read saved discounts.");
+  const settings = { bodyCommission: value.bodyCommission, goalCommission: value.goalCommission, discount: value.discount };
+  validate(settings);
+  return settings;
+}
+
+function save(accountId: string, settings: DiscountSettings) {
+  if (!getDiscountAccounts().some(account => account.id === accountId)) throw new Error("Select an account first.");
+  validate(settings);
+  const raw = localStorage.getItem(STORAGE_KEY);
+  const records: unknown = raw ? JSON.parse(raw) : {};
+  if (!records || typeof records !== "object" || Array.isArray(records)) throw new Error("Unable to read saved discounts.");
+  const normalized: DiscountSettings = {
+    bodyCommission: Number(settings.bodyCommission).toFixed(2),
+    goalCommission: Number(settings.goalCommission).toFixed(2),
+    discount: settings.discount,
+  };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...records, [accountId]: normalized }));
+}
+
+export const discountService = { get, save };
+
+

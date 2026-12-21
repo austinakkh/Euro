@@ -1,0 +1,50 @@
+﻿.customer-dialog {
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid #a9cbdc;
+  border-radius: 8px;
+  background: #fff;
+  color: #243b4c;
+  box-shadow: 0 16px 48px rgb(23 56 78 / 22%);
+  font: 13px/1.7 "Segoe UI", "Myanmar Text", sans-serif;
+}
+.customer-dialog::backdrop { background: rgb(21 43 58 / 35%); }
+.customer-dialog * { box-sizing: border-box; }
+.customer-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #d9e9f1;
+  background: #edf7fc;
+  color: #17516f;
+}
+.customer-title span { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.customer-title span > svg { width: 30px; height: 30px; padding: 6px; border: 1px solid #c6e3f1; border-radius: 6px; background: #fff; color: #0084b4; }
+.customer-title button { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #607d8d; cursor: pointer; }
+.customer-title button:hover { background: #dcebf3; color: #243b4c; }
+.customer-form { display: flex; flex-direction: column; gap: 18px; padding: 22px 24px 0; }
+.customer-field { display: grid; gap: 7px; }
+.customer-field > span { font-weight: 600; color: #456174; }
+.customer-field input { width: 100%; height: 40px; min-width: 0; padding: 7px 11px; border: 1px solid #bdd0dd; border-radius: 5px; font: inherit; background: #fff; color: #243b4c; }
+.customer-field input:hover { border-color: #86adbf; }
+.customer-field input:focus { border-color: #0084b4; outline: 2px solid #d9f0fa; outline-offset: 0; }
+.customer-type { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.customer-type legend { padding: 0; margin-bottom: 8px; font-weight: 600; color: #456174; }
+.customer-type label { display: flex; align-items: center; gap: 9px; min-height: 43px; padding: 9px 13px; border: 1px solid #cedde6; border-radius: 5px; cursor: pointer; }
+.customer-type label:has(input:checked) { background: #edf8fd; border-color: #138bbc; color: #09658c; }
+.customer-type input { width: 15px; height: 15px; margin: 0; accent-color: #0084b4; }
+.customer-buttons { display: flex; justify-content: flex-end; gap: 9px; margin: 0 -24px; padding: 15px 24px; border-top: 1px solid #e0eaf0; background: #f7fafc; }
+.customer-buttons button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 105px; min-height: 38px; padding: 7px 15px; font: inherit; font-weight: 600; border: 1px solid #c4d6e0; border-radius: 5px; background: #fff; color: #456174; cursor: pointer; }
+.customer-buttons button[type="submit"] { background: #007fae; border-color: #007fae; color: #fff; }
+.customer-buttons button[type="submit"]:hover { background: #006e98; }
+.customer-buttons button[type="button"]:hover { background: #eaf2f7; }
+.customer-buttons svg { width: 17px; height: 17px; color: currentColor; }
+.customer-error { color: #b42318; background: #fff3f1; border: 1px solid #f5d0ca; border-radius: 4px; padding: 8px 10px; margin: 0; }
+.customer-status { color: #207447; min-height: 22px; margin: -3px 0 0; }
+.customer-dialog :focus-visible { outline: 2px solid #0078ba; outline-offset: 2px; }
+@media (max-width: 400px) { .customer-form { padding-right: 16px; padding-left: 16px; } .customer-buttons { margin-right: -16px; margin-left: -16px; padding-right: 16px; padding-left: 16px; } }

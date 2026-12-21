@@ -1,4 +1,4 @@
-export interface Match {
+﻿export interface Match {
   id: number;
   scheduleDate: string;
   matchDate?: string;
@@ -11,4 +11,6 @@ export interface Match {
   end: boolean;
   close: boolean;
   homeFavorite?: boolean;
+  homeGoals?: number;
+  awayGoals?: number;
 }

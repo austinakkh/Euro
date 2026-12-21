@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -10,7 +10,7 @@ import {
   VolumeX,
 } from "lucide-react";
 
-export default function SalesActions() {
+export default function SalesActions({ teamCount = 0, onSave, canSave }: { teamCount?: number; onSave: () => void; canSave: boolean }) {
   const navigate = useNavigate();
   const [soundEnabled, setSoundEnabled] = useState(true);
 
@@ -22,7 +22,8 @@ export default function SalesActions() {
         <button
           type="button"
           className="sales-action-button"
-          disabled
+          disabled={!canSave}
+          onClick={onSave}
         >
           <Save />
           <span>သိမ်းရန်</span>
@@ -85,7 +86,7 @@ export default function SalesActions() {
 
             <input
               type="text"
-              value="0"
+              value={teamCount}
               readOnly
             />
           </label>
@@ -97,3 +98,4 @@ export default function SalesActions() {
     </div>
   );
 }
+

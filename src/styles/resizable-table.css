@@ -1,0 +1,21 @@
+﻿.sales-table.resizable-table th,
+.results-table.resizable-table th { overflow: visible; }
+.table-header-label { display: block; overflow: hidden; text-overflow: ellipsis; }
+.table-column-resizer {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  z-index: 3;
+  width: 7px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+.table-column-resizer::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 1px; }
+.table-column-resizer:hover::after,
+.table-column-resizer:focus-visible::after { background: #007fae; width: 2px; }
+.table-column-resizer:focus-visible { outline: 1px solid #007fae; outline-offset: -1px; }
+.resizable-table[data-resizing="true"] { user-select: none; cursor: col-resize; }
+@media print { .table-column-resizer { display: none; } }
+

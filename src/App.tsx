@@ -1,7 +1,9 @@
-import { lazy, Suspense } from "react";
+﻿import { lazy, Suspense, useState } from "react";
 
 import { HashRouter, Routes, Route } from "react-router-dom";
 
+import { ScheduleContext } from "./context/ScheduleContext";
+import { scheduleService } from "./services/scheduleService";
 import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
 import PlaceholderPage from "./pages/PlaceholderPage";
@@ -12,6 +14,7 @@ const LeaguePage = lazy(() => import("./pages/LeaguePage"));
 
 const SalesPage = lazy(() => import("./pages/SalesPage"));
 
+const ResultsPage = lazy(() => import("./pages/ResultsPage"));
 const MatchPage = lazy(() => import("./pages/MatchPage"));
 
 const placeholderRoutes = [
@@ -23,10 +26,7 @@ const placeholderRoutes = [
     path: "schedules/new",
     title: "အပတ်စဉ်သစ်",
   },
-  {
-    path: "results",
-    title: "ဂိုးရလဒ်များ",
-  },
+
   {
     path: "slips",
     title: "စလစ်များ",
@@ -134,8 +134,10 @@ const placeholderRoutes = [
 ];
 
 export default function App() {
+  const [unitPrice, setUnitPrice] = useState("100");
+  const [scheduleDate, setScheduleDate] = useState(() => scheduleService.getLatest()?.date ?? "");
   return (
-    <HashRouter>
+    <ScheduleContext.Provider value={{ scheduleDate, setScheduleDate, unitPrice, setUnitPrice }}><HashRouter>
       <Suspense fallback={<div>Loading...</div>}>
         <Routes>
   <Route path="sales" element={<SalesPage />} />
@@ -148,6 +150,7 @@ export default function App() {
             <Route path="leagues" element={<LeaguePage />} />
 
             <Route path="matches" element={<MatchPage />} />
+<Route path="results" element={<ResultsPage />} />
 
             {placeholderRoutes.map((route) => (
               <Route
@@ -164,6 +167,9 @@ export default function App() {
           </Route>
         </Routes>
       </Suspense>
-    </HashRouter>
+    </HashRouter></ScheduleContext.Provider>
   );
 }
+
+
+

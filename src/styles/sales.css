@@ -1,4 +1,4 @@
-/* ========================================
+﻿/* ========================================
    SALES PAGE
 ======================================== */
 
@@ -264,7 +264,7 @@
 
 .sales-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
 
   flex: 1;
   min-height: 0;
@@ -331,7 +331,7 @@
 }
 
 .sales-match-table {
-  min-width: 665px;
+  min-width: 0;
 }
 
 .sales-table th {
@@ -626,4 +626,184 @@
 .sales-record-navigation span {
   padding: 0 4px;
   font-size: 11px;
+}
+.sales-match-table td { text-align: center; }
+.sales-match-table td.sales-team-favorite { color: #ed0000; }
+.sales-match-table td.sales-team-other { color: #0000ed; }
+.sales-over-arrow { fill: #f32424; color: #c00000; width: 24px; height: 24px; vertical-align: middle; }
+.sales-under-arrow { fill: #00d84a; color: #00952f; width: 24px; height: 24px; vertical-align: middle; }
+.sales-match-selected td { box-shadow: inset 0 2px #0083b7, inset 0 -2px #0083b7; }
+.sales-row-select { padding: 0; border: 0; background: transparent; color: #007fb5; width: 100%; }
+
+
+.sales-team-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: inherit; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.sales-team-button:focus-visible { outline: 2px solid #0083b7; outline-offset: -2px; }
+.sales-item-selected td { background: #007fb5; color: white; }
+.sales-remove-item { border: 0; padding: 0 2px; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.sales-items-top-strip { padding: 1px 5px; color: #607b8b; font-size: 11px; }
+.sales-entry-error { padding: 5px 8px; background: #fff1ef; color: #b42318; font-size: 12px; }
+.sales-draft-pages { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 3px; font-size: 11px; }
+.sales-items-total span { width: auto; min-width: 65px; }
+
+.sales-market-button { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.sales-market-button:hover { background: rgb(255 255 255 / 25%); }
+.sales-market-button:focus-visible { outline: 2px solid #007fb5; outline-offset: -2px; }
+
+.sales-page input.sales-odds-input { width: 100%; height: 24px; padding: 1px 0; border: 1px solid transparent; background: transparent; text-align: center; color: inherit; font: inherit; }
+.sales-page input.sales-odds-input:hover { border-color: #e5a2ac; }
+.sales-page input.sales-odds-input:focus { background: #fff; border-color: #0083b7; outline: 1px solid #0083b7; }
+.sales-odds-status { flex-shrink: 0; padding: 3px 5px; background: #edf8fc; color: #607b8b; font-size: 11px; }
+
+.sales-items-table { min-width: 0; }
+.sales-items-table td { text-align: center; }
+.sales-items-table .sales-entry-direction { padding: 1px; }
+.sales-entry-direction svg { width: 16px; height: 19px; }
+
+/* Keep the fixed Unit value visually distinct from editable entry fields. */
+.sales-page input[aria-label="Unit 1"][readonly] {
+  background: #e2eaf0;
+  border-color: #c5d2dc;
+  color: #536879;
+  cursor: default;
+  box-shadow: inset 0 1px 2px rgb(36 59 76 / 5%);
+}
+.sales-page input[aria-label="Unit 1"][readonly]:focus {
+  outline: none;
+  border-color: #c5d2dc;
+}
+
+.sales-status-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sales-save-status { padding: 5px 8px; color: #166534; background: #edf9f0; font-size: 12px; }
+
+.sales-match-table td.sales-balance-upper { color: #ed0000; font-weight: 600; }
+.sales-match-table td.sales-balance-lower { color: #0000ed; font-weight: 600; }
+.sales-match-table td.sales-balance-zero { color: #000; }
+
+.sales-match-table td.sales-balance-upper,
+.sales-match-table td.sales-balance-lower,
+.sales-match-table td.sales-balance-zero {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Compact odds/time columns leave more space for teams and saved balances. */
+.sales-match-table td:nth-child(2),
+.sales-match-table td:nth-child(3),
+.sales-match-table td:nth-child(6) {
+  padding: 1px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.sales-match-table th:nth-child(2),
+.sales-match-table th:nth-child(3),
+.sales-match-table th:nth-child(6),
+.sales-match-table td:nth-child(7),
+.sales-match-table td:nth-child(8) {
+  padding-right: 1px;
+  padding-left: 1px;
+}
+.sales-page .sales-match-table input.sales-odds-input {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Keep compact columns readable instead of truncating their contents. */
+.sales-match-table th,
+.sales-match-table td {
+  padding: 2px 1px;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+.sales-match-table .sales-team-button {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  line-height: 1.5;
+}
+.sales-match-table td:nth-child(2) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.sales-match-table td:nth-child(7),
+.sales-match-table td:nth-child(8) {
+  padding: 1px;
+}
+
+.sales-match-table td:nth-child(2) {
+  font-weight: 400;
+}
+
+/* Match the reference's narrower transaction list and column layout. */
+.sales-items-table th,
+.sales-items-table td { padding-right: 2px; padding-left: 2px; }
+.sales-items-table .sales-draft-row-control { position: relative; padding: 0; }
+.sales-draft-row-control .sales-remove-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  background: inherit;
+  font-size: 14px;
+}
+.sales-items-table tr:hover .sales-remove-item,
+.sales-draft-row-control .sales-remove-item:focus-visible { opacity: 1; }
+.sales-items-table tr:hover .sales-draft-indicator,
+.sales-draft-row-control:focus-within .sales-draft-indicator { visibility: hidden; }
+.sales-items-total {
+  display: grid;
+  grid-template-columns: 3fr 10fr 29fr 16fr 5fr 8fr 6fr 9fr 7fr 7fr;
+}
+.sales-items-total span {
+  grid-column: 6;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+
+/* Larger match rows and full team names; keep Time compact and regular. */
+.sales-match-table th:nth-child(2),
+.sales-match-table td:nth-child(2) {
+  padding-right: 0;
+  padding-left: 0;
+}
+.sales-match-table td:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+.sales-match-table tbody td { height: 38px; }
+.sales-match-table .sales-team-button {
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+.sales-items-table td.sales-draft-match-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

@@ -1,3 +1,4 @@
+﻿import { formatMatchOdds } from "../utils/matchOdds";
 import { useMemo, useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import MatchDialog from "../components/matches/MatchDialog";
@@ -87,29 +88,11 @@ function MatchWorkspace({ scheduleDate }: { scheduleDate: string }) {
     setEditingValue(value);
   }
 
-  function formatValue(value: string): string {
-    const cleaned = value.trim().replace(/\s+/g, "");
-
-    const existing = cleaned.match(/^(\d+)\(([+-]?\d+)\)$/);
-
-    if (existing) {
-      return `${Number(existing[1])}(${Number(existing[2])})`;
-    }
-
-    const parts = cleaned.match(/^(\d+)([+-]\d+)?$/);
-
-    if (!parts) {
-      throw new Error("ထည့်သွင်းထားသော တန်ဖိုး မမှန်ကန်ပါ။");
-    }
-
-    return `${Number(parts[1])}(${Number(parts[2] ?? 0)})`;
-  }
-
   function saveEditing() {
     if (!editingCell) return;
 
     try {
-      const formatted = formatValue(editingValue);
+      const formatted = formatMatchOdds(editingValue);
 
       matchService.updateField(editingCell.id, editingCell.field, formatted);
 
@@ -502,3 +485,4 @@ function MatchWorkspace({ scheduleDate }: { scheduleDate: string }) {
     </section>
   );
 }
+

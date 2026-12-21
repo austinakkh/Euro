@@ -1,18 +1,16 @@
-import { useState } from "react";
+﻿import { useSchedule } from "../context/ScheduleContext";
 import { Outlet } from "react-router-dom";
 
 import TitleBar from "../components/TitleBar";
 import Ribbon from "../components/ribbon/Ribbon";
-import { scheduleService } from "../services/scheduleService";
+
 
 export type MainLayoutContext = {
   scheduleDate: string;
 };
 
 export default function MainLayout() {
-  const [scheduleDate, setScheduleDate] = useState(
-    () => scheduleService.getLatest()?.date ?? ""
-  );
+  const { scheduleDate, setScheduleDate, unitPrice, setUnitPrice } = useSchedule();
 
   return (
     <div className="app-layout">
@@ -21,6 +19,8 @@ export default function MainLayout() {
       <Ribbon
         scheduleDate={scheduleDate}
         setScheduleDate={setScheduleDate}
+        unitPrice={unitPrice}
+        setUnitPrice={setUnitPrice}
       />
 
       <main className="main-workspace">
@@ -29,3 +29,4 @@ export default function MainLayout() {
     </div>
   );
 }
+

@@ -308,3 +308,13 @@
 .match-delete-confirm:hover {
   background: #b91c1c;
 }
+/* Keep numeric odds entry without browser spinner controls. */
+.match-odd-field input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.match-odd-field input[type="number"]::-webkit-inner-spin-button,
+.match-odd-field input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

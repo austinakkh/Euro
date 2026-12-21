@@ -1,3 +1,4 @@
+﻿import { formatMatchOdds } from "../utils/matchOdds";
 import type { Match } from "../types/match";
 
 const STORAGE_KEY = "euro_mock_matches";
@@ -133,6 +134,8 @@ export const matchService = {
   create,
   update,
   updateField,
+  updateScore,
+  setFavoriteTeam,
   remove,
 };
 
@@ -141,6 +144,7 @@ function updateField(
   field: "hdp" | "overUnder",
   value: string,
 ): void {
+  const formatted = formatMatchOdds(value);
   const matches = getAll();
 
   if (!matches.some((match) => match.id === id)) {
@@ -149,7 +153,33 @@ function updateField(
 
   saveAll(
     matches.map((match) =>
-      match.id === id ? { ...match, [field]: value } : match,
+      match.id === id ? { ...match, [field]: formatted } : match,
     ),
   );
+}
+
+
+function updateScore(id: number, field: "homeGoals" | "awayGoals", value: number): void {
+  if (!Number.isSafeInteger(value) || value < 0) {
+    throw new Error("ဂိုးအရေအတွက်ကို သုညနှင့်အထက် ကိန်းပြည့် ထည့်သွင်းပါ။");
+  }
+  const matches = getAll();
+  if (!matches.some(match => match.id === id)) {
+    throw new Error("ပွဲစဉ်ကို ရှာမတွေ့ပါ။");
+  }
+  saveAll(matches.map(match => match.id === id ? { ...match, [field]: value } : match));
+}
+
+
+
+function setFavoriteTeam(id: number, teamId: number): Match {
+  const matches = getAll();
+  const current = matches.find(match => match.id === id);
+  if (!current) throw new Error("ပွဲစဉ်ကို ရှာမတွေ့ပါ။");
+  if (teamId !== current.homeTeamId && teamId !== current.awayTeamId) throw new Error("အသင်း ရွေးချယ်မှု မမှန်ကန်ပါ။");
+  const homeFavorite = teamId === current.homeTeamId;
+  if (current.homeFavorite === homeFavorite) return current;
+  const updated = { ...current, homeFavorite };
+  saveAll(matches.map(match => match.id === id ? updated : match));
+  return updated;
 }

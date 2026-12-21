@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { Save, CircleX, CircleCheck } from "lucide-react";
 
 import SearchableSelect from "../common/SearchableSelect";
@@ -337,12 +337,16 @@ export default function MatchDialog({
               <input
                 type="number"
                 value={hdpFirst}
+                onFocus={(event) => event.currentTarget.select()}
+                onClick={(event) => event.currentTarget.select()}
                 onChange={(e) => setHdpFirst(e.target.value)}
               />
 
               <input
                 type="number"
                 value={hdpSecond}
+                onFocus={(event) => event.currentTarget.select()}
+                onClick={(event) => event.currentTarget.select()}
                 onChange={(e) => setHdpSecond(e.target.value)}
               />
             </div>
@@ -353,12 +357,16 @@ export default function MatchDialog({
               <input
                 type="number"
                 value={ouFirst}
+                onFocus={(event) => event.currentTarget.select()}
+                onClick={(event) => event.currentTarget.select()}
                 onChange={(e) => setOuFirst(e.target.value)}
               />
 
               <input
                 type="number"
                 value={ouSecond}
+                onFocus={(event) => event.currentTarget.select()}
+                onClick={(event) => event.currentTarget.select()}
                 onChange={(e) => setOuSecond(e.target.value)}
               />
             </div>
@@ -458,3 +466,4 @@ export default function MatchDialog({
     </dialog>
   );
 }
+
