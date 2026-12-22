@@ -881,3 +881,8 @@
 .sales-goal-warning ul { max-height: 180px; overflow: auto; padding-left: 24px; }
 .sales-goal-warning-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .sales-goal-warning-actions button { padding: 6px 12px; border: 1px solid #8ab4d1; border-radius: 3px; background: #dceffa; color: #243447; font: inherit; cursor: pointer; }
+.sales-options-menu { position: fixed; inset: auto; margin: 0; width: 220px; padding: 6px; border: 1px solid #8cb4d1; border-radius: 3px; background: #f4fbff; color: #243447; box-shadow: 0 3px 10px #24445a33; font: 13px "Myanmar Text", sans-serif; }
+.sales-options-menu label { display: flex; align-items: center; gap: 9px; min-height: 36px; padding: 3px 8px; white-space: nowrap; }
+.sales-options-menu label:hover { background: #d9edf9; }
+.sales-options-menu label:has(input:disabled) { color: #7b8d99; }
+.sales-options-menu input[type="checkbox"] { width: 14px; height: 14px; margin: 0; }

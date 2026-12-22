@@ -172,3 +172,10 @@ Body and Goal commission are account-specific percentages deducted from the entr
 New lines snapshot winningFeePercent for အကောက်. Absence on legacy lines means unknown, not the customer's current rate. Validation accepts legacy absence and rejects invalid new percentages. Existing slip edits preserve this snapshot through object spreads.
 
 calculateSalePayout accepts integer-cent stake/profit and an explicit win/tie/lose outcome. Deduct the saved fee percentage from positive winning profit only; keep the stake separate, return the stake for ties, and return zero for losses. This function is not an automatic settlement engine or connected report result: odds-to-outcome, Goal and negative-adjustment rules still require confirmation.
+## Sale options, time visibility and receipt output
+
+Store only printAfterSave and hideByTime in euro_ui_sales_options_v1. SalesActions uses a native popover so scroll containers do not clip its menu, with inactive placeholders for completion hiding and phone delivery.
+
+Match visibility compares validated local matchDate (fallback scheduleDate) and time against the current clock before pagination. Both the Sale dropdown and table receive the same clock/filter. A timer targets the next future kickoff; window activation also refreshes the clock. This is a visibility preference, not record deletion or settlement.
+
+PDF output uses the browser print destination, without a PDF library or silent printer configuration. After a successful save, read back that exact batch by transaction ID and render a print-only body portal. This preserves recorded odds/units and does not print the Sale workspace. No receipt is produced for a rejected or cancelled save. afterprint removes the portal; cancelling print leaves the saved sale intact. Host metadata is explicitly unavailable rather than fabricated.

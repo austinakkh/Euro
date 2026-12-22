@@ -1,5 +1,5 @@
 ﻿import { salesService } from "../services/salesService";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TriangleAlert, X } from "lucide-react";
 import { useSchedule } from "../context/ScheduleContext";
@@ -7,11 +7,14 @@ import SalesForm from "../components/sales/SalesForm";
 import SalesItemsTable from "../components/sales/SalesItemsTable";
 import SalesMatchTable from "../components/sales/SalesMatchTable";
 import SalesActions from "../components/sales/SalesActions";
+import PrintSaleReceipt from "../components/sales/SaleReceipt";
+import { getSalesOptions, saveSalesOptions } from "../services/salesOptions";
+import { hasMatchStarted, matchStartTime } from "../utils/matchStart";
 import { useScheduleMatches } from "../hooks/useScheduleMatches";
 import { matchService } from "../services/matchService";
 import { discountService, getDiscountAccounts } from "../services/discountService";
 import { calculateSalePayment, createTemporarySaleItem, getSaleOdds, validateSaleOdds } from "../services/salesDraft";
-import type { SaleBalance, SaleOddsDraft, SaleSelection, TemporarySaleItem } from "../types/sales";
+import type { SaleBalance, SaleOddsDraft, SaleSelection, TemporarySaleItem, SavedSaleBatch } from "../types/sales";
 import "../styles/sales.css";
 
 const initialOdds: SaleOddsDraft = { line: "0", adjustment: "0", odd: "1" };
@@ -23,7 +26,27 @@ export default function SalesPage() {
 
 function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; unitPrice: string }) {
   const navigate = useNavigate();
-  const { matches, teamName, refreshMatches } = useScheduleMatches(scheduleDate);
+  const [options, setOptions] = useState(getSalesOptions);
+  const [now, setNow] = useState(() => Date.now());
+  const { matches, teamName, refreshMatches } = useScheduleMatches(scheduleDate, { hideByTime: options.hideByTime, now });
+  const [receipt, setReceipt] = useState<SavedSaleBatch | null>(null);
+  const finishReceipt = useCallback(() => setReceipt(null), []);
+  useEffect(() => {
+    if (!options.hideByTime) return;
+    const next = matches.reduce((earliest, match) => {
+      const start = matchStartTime(match);
+      return start !== null && start > now ? Math.min(earliest, start) : earliest;
+    }, Infinity);
+    const timer = Number.isFinite(next) ? window.setTimeout(() => setNow(Date.now()), Math.min(2147483647, Math.max(1, next - now + 10))) : undefined;
+    function refreshClock() { setNow(Date.now()); }
+    window.addEventListener("focus", refreshClock);
+    document.addEventListener("visibilitychange", refreshClock);
+    return () => {
+      if (timer !== undefined) clearTimeout(timer);
+      window.removeEventListener("focus", refreshClock);
+      document.removeEventListener("visibilitychange", refreshClock);
+    };
+  }, [options.hideByTime, matches, now]);
   const [initial] = useState(() => {
     try { return { accounts: getDiscountAccounts(), rates: discountService.get("$CASH"), error: "" }; }
     catch { return { accounts: [{ id: "$CASH", name: "$CASH" }], rates: { bodyCommission: "", goalCommission: "", discount: "" }, error: "Unable to load customers or commission settings." }; }
@@ -60,6 +83,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
     try {
       const latest = matchService.getBySchedule(scheduleDate).find(match => match.id === next.match.id);
       if (!latest) throw new Error("ပွဲစဉ်ကို ရှာမတွေ့ပါ။");
+      if (options.hideByTime && hasMatchStarted(latest, Date.now())) throw new Error("ဤပွဲစဉ်၏ သတ်မှတ်ချိန် ကျော်လွန်သွားပါပြီ။");
       const current = { ...next, match: latest };
       setOdds(getSaleOdds(current));
       setSelection(current);
@@ -109,7 +133,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
     } catch (err) { setError(err instanceof Error ? err.message : "Unable to add temporary row."); }
   }
   function requestSave() {
-    if (savingRef.current || !items.length || savedState.error || goalWarning) return;
+    if (savingRef.current || !items.length || savedState.error || goalWarning || receipt) return;
     try {
       const draftMatches = new Set(items.map(item => item.matchId));
       const scoredMatches = matchService.getBySchedule(scheduleDate).filter(match =>
@@ -131,6 +155,13 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
       setItems([]); setSelectedItemId(null);
       resetEntry();
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      if (options.printAfterSave) {
+        try {
+          const saved = salesService.getBySchedule(scheduleDate).find(batch => batch.items.some(item => item.id === items[0].id));
+          if (!saved) throw new Error();
+          setReceipt(saved);
+        } catch { setError("အရောင်းစာရင်း သိမ်းပြီးပါပြီ။ ပရင့်အတွက် စလစ်ကို ပြန်ဖွင့်၍ မရပါ။"); }
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to save sales. Temporary entries have been kept.");
     } finally { savingRef.current = false; }
@@ -158,8 +189,8 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
       accounts={initial.accounts} accountId={accountId} onAccountChange={changeAccount} bodyCommission={rates.bodyCommission || "0"} goalCommission={rates.goalCommission || "0"}
       commission={Number(selection ? commission : items.find(item => item.id === selectedItemId)?.commission ?? 0).toFixed(2)} />
     <div className="sales-workspace">
-      <div className="sales-left-panel"><SalesItemsTable items={items} selectedId={selectedItemId} onSelect={setSelectedItemId} onRemove={id => { setItems(previous => previous.filter(item => item.id !== id)); setSelectedItemId(null); }} /><SalesActions onSave={requestSave} canSave={items.length > 0 && !savedState.error} teamCount={new Set(items.filter(item => item.type === "Body").map(item => item.teamId)).size} /></div>
-      <div className="sales-right-panel"><SalesMatchTable selectedId={selectedMatchId} onSelectRow={setSelectedMatchId} balances={balances} balancesUnavailable={!!savedState.error} scheduleDate={scheduleDate} onSelectTeam={selectTeam} onFavoriteChanged={match => {
+      <div className="sales-left-panel"><SalesItemsTable items={items} matches={matches} selectedId={selectedItemId} onSelect={setSelectedItemId} onRemove={id => { setItems(previous => previous.filter(item => item.id !== id)); setSelectedItemId(null); }} /><SalesActions onSave={requestSave} canSave={items.length > 0 && !savedState.error && !receipt} options={options} onOptionsChange={next => { setNow(Date.now()); setOptions(next); saveSalesOptions(next); }} teamCount={new Set(items.filter(item => item.type === "Body").map(item => item.teamId)).size} /></div>
+      <div className="sales-right-panel"><SalesMatchTable filter={{ hideByTime: options.hideByTime, now }} selectedId={selectedMatchId} onSelectRow={setSelectedMatchId} balances={balances} balancesUnavailable={!!savedState.error} scheduleDate={scheduleDate} onSelectTeam={selectTeam} onFavoriteChanged={match => {
         refreshMatches();
         setSelection(previous => previous?.match.id === match.id ? { ...previous, match } : previous);
       }} onOddsChanged={match => {
@@ -171,6 +202,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
       }} /></div>
     </div>
     {goalWarning && <GoalSaveWarning matches={goalWarning} onCancel={() => setGoalWarning(null)} onConfirm={() => { setGoalWarning(null); saveSales(); }} />}
+    {receipt && <PrintSaleReceipt batch={receipt} accounts={initial.accounts} onDone={finishReceipt} />}
   </section>;
 }
 

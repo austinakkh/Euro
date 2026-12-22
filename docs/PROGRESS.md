@@ -339,6 +339,8 @@ Status: Completed
 
 ## Three commission settings fields
 
+- Replaced the inline successful-save message with a compact modal and focused OK button. OK, Enter on OK or Escape dismisses the confirmation while keeping commission settings open; only successful saves show it.
+
 - Enlarged the commission dialog to 560px wide with a 460px workspace, constrained to the viewport. Expanded fields to 120px by 32px, increased text size and spacing, and kept the account list independently scrollable.
 
 - Renamed the third commission field from အလျော့ to အကောက်, including its accessible label. Storage and calculation behavior remain unchanged.
@@ -445,3 +447,13 @@ Status: Completed
 
 - Replaced the strict event-target-equals-row guard so Delete also works when a child button has keyboard focus. Clicking non-editable detail content, including direction icons, focuses its row. Inputs, selects and contenteditable regions retain text deletion; repeated, composing and modified shortcuts are ignored. The remote user's exact local browser/version remains unknown.
 - Keyboard eligibility checks and existing commission/storage checks passed. Lint and production build passed; the other PC has not yet been verified.
+## Matching Sale current-score displays
+
+- Draft Current score now displays the matching current schedule score with the same 0-0 defaults as the match table's G column. Look up by match ID so rows for different matches keep their own scores. Retain recorded entry snapshots and the explicit-goal save warning semantics.
+## Sale general options and PDF receipts
+
+- Option persistence, kickoff boundaries, invalid dates, midnight and rendered receipt contents passed isolated checks. Existing commission/storage and Delete shortcut checks passed. Lint and production build passed. Physical printer setup and browser PDF destination selection remain manual.
+
+- Renamed စာရွက် to အထွေထွ and added the four requested checkbox options in a compact, dismissible popup. Persist Print and Hide by Time preferences separately. ပွဲပြီးဖျောက် and ဖုန်းဖြင့်ပို့ရန် remain disabled without business actions.
+- With Print enabled, a successful save opens the browser print dialog for Save as PDF, using the saved slip number, account, schedule date, save time, market-marked teams, recorded odds, Units and Total Units. Receipt uses the reference's narrow layout, Copy[1], Thank You and Host[—] because machine metadata is unavailable. A print cancellation does not undo the sale.
+- Hide by Time filters matches whose scheduled local match date/time has passed, before pagination and in the entry selector. Invalid times remain visible; turning the option off restores the list. Schedule one timer for the next kickoff and refresh after window focus/visibility changes; no timer runs with the option off. Existing drafts/slips are retained.

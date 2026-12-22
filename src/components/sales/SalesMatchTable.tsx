@@ -10,8 +10,8 @@ import { ArrowBigUp, ArrowBigDown, ChevronLeft, ChevronRight, X } from "lucide-r
 import { useScheduleMatches } from "../../hooks/useScheduleMatches";
 import { formatMatchTime } from "../../utils/matchDisplay";
 
-export default function SalesMatchTable({ selectedId, onSelectRow, scheduleDate, onSelectTeam, onOddsChanged, onFavoriteChanged, balances, balancesUnavailable }: { selectedId: number | null; onSelectRow: (id: number | null) => void; balances: Map<number, SaleBalance>; balancesUnavailable: boolean; scheduleDate: string; onSelectTeam: (selection: SaleSelection) => void; onOddsChanged: (match: Match) => void; onFavoriteChanged: (match: Match) => void }) {
-  const { matches, visibleMatches, page, setPage, totalPages, teamName, refreshMatches } = useScheduleMatches(scheduleDate);
+export default function SalesMatchTable({ selectedId, onSelectRow, scheduleDate, onSelectTeam, onOddsChanged, onFavoriteChanged, balances, balancesUnavailable, filter }: { selectedId: number | null; onSelectRow: (id: number | null) => void; balances: Map<number, SaleBalance>; balancesUnavailable: boolean; scheduleDate: string; onSelectTeam: (selection: SaleSelection) => void; onOddsChanged: (match: Match) => void; onFavoriteChanged: (match: Match) => void; filter: { hideByTime: boolean; now: number } }) {
+  const { matches, visibleMatches, page, setPage, totalPages, teamName, refreshMatches } = useScheduleMatches(scheduleDate, filter);
   const { tableRef, dragging, columnWidths, header } = useResizableColumns("euro_ui_sales_match_columns_v1", ["14px", "66px", "64px", undefined, undefined, "64px", "35px", "35px", "14%", "14%", "32px"], [12, 58, 58, 64, 64, 58, 28, 28, 70, 70, 30]);
   const [oddsError, setOddsError] = useState("");
   const [oddsStatus, setOddsStatus] = useState("");

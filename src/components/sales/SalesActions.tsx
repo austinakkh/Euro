@@ -1,5 +1,8 @@
 ﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useId, useRef } from "react";
+import type { MouseEvent } from "react";
+import type { SalesOptions } from "../../services/salesOptions";
 
 import {
   Save,
@@ -10,9 +13,18 @@ import {
   VolumeX,
 } from "lucide-react";
 
-export default function SalesActions({ teamCount = 0, onSave, canSave }: { teamCount?: number; onSave: () => void; canSave: boolean }) {
+export default function SalesActions({ teamCount = 0, onSave, canSave, options, onOptionsChange }: { teamCount?: number; onSave: () => void; canSave: boolean; options: SalesOptions; onOptionsChange: (options: SalesOptions) => void }) {
   const navigate = useNavigate();
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const menuId = useId();
+  const menuRef = useRef<HTMLDivElement>(null);
+  function positionMenu(event: MouseEvent<HTMLButtonElement>) {
+    const menu = menuRef.current;
+    if (!menu) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 228))}px`;
+    menu.style.top = `${Math.max(8, rect.top - 164)}px`;
+  }
 
   return (
     <div className="sales-actions">
@@ -33,20 +45,29 @@ export default function SalesActions({ teamCount = 0, onSave, canSave }: { teamC
           <button
             type="button"
             className="sales-action-button"
-            disabled
+            popoverTarget={menuId}
+            onClick={positionMenu}
           >
             <FilePenLine />
-            <span>စာရွက်</span>
+            <span>အထွေထွ</span>
           </button>
 
           <button
             type="button"
             className="sales-split-dropdown"
-            aria-label="Slip options"
-            disabled
+            aria-label="အထွေထွ"
+            popoverTarget={menuId}
+            onClick={positionMenu}
           >
             <ChevronDown />
           </button>
+        </div>
+
+        <div ref={menuRef} id={menuId} popover="auto" className="sales-options-menu" aria-label="အထွေထွ">
+          <label><input type="checkbox" checked={options.printAfterSave} onChange={event => onOptionsChange({ ...options, printAfterSave: event.target.checked })} />ပရင့်ထုတ်</label>
+          <label><input type="checkbox" disabled />ပွဲပြီးဖျောက်</label>
+          <label><input type="checkbox" checked={options.hideByTime} onChange={event => onOptionsChange({ ...options, hideByTime: event.target.checked })} />အချိန်ဖြင့်ဖျောက်</label>
+          <label><input type="checkbox" disabled />ဖုန်းဖြင့်ပို့ရန်</label>
         </div>
 
         <button

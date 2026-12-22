@@ -3,10 +3,13 @@ import ResizableTableHeader from "../common/ResizableTableHeader";
 import { useResizableColumns } from "../../hooks/useResizableColumns";
 import { ArrowBigDown, ArrowBigUp } from "lucide-react";
 import type { TemporarySaleItem } from "../../types/sales";
+import type { Match } from "../../types/match";
+import { useMemo } from "react";
 
-export default function SalesItemsTable({ items, selectedId, onSelect, onRemove }: {
-  items: TemporarySaleItem[]; selectedId: string | null; onSelect: (id: string) => void; onRemove: (id: string) => void;
+export default function SalesItemsTable({ items, matches, selectedId, onSelect, onRemove }: {
+  items: TemporarySaleItem[]; matches: Match[]; selectedId: string | null; onSelect: (id: string) => void; onRemove: (id: string) => void;
 }) {
+  const scores = useMemo(() => new Map(matches.map(match => [match.id, `${match.homeGoals ?? 0}-${match.awayGoals ?? 0}`])), [matches]);
   const { tableRef, dragging, columnWidths, header } = useResizableColumns("euro_ui_sales_draft_columns_v1", ["3%", "10%", "26%", "17%", "4%", "9%", "6%", "10%", "7%", "8%"]);
   const selectedIndex = items.findIndex(item => item.id === selectedId);
   const page = selectedIndex >= 0 ? Math.floor(selectedIndex / 100) : 0;
@@ -38,7 +41,7 @@ export default function SalesItemsTable({ items, selectedId, onSelect, onRemove 
           title={`ပေးငွေ: ${item.payment.toFixed(2)}`}>
           <td className="sales-draft-row-control"><span className="sales-draft-indicator">{item.id === selectedId ? "▸" : ""}</span><button type="button" className="sales-remove-item" title="Remove entry" aria-label={`Remove ${item.teamName} temporary entry`} onClick={event => { event.stopPropagation(); onRemove(item.id); }}>×</button></td><td title={item.type === "Body" ? "ဘော်ဒီ" : "ဂိုးပေါင်း"}>{item.type === "Body" ? "ဘော်ဒီ" : "ဂိုးပေါင်း"}</td><td className="sales-draft-match-name" title={item.matchName}>{item.matchName}</td><td title={item.teamName}>{item.teamName}</td>
           <td className="sales-entry-direction" title={item.direction === "up" ? "Upper / Over" : "Lower / Under"}>{item.direction === "up" ? <ArrowBigUp className="sales-over-arrow" aria-label="Up" /> : <ArrowBigDown className="sales-under-arrow" aria-label="Down" />}</td>
-          <td>{item.units}</td><td>{item.odd}</td><td title={item.type === "Body" ? "HDP" : "O/U"}>{item.hdp}</td><td>{item.score}</td><td title="Commission / Discount (%)">{item.commission.toFixed(2)}</td>
+          <td>{item.units}</td><td>{item.odd}</td><td title={item.type === "Body" ? "HDP" : "O/U"}>{item.hdp}</td><td>{scores.get(item.matchId) ?? item.score}</td><td title="Commission / Discount (%)">{item.commission.toFixed(2)}</td>
         </tr>)}</tbody>
       </table>
     </div>

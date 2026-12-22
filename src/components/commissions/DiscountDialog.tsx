@@ -60,7 +60,6 @@ const dialog = dialogRef.current;
           if (!event.repeat) fieldRefs.current[(index + 1) % 3]?.focus();
         }} onChange={event => { setSettings({ ...settings, [field]: event.target.value }); setStatus(""); setError(""); }} /></label>)}</div>
         {error && <p className="discount-error" role="alert">{error}</p>}
-        <p className="discount-status" role="status">{status}</p>
         <div className="discount-buttons">
           <button type="submit" disabled={!accountId}><Save color="#2878b5" />သိမ်းရန်</button>
           <button type="button" onClick={() => { load(accountId); }}><RefreshCw color="#16a34a" />အသစ်ပြန်</button>
@@ -68,6 +67,21 @@ const dialog = dialogRef.current;
         </div>
       </form>
     </div>
+    {status && <SaveConfirmation message={status} onDismiss={() => setStatus("")} />}
+  </dialog>;
+}
+
+function SaveConfirmation({ message, onDismiss }: { message: string; onDismiss: () => void }) {
+  const confirmationRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = confirmationRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+  return <dialog ref={confirmationRef} className="discount-save-confirmation" role="alertdialog" aria-labelledby="discount-save-message"
+    onCancel={event => { event.preventDefault(); event.stopPropagation(); onDismiss(); }}>
+    <p id="discount-save-message">{message}</p>
+    <button type="button" autoFocus onClick={onDismiss}>OK</button>
   </dialog>;
 }
 
