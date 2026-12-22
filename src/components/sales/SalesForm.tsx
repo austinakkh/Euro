@@ -4,6 +4,7 @@ import type { Match } from "../../types/match";
 import type { SaleOddsDraft, SaleSelection } from "../../types/sales";
 import { formatSaleBalance } from "../../services/salesDraft";
 import { handleSaleEnter } from "../../utils/entryKeyboard";
+import SearchableSelect from "../common/SearchableSelect";
 
 type NumberFieldProps = {
   value?: string; label: string; readOnly?: boolean; integer?: boolean;
@@ -36,7 +37,7 @@ export default function SalesForm(props: SalesFormProps) {
   const { selection, matches, teamName, onSelectTeam, units, payment, totalUnits, totalPayment, onUnitsChange, onPaymentChange, paymentRef, unitRef, oddsRef, odds, onOddsChange, onOddsEnter, onUnitsEnter, onAddItem, accounts, accountId, onAccountChange, bodyCommission, goalCommission, commission } = props;
   return <div className="sales-form-scroll"><div className="sales-form">
     <div className="sales-form-group sales-customer-group">
-      <div className="sales-field"><label htmlFor="sales-customer">ထိုးသား/ဒိုင်</label><div className="sales-inline"><select id="sales-customer" value={accountId} onChange={event => onAccountChange(event.target.value)}>{accounts.map(account => <option key={account.id} value={account.id}>{account.name}</option>)}</select><button type="button" className="sales-more-button" disabled>...</button></div></div>
+      <div className="sales-field"><label htmlFor="sales-customer">ထိုးသား/ဒိုင်</label><div className="sales-inline"><SearchableSelect inputId="sales-customer" autoFocus portal ariaLabel="ထိုးသား/ဒိုင်" value={accountId} onChange={onAccountChange} options={accounts.map(account => ({ value: account.id, label: account.name }))} /><button type="button" className="sales-more-button" disabled>...</button></div></div>
       <div className="sales-field"><label htmlFor="sales-match">ပွဲစဉ်</label><select id="sales-match" value={selection?.match.id ?? ""} onChange={event => { const match = matches.find(item => item.id === Number(event.target.value)); if (match) onSelectTeam(selection && selection.kind !== "Body" ? { match, kind: selection.kind, teamId: null } : { match, kind: "Body", teamId: match.homeTeamId }); }}><option value=""></option>{matches.map(match => <option key={match.id} value={match.id}>{teamName(match.homeTeamId)} -vs- {teamName(match.awayTeamId)}</option>)}</select></div>
       <div className="sales-field"><label htmlFor="sales-team">အသင်း</label><select id="sales-team" value={selection?.kind === "Body" ? selection.teamId : selection?.kind ?? ""} onChange={event => { if (selection) onSelectTeam({ match: selection.match, kind: "Body", teamId: Number(event.target.value) }); }}><option value=""></option>{selection && selection.kind !== "Body" && <option value={selection.kind}>{selection.kind === "Over" ? "↑ Over" : "↓ Under"}</option>}{selection && [selection.match.homeTeamId, selection.match.awayTeamId].map(id => <option key={id} value={id}>{teamName(id)}</option>)}</select></div>
     </div>

@@ -1,4 +1,5 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
 
 import "../../styles/searchable-select.css";
@@ -16,6 +17,9 @@ type Props = {
   placeholder?: string;
   disabled?: boolean;
   ariaLabel: string;
+  inputId?: string;
+  autoFocus?: boolean;
+  portal?: boolean;
 };
 
 export default function SearchableSelect({
@@ -25,6 +29,9 @@ export default function SearchableSelect({
   placeholder = "",
   disabled = false,
   ariaLabel,
+  inputId,
+  autoFocus = false,
+  portal = false,
 }: Props) {
   const listId = useId();
 
@@ -35,6 +42,36 @@ export default function SearchableSelect({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+
+  useLayoutEffect(() => {
+    if (!open && document.activeElement === inputRef.current) inputRef.current?.select();
+  }, [open, value]);
+
+  useLayoutEffect(() => {
+    if (!open || !portal) return;
+    function positionDropdown() {
+      const input = inputRef.current;
+      const list = listRef.current;
+      if (!input || !list) return;
+      const rect = (containerRef.current ?? input).getBoundingClientRect();
+      const width = Math.min(rect.width, window.innerWidth - 16);
+      const below = window.innerHeight - rect.bottom - 8;
+      const above = rect.top - 8;
+      const upwards = below < 120 && above > below;
+      list.style.width = `${width}px`;
+      list.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - width - 8))}px`;
+      list.style.maxHeight = `${Math.max(32, Math.min(258, upwards ? above : below))}px`;
+      list.style.top = upwards ? "auto" : `${rect.bottom}px`;
+      list.style.bottom = upwards ? `${window.innerHeight - rect.top}px` : "auto";
+    }
+    positionDropdown();
+    window.addEventListener("resize", positionDropdown);
+    window.addEventListener("scroll", positionDropdown, true);
+    return () => {
+      window.removeEventListener("resize", positionDropdown);
+      window.removeEventListener("scroll", positionDropdown, true);
+    };
+  }, [open, portal]);
 
   const selected = options.find(
     (option) => option.value === value
@@ -74,7 +111,7 @@ export default function SearchableSelect({
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
       if (
-        !containerRef.current?.contains(
+        !listRef.current?.contains(event.target as Node) && !containerRef.current?.contains(
           event.target as Node
         )
       ) {
@@ -123,6 +160,8 @@ export default function SearchableSelect({
     >
       <div className="searchable-select-field">
         <input
+          id={inputId}
+          autoFocus={autoFocus}
           ref={inputRef}
           type="text"
           role="combobox"
@@ -139,12 +178,15 @@ export default function SearchableSelect({
           disabled={disabled}
           placeholder={placeholder}
           value={open ? query : selected?.label ?? ""}
+          onFocus={event => event.currentTarget.select()}
+          onClick={event => { if (!open) event.currentTarget.select(); }}
           onChange={(event) => {
             setQuery(event.target.value);
             setActiveIndex(0);
             setOpen(true);
           }}
           onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing) return;
             if (event.key === "ArrowDown") {
               event.preventDefault();
 
@@ -209,12 +251,17 @@ export default function SearchableSelect({
         </button>
       </div>
 
-      {open && !disabled && (
+      {open && !disabled && (portal ? createPortal(renderOptions(), document.body) : renderOptions())}
+    </div>
+  );
+
+  function renderOptions() {
+    return (
         <div
           id={listId}
           role="listbox"
           ref={listRef}
-          className="searchable-select-options"
+          className={`searchable-select-options${portal ? " searchable-select-options-portal" : ""}`}
         >
           {filteredOptions.map((option, index) => (
             <div
@@ -242,11 +289,10 @@ export default function SearchableSelect({
 
           {filteredOptions.length === 0 && (
             <div className="searchable-no-results">
-              No results found.
+              ရှာမတွေ့ပါ။
             </div>
           )}
         </div>
-      )}
-    </div>
-  );
+    );
+  }
 }

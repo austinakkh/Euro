@@ -165,6 +165,8 @@ Sale checks latest schedule matches at Save time rather than relying on displaye
 Track only the three user-approved public team/league CSVs. Generate ignored mock JSON using the existing validated converter during predev/prebuild so a fresh checkout can build without private local files. CSVs remain build inputs, not browser-fetched files; original IDs and relationships are preserved. Demo writes remain browser-local.
 ## Commission entry and winning-fee semantics
 
+The user's latest interaction rule supersedes live entry previews: Amount and default Payment derive from committed temporary rows, not Units text while typing. Enter on Units validates, calculates commission and appends the row; only then do totals change. The customer/dealer native select receives initial focus so keyboard type-ahead works immediately.
+
 Body and Goal commission are account-specific percentages deducted from the entry amount immediately; they are independent of the stored discount property, which represents အကောက်. Sale displays the commission-adjusted amount and default payment during entry, reverting to draft totals after adding the row. A pending entry preview is excluded when saving existing drafts.
 
 New lines snapshot winningFeePercent for အကောက်. Absence on legacy lines means unknown, not the customer's current rate. Validation accepts legacy absence and rejects invalid new percentages. Existing slip edits preserve this snapshot through object spreads.

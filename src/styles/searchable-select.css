@@ -101,8 +101,11 @@
 }
 
 .searchable-no-results {
-  padding: 10px;
+  padding: 6px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 
   color: #64748b;
   font-size: 13px;
 }
+.searchable-select-options-portal { position: fixed; right: auto; min-width: 0; box-sizing: border-box; z-index: 1000; font-family: "Myanmar Text", "Segoe UI", sans-serif; }

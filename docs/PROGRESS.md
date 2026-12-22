@@ -429,6 +429,12 @@ Status: Completed
 - User confirmed all three team/league CSVs are public and approved publishing them for a live demo. Added narrow Git ignore exceptions for those files and automatic JSON generation before development/build. Kept other exports and generated JSON ignored; documented the static build and per-browser demo storage in docs/DEMO.md.
 ## Live commission amounts and winning fee rules
 
+- Changed searchable dropdown empty text to ရှာမတွေ့ပါ။ and constrained the portal dropdown to the field width. Removed the inherited viewport-sized minimum width causing the oversized message.
+
+- Replaced the Sale customer/dealer native select with the existing searchable combobox. It is focused on opening, supports Burmese/English typed filtering, arrow navigation and Enter selection, and commits only existing accounts. Its dropdown renders in a portal so the compact form's scroll container cannot clip the options.
+
+- Latest entry behavior: focus ထိုးသား/ဒိုင် automatically when Sale opens for keyboard account selection. Typing Units no longer updates Amount or Payment or clears a manually entered payment. Enter validates and adds the row through the existing handler, then refreshes totals with commission deducted and the default payment rounded to an integer.
+
 - Made Sale ပေးငွေ accept non-negative whole numbers only and rounded its default to the nearest whole amount. Calculated Amount retains cents; saved received payment uses the displayed whole-number value.
 
 - Confirmed Body/Goal commission as an immediate entry percentage reduction: 1,000 units × 100 at 2% displays 98,000 in Amount and default Payment. Live fields follow the selected market and account, and selected draft rows retain their saved commission display. Draft totals return after entry. Saving existing drafts excludes a pending unsaved entry's preview amount.

@@ -209,6 +209,10 @@
   flex: 1;
   min-width: 0;
 }
+.sales-inline > .searchable-select { flex: 1; min-width: 0; }
+.sales-form .searchable-select-field { height: 24px; }
+.sales-form .searchable-select-field input { height: 22px; border: 0; font: inherit; }
+.sales-form .searchable-select-field button { width: 22px; }
 
 .sales-odds-fields > input:first-child {
   flex: 0.65;
