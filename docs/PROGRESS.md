@@ -441,3 +441,7 @@ Status: Completed
 - Capture the account's အကောက် rate on each new line as winningFeePercent without reducing entry payment. Saved rates survive later account changes; old slips without the snapshot remain readable and are not assigned a historical rate.
 - Added a separately tested payout calculation for an explicitly supplied result and profit: fee applies to winning profit only; ties return the supplied stake and losses return zero. The confirmed 20% and 100% wins at 5% fee yield 19% and 95% net profit. Automatic score/odds settlement is not connected: negative-line adjustments and Goal outcome examples remain unconfirmed.
 - Isolated settings, entry deduction, persistence, fee, tie/loss and legacy compatibility checks passed via node scripts/check-commissions.mjs. Lint and production build passed.
+## Slip Delete focus handling
+
+- Replaced the strict event-target-equals-row guard so Delete also works when a child button has keyboard focus. Clicking non-editable detail content, including direction icons, focuses its row. Inputs, selects and contenteditable regions retain text deletion; repeated, composing and modified shortcuts are ignored. The remote user's exact local browser/version remains unknown.
+- Keyboard eligibility checks and existing commission/storage checks passed. Lint and production build passed; the other PC has not yet been verified.

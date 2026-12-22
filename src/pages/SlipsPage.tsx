@@ -10,6 +10,7 @@ import { getDiscountAccounts } from "../services/discountService";
 import { salesService } from "../services/salesService";
 import { scheduleService } from "../services/scheduleService";
 import { slipTotals, summarizeSlips } from "../services/slips";
+import { shouldDeleteRow } from "../utils/rowDelete";
 import "../styles/slips.css";
 
 const size = 100;
@@ -146,9 +147,9 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
     }
   }
   function handleDelete(event: KeyboardEvent<HTMLTableRowElement>, remove: () => void) {
-    if (event.key !== "Delete" || event.repeat || event.nativeEvent.isComposing ||
-        event.target !== event.currentTarget) return;
+    if (!shouldDeleteRow(event)) return;
     event.preventDefault();
+    event.stopPropagation();
     remove();
   }
   return <>
@@ -204,7 +205,9 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
               revise(selected.id, { kind: "edit", itemId: item.id, field, value });
             return <tr key={item.id} tabIndex={0} className={activeItem === item.id ? "active" : ""}
               onFocus={() => setActiveItem(item.id)}
-              onClick={e => { if (e.target instanceof HTMLTableCellElement) e.currentTarget.focus(); }}
+              onClick={event => {
+                if (event.target instanceof Element && !event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) event.currentTarget.focus();
+              }}
               onKeyDown={event => handleDelete(event, remove)}>
               <td>{item.matchName}</td><td>{item.teamName}</td><td>{item.type === "Body" ? "ဘော်ဒီ" : "ဂိုးပေါင်း"}</td>
               <td>{item.direction === "up" ? <ArrowBigUp color="#bc2323" fill="#ff6258" size={18} /> : <ArrowBigDown color="#087036" fill="#30d475" size={18} />}</td>
