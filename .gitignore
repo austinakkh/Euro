@@ -67,3 +67,8 @@ src-tauri/target/
 
 /database/seeds/*.csv
 /src/data/mock/*.json
+
+# Public team/league reference data approved for the demo.
+!/database/seeds/team_cleaned.csv
+!/database/seeds/league_cleaned.csv
+!/database/seeds/team_and_league_cleaned.csv

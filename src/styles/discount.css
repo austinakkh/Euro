@@ -1,19 +1,20 @@
 ﻿.discount-dialog { width: 420px; max-width: calc(100vw - 24px); padding: 0; border: 2px solid #54bfea; background: #f4fcff; color: #243447; font: 12px "Myanmar Text", sans-serif; }
 .discount-dialog::backdrop { background: rgb(0 0 0 / 30%); }
+.discount-dialog { width: 560px; max-height: calc(100dvh - 24px); overflow: auto; font-size: 14px; }
 .discount-dialog * { box-sizing: border-box; }
 .discount-title { display: flex; align-items: center; justify-content: space-between; height: 25px; padding: 2px 5px; background: linear-gradient(#71dcf9, #008dc8); color: white; }
 .discount-title span { display: flex; align-items: center; gap: 4px; }
 .discount-title button { display: flex; background: #e53935; border: 1px solid #c5f2ff; color: white; cursor: pointer; }
-.discount-workspace { display: grid; grid-template-columns: 44% minmax(0, 1fr); min-height: 350px; }
-.discount-accounts { overflow: auto; max-height: 370px; border-right: 2px solid #b7dcec; background: white; }
+.discount-workspace { display: grid; grid-template-columns: 40% minmax(0, 1fr); min-height: min(460px, calc(100dvh - 60px)); }
+.discount-accounts { overflow: auto; max-height: min(460px, calc(100dvh - 60px)); border-right: 2px solid #b7dcec; background: white; }
 .discount-account-heading { padding: 2px 14px; background: #cfedf9; border-bottom: 1px solid #b7dcec; }
 .discount-accounts button { display: block; width: 100%; border: 0; border-bottom: 1px solid #daeef7; padding: 3px 10px; text-align: left; background: white; color: #243447; cursor: pointer; font: inherit; }
 .discount-accounts button.active { background: #0078ba; color: white; }
-.discount-form { display: flex; flex-direction: column; min-width: 0; padding: 18px 12px 14px; }
-.discount-fields { display: grid; gap: 8px; }
-.discount-fields label { display: grid; grid-template-columns: 1fr 90px; align-items: center; gap: 4px; }
-.discount-fields label span { font-size: 11px; white-space: nowrap; }
-.discount-fields input { width: 100%; min-width: 0; height: 24px; border: 1px solid #a0c5e8; padding: 2px 4px; text-align: right; color: #243447; }
+.discount-form { display: flex; flex-direction: column; min-width: 0; padding: 22px 16px 18px; }
+.discount-fields { display: grid; gap: 12px; }
+.discount-fields label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 120px); align-items: center; gap: 8px; }
+.discount-fields label span { font-size: 13px; }
+.discount-fields input { width: 100%; min-width: 0; height: 32px; border: 1px solid #a0c5e8; padding: 4px 7px; text-align: right; color: #243447; }
 .discount-buttons { margin-top: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
 .discount-buttons button { display: flex; align-items: center; gap: 5px; min-width: 96px; padding: 3px; font: inherit; border: 1px solid #a0c5e8; border-radius: 3px; background: linear-gradient(#f0fbff, #bde8f8); cursor: pointer; }
 .discount-buttons svg { width: 23px; height: 23px; }

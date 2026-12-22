@@ -1,0 +1,2691 @@
+﻿id,english_name,myanmar_name,net_name
+1,Manchester City,မန်စီးတီး,Manchester City
+10,West Bromwich(WBA),ဝက်ဘရွန်း,West Bromwich(WBA)
+100,Mexico,မက္ကစီကို,Mexico
+1000,Radom,ရာဒန်,Radom
+1001,Craivoa,ခရိုင်အိုဗာ,Craivoa
+1002,Thun,သွန်း,Thun
+1003,Fredericia,ဖရီဒါစီယာ,Fredericia
+1004,Hearts,ဟတ်,Hearts
+1005,Queen,ကွင်း,Queen
+1006,Grasshopper,ဂရပ်ဟော့ပါး,Grasshopper
+1007,Barrow,ဘာရိုး,Barrow
+1008,PSV,PSV,PSV
+1009,Wycombe wander,ဝိုင်ကမ်ဘီဝင်းဒါး,Wycombe wander
+101,Croatia,ခရိုအေးရှား,Croatia
+1010,RW Essen,ဝစ်အဆန်,RW Essen
+1011,Uerdingen,အန်ဒါဂျင်,Uerdingen
+1012,Kobenhavn B,ကိုပင်ဟေဂင်B,Kobenhavn B
+1013,Covilha,ကိုဗီဟာ,Covilha
+1014,Penafiel,ပီနာဖီး,Penafiel
+1015,Arouca,အေရိုကာ,Arouca
+1016,Sepsi,ဆက်စီ,Sepsi
+1017,Mafra U23,မာဖရာ U23,Mafra
+1018,Feirense,ဖီရန်ဆီ,Feirense
+1019,Crawley,ခရူလေ,Crawley
+102,Cameroon,ကင်မရွန်း,Cameroon
+1020,Vilafranquense,ဗီလာဖရန်ကွီ,Vilafranquense
+1021,FC FCSB,စတူအာဘူခါရက်,FC FCSB
+1022,Drogheda,ဒရော့ဟီဒါ,Drogheda
+1023,Chaves,ချာဘတ်,Chaves
+1024,Karagumruk,ကာရာဂူမတ်,Karagumruk
+1025,Ayr united,အားUTD,Ayr united
+1026,Inverness,ွှအင်ဗားနက်,Inverness
+1027,Greenock,ဂရင်းနော့,Greenock
+1028,Inverness,အင်ဗားနက်,Inverness
+1029,Sovetov,ဆိုဗီတော့,Sovetov
+103,Netherlands,နယ်သာလန်,Netherlands
+1030,St.Patrick's,စိန့်ပက်ထရစ်,St.Patrick's
+1031,Winterthur,ဝင်းတားသား,Winterthur
+1032,Vizela,ဗီဇီလာ,Vizela
+1033,Benfica B,ဘင်ဖီကာB,Benfica B
+1034,Arouca,အော်ရိုကာ,Arouca
+1035,Covilha,ကိုဗီဟာ,Covilha
+1036,Vasalunds,ဗာဆာလန်,Vasalunds
+1037,Bradford City,ဘရက်ဖို့စီးတီး,Bradford City
+1038,WSG Swarovski,WSGတီရော,WSG Swarovski
+1039,Crairvoa,ကရိုင်အိုဗာ,Crairvoa
+104,Chile,ချီလီ,Chile
+1040,Tychy,တီချီ,Tychy
+1041,Jastrzebie,ဂျက်စတာဇီဘီ,Jastrzebie
+1042,Longford,လောင်းဖို့,Longford
+1043,Aarau,အာရူး,Aarau
+1044,GAIS,ဂေးဂိုတီဘော့,GAIS
+1045,Gaz Metan,ဂတ်မီတန်,Gaz Metan
+1046,Skive,စကီဗီ,Skive
+1047,Vendsyssel,ဗန်ဒီဇယ်,Vendsyssel
+1048,Varnamo,ဗာနာမို,Varnamo
+1049,TPS Targu,TPSတာကူး,TPS Targu
+105,Spain U19,စပိန်U19,SpainU19
+1050,JIPPO,ဂျစ်ပို,JIPPO
+1051,Klubi,ကလူဘီ,Klubi
+1052,Rumily,ရူမီလီ,Rumily
+1053,Brno,ဘာနို,Brno
+1054,Landskrona,လန်ခရိုနာ,Landskrona
+1055,Villefranche,ဗယ်လီဖရန်ချီ,Villefranche
+1056,Viborg,ဗီဘော့,Viborg
+1057,Ried,ရိဒ်,Ried
+1058,St.Poelten,စိန့်ပိုတန်,St.Poelten
+1059,Hartberg,ဟတ်ဘတ်,Hartberg
+106,Australia,သြစတေးလျ,Australia
+1060,Soligorsk,ဆိုလီဂေါ့,Soligorsk
+1061,Dinamo Minsk,ဒိုင်နမိုမင့်,Dinamo Minsk
+1062,Mozyr,မိုဇာ,Mozyr
+1063,Gomel,ဂိုမယ်,Gomel
+1064,Kopavogs,ကိုပါဗိုဂါ,Kopavogs
+1065,Akranes,အက်ကရာနက်,Akranes
+1066,Akureyri,အကူရေရီ,Akureyri
+1067,Breidablik,ဘရီဒါဘလစ်,Breidablik
+1068,Stjarnan,စိန့်ဂျာနန်,Stjarnan
+1069,Fylkir,ဖယ်ကာ,Fylkir
+107,Colombia,ကိုလံဘီယာ,Colombia
+1070,Keflavik,ကီဖလာဗစ်,Keflavik
+1071,Valur,ဗယ်လာ,Valur
+1072,Valur,ဘယ်လာ,Valur
+1073,Leiknir,လိုက်နာ,Leiknir
+1074,Vantar,ဗန်တာ,Vantar
+1075,Vitebsk,ဗီတီဘတ်,Vitebsk
+1076,Smorgon,စမော်ဂွန်,Smorgon
+1077,Rukh Brest,ရတ်ဘရက်,Rukh Brest
+1078,Widzew,ဝစ်ဇီး,Widzew
+1079,UCD,ဒုဘလင်,UCD
+108,Greece,ဂရိ,Greece
+1080,Athlone,အက်လုံး,Athlone
+1081,Galway,ဂဲလ်ဝေး,Galway
+1082,Treaty,ထရီတီ,Treaty
+1083,Cork city,ကော့စီးတီး,Cork city
+1084,Ramblers,ရန်ဘယ်လာ,Ramblers
+1085,Cabinteely,ကာဘင်တီလီ,Cabinteely
+1086,Bray,ဘရေး,Bray
+1087,Wexford,ဝိတ်ဖို့,Wexford
+1088,HQL,ဟာကျူးလက်,HQL
+1089,Grorud,ဂရိုရတ်,Grorud
+109,Cote D Ivoire,Cote D Ivoire,Cote D Ivoire
+1090,Bryne,ဘရိုင်နီ,Bryne
+1091,Hamkam,ဟန်ကန်,Hamkam
+1092,Fredrikstad,ဖက်ဒရစ်,Fredrikstad
+1093,PK35,PK35,PK35
+1094,Xanthi,ဇန်သီ,Xanthi
+1095,Guinea,ဂီနီယာ,Guinea
+1097,Boca juniors,ဘိုကာဂျူနီယာ,Boca juniors
+1098,Racing club,ရေဆင်းကလပ်,Racing club
+11,Huddersfield Town,ဟတ်ဒါဖီး,Huddersfield Town
+110,Japan,ဂျပန်,Japan
+1100,Alessandira,အလက်ဇန်ဒရီယာ,Alessandira
+1101,Feralpisalo,ဖီယာပီဆာလို,Feralpisalo
+1102,Padova,ပါတိုဗာ,Padova
+1103,Renate,ရိနိတ်,Renate
+1104,Suditrol,ဆက်တီရော,Suditrol
+1105,Avellino,အဗယ်လီနို,Avellino
+1106,Mioveni,မီယိုဗန်နီ,Mioveni
+1108,Renate,ရီနိတ်,Renate
+1109,Nigeria U20,နိုင်ဂျီးရီးယားU20,Nigeria
+111,Costa Rica,ကော့စတာရီကာ,Costa Rica
+1110,KUFU,KUFU,KUFU
+1111,PEPO,ပီပို,PEPO
+1112,Reipas,ရီပက်,Reipas
+1113,KaPa,ကာပါ,KaPa
+1114,NJS,နာမီဂျာဗီ,NJS
+1115,Akatemia,အကာတီမီယာ,Akatemin
+1116,Salpa,ဆလွန်း,Salpa
+1117,LKS Lodz,LKS လိုဒက်,LKS Lodz
+1118,Termalicza,တာမယ်လီကာ,Termalicza
+1119,Korona,ကိုရိုနာ,Korona
+112,Uruguay,ဥရုဂွေး,Uruguay
+1120,Senegal,ဆီနီဂေါ,Senegal
+1121,Zambia,ဇမ်ဘီယာ,Zambia
+1122,Osters,အော်စတာ,Osters
+1123,Resovia,ရီဆိုဗီယာ,Resovia
+1124,Chrobry,ခရိုဘရီ,Chrobry
+1125,Belchatow,ဘယ်ချာတော,Belchatow
+1126,Jastrzebie,ဂျက်စတာဇီဘီ,Jastrzebie
+1127,Legnica,လက်နီကာ,Legnica
+1128,ွွွွStomil,ဆတိုမယ်,ွွွွStomil
+1129,ReykJavik,ရီဂျာဗစ်,ReykJavik
+113,Italy,အီတလီ,Italy
+1130,Vestri,ဗက်စထရီ,Vestri
+1131,Akureyri,အကူရေရီ,Akureyri
+1132,Vikingur,ဗိုက်ကင်းဂါ,Vikingur
+1133,Chesterfield,ချက်စတာဖီး,Chesterfield
+1134,ွွSlovakia,ဆလိုဗက်ကီးယား,ွွSlovakia
+1135,Mali,မာလီ,Mali
+1136,Bromley,ဘရွန်လေ,Bromley
+1137,Morocco U23,မော်ရိုကို,Morocco
+1138,Cape Verde,ကိတ်ဗာဒီ,Cape Verde
+1139,Mexico U23,မက္ကဆီကိုU23,Mexico U23
+114,England,အင်္ဂလန်,England
+1140,Saudi U23,ဆော်ဒီU23,Saudi U23
+1141,Saeby,ဆေးဘိုင်,Saeby
+1142,Junior,ဂျုနီယာ,Junior
+1143,Millonarios,မီလွန်နာ,Millonarios
+1144,Tolima,တိုလီမာ,Tolima
+1145,La Equidad,လာအီကွတ်ဒက်,La Equidad
+1146,Jolnir,ဂျိုနာ,Jolnir
+1147,Kordrengir,ကော်ရန်ကာ,Kordrengir
+1148,Grotta,ဂရော့တ,Grotta
+1149,Selfoss,ဆဲလ်ဖော့,Selfoss
+1150,Fram,ဖရန်း,Fram
+1151,Throttur,သရော့တာ,Throttur
+1152,Grindavik,ဂရင်ဒါဗစ်,Grindavik
+1153,Tunisia,တူနီးရှား,Tunisia
+1154,Athione Town,အက်သလိုနီ,Athione Town
+1155,FC Minsk,FC မင့်,FC Minsk
+1156,Energetik BGU,အန်နာဂျက်တစ်,Energetik BGU
+1157,Burkina Faso,ဘာကီနာဖာဆို,Burkina Faso
+1158,Rechitsa,ရီချစ်ဆာ,Rechitsa
+1159,Borisov,ဘိုရီဆော့,Borisov
+116,Switzerland,ဆွစ်ဇာလန်,Switzerland
+1160,Grodno,ဂရော့နို,Grodno
+1161,Isloch,အစ်စလော့,Isloch
+1162,Atletico MG,အလက်တီကို MG,Atletico MG
+1163,ွွSao Paulo,ဆာပေါ်လို,ွွSao Paulo
+1164,Flamengo,ဖလာမန်ဂို,Flamengo
+1165,America MG,အမေရိကMG,America MG
+1166,ြGremio,ဂရီမီယို,ြGremio
+1167,Paranaense,ပါရာနန်စီ,Paranaense
+1168,Torpedo,တော်ပီဒို,Torpedo
+1169,ုkR Reykjavik,KR ရေဂျာဗစ်,ုkR Reykjavik
+117,Ecuador,အီကွေဒေါ,Ecuador
+1170,Espanola,အက်စပန်နိုလာ,Espanola
+1171,BostoRiver,ဘော်စတွန်ရေဗာ,BostoRiver
+1172,UAE,UAE,UAE
+1173,Saudi,ဆော်ဒီ,Saudi
+1174,Uzbekistan,ဥစစ်ဘက်,Uzbekistan
+1175,Akranes,အာကရာနက်,Akranes
+1176,ႈInternacional,အင်တာနေစီယွန်နယ်,ႈInternacional
+1177,Chapecoense AF,ချာပီကိုအန်စီ,Chapecoense AF
+1178,CA Atlanta,CA အတ္တလန်တာ,CA Atlanta
+1179,Quilmes,ကွေမက်,Quilmes
+118,Honduras,ဟွန်ဒူးရပ်စ်,Honduras
+1180,Tigre,တီဂရီ,Tigre
+1181,Mitre,မိုင်တာ,Mitre
+1182,Cuiaba,ကူရီရာဘာ,Cuiaba
+1183,Ceara,ဆီယာရာ,Ceara
+1184,Bahia,ဘာဟီရာ,Bahia
+1185,Belgrano,ဘယ်ဂရန်နို,Belgrano
+1186,Mendoza,မန်ဒိုဇာ,Mendoza
+1187,San Telmo,ဆန်တယ်မို,San Telmo
+1188,Guemes,ဂူမက်,Guemes
+1189,Moron,မိုရွန်,Moron
+119,Argentina,အာဂျင်တီးနား,Argentina
+1190,Villa Dalmine,ဗီလာဒယ်မိုင်း,Villa Dalmine
+1191,Rafaela,ရာဖေးလာ,Rafaela
+1192,ႈInstituto,အင်စတီကျုတို,ႈInstituto
+1193,Brown,ဘရောင်း,Brown
+1194,Tristan,ထရစ်စတန်,Tristan
+1195,Juniors,ဂျုနီယာ,Juniors
+1197,Estudiantes,အက်ဆတူဒီရန်တတ်,Estudiantes
+1198,Aivarado,အယ်ဗရာဒို,Aivarado
+1199,Guillermo,ဂူလာမို,Guillermo
+12,Southampton,ဆောက်သင်တန်,Southampton
+120,Nigeria,နိုက်ဂျီးရီးယား,Nigeria
+1200,Gimnasia,ဂျင်နားရှား,Gimnasia
+1201,Maipu,မိန်းပု,Maipu
+1202,Chicago,ချီကာဂို,Chicago
+1203,ွSantamarina,ဆန်တာမာရီနာ,ွSantamarina
+1204,All Boys,အောဘွိုင်း,All Boys
+1205,Rivadavia,ရီဗာဒါဗီယာ,Rivadavia
+1206,Barracas,ဘရာကပ်,Barracas
+1207,Barracas,ဘာရာကပ်,Barracas
+1208,Defensores,ဒီဖန်ဆိုရက်,Defensores
+1209,Almagro,အယ်မာဂရို,Almagro
+121,Bosnia-Herzegovina,ဘော့စနီးယား,Bosnia-Herzegovina
+1210,SanMartin,ဆန်မာတင်,SanMartin
+1211,FerroCarrill,ဖာရိုးကာရယ်,FerroCarrill
+1212,Almirante,အယ်မီရန်တီ,Almirante
+1213,Temperley,တန်ပါလေ,Temperley
+1214,Fredrikstad,ဖရက်ရစ်စတပ်,Fredrikstad
+1215,Slutsk,စလူတက်,Slutsk
+1216,Smorgon,စမော်ဂွန်,Smorgon
+1217,FC Jazz,FC ဂျက်,FC Jazz
+1218,Akatemia,အကာတီမီရာ,Akatemia
+1219,ParGas,ပါဂတ်,ParGas
+122,Iran,အီရန်,Iran
+1220,Salpa,ဆယ်ပါ,Salpa
+1221,Progreso,ပရိုဂရတ်ဆို,Progreso
+1222,Cerro,ဆာရို,Cerro Largo
+1223,Nacionai,နေရှင်နယ်,Nacionai
+1224,Wanderers,ဝမ်းဒါးရား,Wanderers
+1225,Palmeiras,ပါမီးယက်,Palmeiras
+1226,Torquay,တော့ကွေး,Torquay
+1227,Corinthians,ကိုရင်သီယံ,Corinthians
+1228,Santos FC,ဆန်းတို့,Santos FC
+1229,Goianiense,ဂိုရီရန်နန်စီ,Goianiense
+123,Germany,ဂျာမနီ,Germany
+1230,Fortaleza,ဖော်တယ်လီဇာ,Fortaleza
+1231,Fluminense,ဖလူမီနန်စီ,Fluminense
+1232,Honka Akatemia,ဟွန်ကာအကာတီမီရာ,Honka Akatemia
+1233,HJS Akatemia,HJS အကာတီမီရာ,HJS Akatemia
+1234,JAPS,JAPS,JAPS
+1235,Mikkelin,မစ်ကီလင်,Mikkelin
+1236,Pargas,ပါဂတ်,Pargas
+1237,Epso,အက်စပို,Epso
+1238,Pepo,ပီပို,Pepo
+1239,FC Kiffen,ကစ်ဖန်,FC Kiffen
+124,USA,USA,USA
+1240,NJS,NJS,NJS
+1241,Atlantis,အတ္တလန်တစ်,Atlantis
+1242,Kaarinan Pojat,ကာရီနန်ပိုဂျက်,Kaarinan Pojat
+1243,Kauniainen,ကောင်နီအီနန်,Kauniainen
+1244,Rentistas,ရန်တီစတပ်,Rentistas
+1245,Penarol,ပီနာရိုး,Penaro
+1246,Juventude,ဂျူဗင်တူဒီ,Juventude
+1247,Recife,ရီဆိုက်,Recife
+1248,Maldonado,မယ်ဒိုနာဒို,Maldonado
+1249,Progreso,ပရီဂရီဆို,Progreso
+125,Portugal,ပေါ်တူဂီ,Portugal
+1250,Afturelding,အက်ချာရယ်ဒင်း,Afturelding
+1251,Botafogo,ဘိုတာဖိုဂို,Botafogo
+1252,Sampaio,ဆန်ပါအို,Sampaio
+1253,River Plate,ရေးဗားပလိပ်,River Plate
+1254,Fenix,ဖီးနစ်,Fenix
+1255,KA Akureyri,KA အကူရေရီ,KA Akureyri
+1256,Liverpool FC,လီဗာပူး FC,Liverpool FC
+1257,Operario,အိုပီရာရီယို,Operario
+1258,Villa Nova,ဗီလာနိုဗာ,Villa Nova
+1259,Plaza,ပလာဇာ,Plaza
+126,Ghana,ဂါနာ,Ghana
+1260,Cerro Largo,ဆာရိုလာဂို,Cerro Largo
+1261,Riestra,ရီစထရာ,Riestra
+1262,Estudiantes,အက်စတူဒီရန်တပ်,Estudiantes
+1263,Confianca,ကွန်ဖီအန်ကာ,Confianca
+1264,Coritiba,ကော်ရီတီဘာ,Coritiba
+1265,ွSud America,ဆက်အမေရိက,ွSud America
+1267,Cerrito,ဆာရီတို,Cerrito
+1268,Mitre,မီတာ,Mitre
+1269,Clubsiro,ကက်စီ၇ို့ ,Clubsiro
+127,Belgium U 21,ဘယ်ဂျီယံU21,Belgium U 21
+1270,ွSanjuan,ဆန်ဂျုအန်,ွSanjuan
+1271,Almirante,အယ်မီရန်တီ,Almirante
+1272,Agropecuario,အေဂရိုပီကျုရီယို,Agropecuario
+1273,Vasco,ဗက်စကို,Vasco
+1274,CAS,CAS,CAS
+1275,CRB,CRB,CRB
+1276,Cruzeiro,ခရူဇီရို,Cruzeiro
+1277,Brasil De Pelotas,ဘရာဆဲလ်ပီလိုတတ်,Brasil De Pelotas
+1278,Londrina,လွန်ဒရီနာ,Londrina
+1279,DC United,DC ယူနိုက်တတ်,DC United
+128,Algeria,အယ်ဂျီရီးယား,Algeria
+1280,Toronto,တိုရွန်တို,Toronto
+1281,Columbus,ကိုလံဘတ်,Columbus
+1282,New England,နယူးအင်္ဂလန်,New England
+1283,Bragantio,ဘယ်ဂရာနို,Bragantio
+1284,Tbilisi,တီဘီလီစီ,Tbilisi
+1285,Baku,ဘာကူး,Baku
+1286,Bratislava,ဘရာတီဆလာဗာ,Bratislava
+1287,Almaty,အယ်မာတီ,Almaty
+1288,Teuta,တီယူတာ,Teuta
+1289,Alashkert,အလတ်စကပ်,Alashkert
+129,Russia,ရုရှား,Russia
+1290,Connahs,ကွန်နတ်,Connahs
+1291,Vestmannaeyjar,ဗက်စမန်နေဂျာ,Vestmannaeyjar
+1292,Guarani,ဂွါရာနီ,Guarani
+1293,Vitora,ဗစ်တိုးရီးယား,Vitora
+1294,Fola Esch,ဖိုလာအက်,Fola Esch
+1295,Borac,ဘိုရက်,Borac
+1296,Prishtina,ပရီရှတီနာ,Prishtina
+1297,Vilnius,ဗယ်နီးယက်,Vilnius
+1298,Linfield,လင်ဖီး,Linfield
+1299,Newtown,နယူးတောင်း,Newtown
+13,Stoke City,စတုတ်စီးတီး,Stoke City
+130,Saudi Arabia,ဆော်ဒီအာရေဗျ,Saudi Arabia
+1300,Seraing,ဆာရိုင်း,Seraing
+1301,Quevilly,ကွာဗယ်လီ,Quevilly
+1302,Gliwice,ဂလီဝိုက်,Gliwice
+1303,Zabrze,ဇာဘာဇီ,Zabrze
+1304,Klagenfurt,ကလာဂျန်ဖက်,Klagenfurt
+1305,Novgorod,နော့ဂိုရော့,Novgorod
+1306,Freiburg II,ဖရိုင်းဘတ် II,Freiburg II
+1307,Leixoes,လိုက်ဇို့,Leixoes
+1308,Dnipro,ဒီနီပရို,Dnipro
+1309,Potavar,ပေါ်တာဗာ,Potavar
+131,United Arab Emirates,အာရပ်,United Arab Emirates
+1310,Codovar,ကော်ဒိုဘာ,Codovar
+1311,Sarandi,ဆာရန်ဒီ,Sarandi
+1312,Escaldes,အက်စကယ်ဒက်,Escaldes
+1313,Folgore,ဖိုဂိုရီ,Folgore
+1314,Torshavn,တော့ရှာဗန်,Torshavn
+1315,VSG,VSG,VSG
+1316,Numberg II,နုယင်ဘတ် II,Numberg II
+1317,Jena,ဂျေနာ,Jena
+1318,Augsburg II,အော့ဘတ် II,Augsburg II
+1319,Schalding,ရှကယ်ဒင်း,Schalding
+132,Palestine,ပါလက်စတိုင်း,Palestine
+1320,Berliner,ဘာလီနာ,Berliner
+1321,Auerbach,အူရာဘတ်,Auerbach
+1322,Colon,ကိုလွန်,Colon
+1323,Huracan,ဟူရာကန်,Huracan
+1324,Godoy,ဂိုးဒွိုင်း,Godoy Cruz
+1325,TUcuman,တူကူမန်,TUcuman
+1326,Union,ယူနီယံဆန်တာ,Union
+1327,Banfield,ဘန်ဖီး,Banfield
+1328,ွSarmiento,ဆာမီရန်တို,ွSarmiento
+1329,Platense,ပလာတန်စီ,Platense
+133,Malaysia,မလေးရှား,Malaysia
+1330,Velez,ဗီလက်,Velez
+1331,Defensor,ဒီဖန်ဆော်,Defensa
+1332,Jammerbugt,ဂျန်မာဘတ်,Jammerbugt
+1333,Altach,အယ်တတ်,Altach
+1334,Rostov,ရိုတော့,Rostov
+1335,Mioveni,မီရိုဗန်နီ,Mioveni
+1336,Yverdon,ဗာဒန်,Yverdon
+1337,ႈႈႈIndependiente,အင်ဒီပန်ဒီရန်တီ,ႈႈႈIndependiente
+1338,CRB,CRB,CRB
+1339,Alianza,အယ်လီရန်ဇာ,Alianza
+134,Timor Leste,တီမော,Timor Leste
+1340,Binacional,ဘိုင်နေစီယွန်နယ်,Binacional
+1341,Melgar,မယ်ဂါ,Melgar
+1342,Cusco,ကတ်ကို,Cusco
+1343,Jablonec,ဂျက်ဘလိုနက်,Jablonec
+1344,Anorthosis,အနော်သိုစစ်,Anorthosis
+1345,Astana,အက်စတာနာ,Astana
+1346,Plovdiv,ပလော့ဒစ်,Plovdiv
+1347,Kostanay,ကိုစတန်နေ,Kostanay
+1348,Zilina,ဇီလီနာ,Zilina
+1349,Osijek,အိုစီဂျက်,Osijek
+135,Jordan,ဂျော်ဒန်,Jordan
+1350,Batumi,ဘာတူမီ,Batumi
+1351,Cukaricki,ကူကာရီကီ,Cukaricki
+1352,ႊTmava,တာနာဗာ,ႊTmava
+1353,Olimpija,အိုလင်ပီဂျာ,Olimpija
+1354,Thor Akureyri,သော်အကူရေရီ,Thor Akureyri
+1355,Kordrengir,ကော်ဒရင်ဂါ,Kordrengir
+1356,Afturelding,အတူရယ်ဒင်း,Afturelding
+1357,Lotte,လော့တီ,Lotte
+1358,Constanta,ကွန်စတန်တာ,Constanta
+1359,Brasil,ဘရာဆဲ,Brasil
+136,Kyrgyzstan,ကာဂျစ်စတန်,Kyrgyzstan
+1360,Minaj,မိုင်နိုင်,Minaj
+1361,Rigas,ရီဂတ်,Rigas
+1362,Larne,လာနီ,Larne
+1363,Ibiza,အိုင်ဘီဇာ,Ibiza
+1364,Sociedad,ဆိုစီဒက်,Sociedad
+1365,Amorebieat,အမိုဘီတာ,Amorebieat
+1366,Burgos,ဘာဂို့,Burgos
+1367,Demirspor,ဒီမာစပေါ်,Demirspor
+1368,Giresunspor,ဂါရီဆန်စပေါ်,Giresunspor
+1369,Karagandy,ကရာဂန်ဒီ,Karagandy
+137,Tajikistan U23,တာဂျစ်စတန် U23,Tajikistan
+1370,como,ကိုမို,como
+1371,como,ကိုမို,como
+1372,Nykobing,နိုင်ကိုဘင်,Nykobing
+1373,Freiburg II,ဖရိုင်းဘတ် II,Freiburg II
+1374,Dortmund II,ဒေါ့မွန် II,Dortmund II
+1375,Havelse,ဟာဗယ်စီ,Havelse
+1376,Dagenham,ဒါဂျင်ဟမ်,Dagenham
+1377,Barnet,ဘားနက်,Barnet
+1378,Eastleigh,အိလိုက်,Eastleigh
+1379,Boreham,ဘိုရီဟန်,Boreham
+138,Bangladesh,ဘင်္ဂလားဒေ့ရှ်,Bangladesh
+1380,Dover,ဒိုဗာ,Dover
+1381,Halifax,ဟာလီဖတ်,Halifax
+1382,Altrincham,အယ်ထရင်ချန်,Altrincham
+1383,King Lynn,ကင်းလင်း,King Lynn
+1384,Woking,ဝုကင်း,Woking
+1385,Wealdstone,ဝယ်စတုန်း,Wealdstone
+1386,Maidenhead,မိုင်ဒန်ဟတ်,Maidenhead
+1387,Weymouth,ဝေးမောက်,Weymouth
+1388,Wrexam,ရက်ဟန်း,Wrexam
+1389,FC Seta,FC စီတီ,FC Seta
+139,Qatar,ကာတာ,Qatar
+1390,Mafra,မာဖရာ,Mafra
+1391,Vilafranquense,ဗယ်လပ်နီယာ,Vilafranquense
+1392,ႊTrofense,ထရိုဖန်စီ,ႊTrofense
+1393,Old Boys,အိုးဘွိုင်း,Old Boys
+1394,Union,ယူနီယံ,Union
+1395,Argentions,အာဂျင်တီနို,Argentions
+1396,Lorenzo,လော်ရန်ဇို,Lorenzo
+1397,Patronanto,ပက်ရိုနာတို,Patronanto
+1398,Liverpooi 21,လီဗာပူးU21,Liverpooi 21
+1399,New U21,နယူးU21,New 21
+14,Brighton  ,ဘရိုက်တန်,Brighton  
+140,China,တရုတ်,China
+1400,Spure 21,စပါးU21,Spure 21
+1403,Palace 21,ပဲလေ့U21,Palace 21
+1405,ွSutton,ဆူတန်,ွSutton
+1406,Hungary U 21,ဟန်ဂေရီU21,Hungary U 21
+1407,Slovenia U21,စလိုဗေးနီးယားU21,Slovenia U21
+1408,Macedonia U21,မက်ဆီဒိုးနီးယား U21,Macedonia U21
+1409,Egypt,အီဂျစ်,Egypt
+141,Hong Kong,ဟောင်ကောင်,Hong Kong
+1410,Gabon,ဂါဘွန်,Gabon
+1411,Benin,ဘီနင်,Benin
+1412,DR Congo,DR ကွန်ဂို,DR Congo
+1413,Uganda,ယူဂန်ဒါ,Uganda
+1414,South Africa,တ/အာဖရိက,South Africa
+1415,Orleans,အော်လီယန်,Orleans
+1416,Luxembourg U21,လူဇင်ဘတ် U21,Luxembourg U21
+1417,Sedan,စီဒန်,Sedan
+1418,Altay,အယ်တေး,Altay
+1419,Viseu,ဗီဆု,Viseu
+142,Maldives,မော်လ်ဒိုက်,Maldives
+1420,Perugia,ပီရူးဂျီယာ,Perugia
+1421,Kayserispor,ကေစီရီစပေါ်,Kayserispor
+1422,Volos,ဗိုလော့,Volos
+1423,Lonikos,အိုင်အိုနီကော့,Lonikos
+1424,Giresunspor,ဂီရီဆန်စပေါ်,Giresunspor
+1425,Rapid Bucuresti,ရက်ပစ်ဘူခါရက်,Rapid Bucuresti
+1426,Solihull,ဆိုလီဟူး,Solihull
+1427,Woking,ဝေါ့ကင်း,Woking
+1428,Concarneau,ကွန်ကာနီယူ,Concarneau
+1429,Annecy,အန်နက်စီ,Annecy
+143,Bhutan,ဘူတန်,Bhutan
+1430,FC Bastia,FCဘက်စတီးယား,FC Bastia
+1431,Laval,လာဗယ်,Laval
+1432,FC Sete,FC စီးတီး,FC Sete
+1433,Cholet,ချိူလတ်,Cholet
+1434,Villefranche,ဗယ်လာဖရန်ချီ,Villefranche
+1435,Briochin,ဘရိုချင်,Briochin
+1436,Avranches,အေဗရန်ချက်,Avranches
+1437,Creteil,ခရီတေး,Creteil
+1438,Casa Pia,ကာဆာပီယာ,Casa Pia
+1439,Feirense,ဖိုင်ရန်စီ,Feirense
+144,Oman,အိုမန်,Oman
+1440,Chaves,ချာဗက်,Chaves
+1441,Amadora,အမာဒိုရာ,Amadora
+1442,Angola,အန်ဂိုလာ,Angola
+1443,Libya,လစ်ဗျား,Libya
+1444,Peronnas,ပီရွန်နက်,Peronnas
+1445,Sedan,ဆီဒန်,Sedan
+1446,South Korea,တ/ကိုရီးယား,South Korea
+1447,Lebanon,လက်ဘနွန်,Lebanon
+1448,Feralpisalo,ဖာရယ်ပီဆာလို,Feralpisalo
+1449,ႊTogo,တိုဂို,ႊTogo
+145,Turkmenistan,တာ့ခ်မင်နစ္စတန်,Turkmenistan
+1451,ွွStuttgart II,စတုဂတ် II,ွွStuttgart II
+1452,Congo,ကွန်ဂို,Congo
+1453,Ferroviario,ဖာရိုဗီယာ,Ferroviario
+1454,Maceio,မက်စီယို,Maceio
+1455,Londrina,လွန်ဒရီနာ,Londrina
+1456,Ponte Preta,ပွန်တီပရီတာ,Ponte Preta
+1457,Nautico,နာတီကို,Nautico
+1458,Sampaio,ဆန်ပါရို,Sampaio
+1459,Vila Nova,ဗီလာနိုဗာ,Vila Nova
+146,Guam Island,ဂူအမ်,Guam Island
+1460,Vasco,ဗက်စကို,Vasco
+1461,Catanzaro,ကာတန်ဇာရို့,Catanzaro
+1462,Turris,တားရစ်,Turris
+1463,Gateshead,ဂိတ်ဟတ်,Gateshead
+1464,Mineiro,မီနီရို,Mineiro
+1468,Stabia,စတာဘီယာ,Stabia
+1469,Taranto,တာရန်တို,Taranto
+147,India,အိန္ဒိယ,India
+1470,Piacenza,ပီဆင်ဇာ,Piacenza
+1471,Chelsea U21,ချဲလ်ဆီးU21,Chelsea U21
+1472,Arsenal U21,အာဆင်နယ်U21,Arsenal U21
+1473,Skovde,စကော့ဒီ,Skovde
+1474,Varzim,ဗာဇင်,Varzim
+1475,Hapoel,ဟာပိုးဟိုင်ဖာ,Hapoel
+1476,Maccabi Petach,မက္ကာဘီပီတက်,္
+1477,Istanbulspor,အစ္စတန်ဘူစပေါ်,Istanbulspor
+1478,Adanaspor,အက်ဒါနာစပေါ်,Adanaspor
+1479,Vilafranquense,ဗယ်လာဖရန်ကွီ,Vilafranquense
+148,Syrian,ဆီးရီးယား,Syrian
+1480,Coviha,ကိုဗီဟာ,Coviha
+1481,Varzim,ဗာဇင်,Varzim
+1482,Feirense,ဖိုင်ရန်စီ,Feirense
+1483,Trofense,ထရိုဖန်စီ,Trofense
+1484,Samsunspor,ဆန်စမ်စပေါ်,Samsunspor
+1485,ီီDenizlispor,ဒီနီဇီစပေါ်,ီီDenizlispor
+1486,Umraniye,အန်ရာနီရီ,Umraniye
+1487,FC Porto B,ပေါ်တို B,FC Porto B
+1488,Kifisia,ကီဖီစီယာ,Kifisia
+1489,ီDundee United,ဒန်ဒီး UTD,ီDundee United
+149,Singapore,စင်္ကပူ,Singapore
+1490,Rabat,ရာဘတ်,Rabat
+1491,Raja,ရာဂျာ,Raja
+1492,Chaves,ချာဗက်,Chaves
+1493,Dunfermline,ဒန်ဖာလိုင်း,Dunfermline
+1494,Partick,ပက်ထရစ်,Partick
+1495,Ankaraspor,အန်ကာရာစပေါ်,Ankaraspor
+1496,Afyonspor,အက်ယွန်စပေါ်,Afyonspor
+1497,Bursaspor,ဗာဆာစပေါ်,Bursaspor
+1498,Hungerford,ဟန်ဂါဖို့ဒ်,Hungerford
+1499,Hampton,ဟန်တန်,Hampton
+15,West Ham United,ဝက်ဟမ်း,West Ham United
+150,Afghanistan,အာဖဂန်နစ္စတန်,Afghanistan
+1500,Vannes,ဗန်နက်,Vannes
+1501,Baleares  ,ဘယ်လီရာရက်,Baleares  
+1502,Pafos,ပါဖို့,Pafos
+1503,Omonie,အိုမိုနီယာ,Omonie
+1504,PAEEK,PAEEK,PAEEK
+1505,Mancha Real,မန်ချာရီရယ်,Mancha Real
+1506,Rayo,ရာယို,Rayo
+1507,Mancha Real,မန်ချာရီရယ်,Mancha Real
+1508,Briochin,ဘရီအိုချင်,Briochin
+1509,Edinburgh,အီဒင်ဘတ်,Edinburgh
+151,Cambodia,ကမ္ဘောဒီးယား,Cambodia
+1510,Elgin,အယ်ဂျင်,Elgin
+1511,Harriers,ဟာရီရာ,Harriers
+1512,Boreham,ဘိုရီဟမ်း,Boreham
+1513,Zimbabwe,ဇင်ဘာဘွေ,Zimbabwe
+1514,Malawi,မာလဝီ,Malawi
+1515,Comoros,ကိုမိုရို,Comoros
+1516,Sudan,ဆူဒန်,Sudan
+1517,Guinea Bissau,ဂီနီယာဗစ်ဆု,Guinea Bissau
+1518,Sierra,ဆီရာရာ,Sierra
+1519,Mauritania,မာရီတာနီယာ,Mauritania
+152,Thailand U23,ထိုင်း U23,Thailand
+1520,Gambia,ဂမ်ဘီယာ,Gambia
+1521,Equatorial,အီကွေတိုရီရယ်,Equatorial
+1522,Mauritania,မာရီတာနီယာ,Mauritania
+1523,Ethiopia,အီသီယိုးပီးယား,Ethiopia
+1524,Cape Verde,ကိတ်ဗာဒီ,Cape Verde
+1525,Burkina,ဘာကီနာ,Burkina
+1526,Hapoel Hadera,ဟာပိုးဟာဒီရာ,Hapoel Hadera
+1527,Sakhnin,ဆက်ခနယ်,Sakhnin
+1528,Partick,ပါတစ်,Partick
+1529,Cove Rangers,ကိုဗီရိန်းဂျား,Cove Rangers
+153,Iraq,အီရတ်,Iraq
+1530,Beitar,ဘိုင်တာ,Beitar
+1531,Palermo,ပါလာမို,Palermo
+1532,Hapoel Tel Aviv,ဟာပိုးတဲအဗစ်,Hapoel Tel Aviv
+1533,Larnaca,လာနာကာ,Larnaca
+1534,Versailles,ဗာဆေးလက်,Versailles
+1535,Bergerac,ဘာဂျီရက်,Bergerac
+1536,Modena,မိုဒီနာ,Modena
+1537,Cesena,ဆီစီနာ,Cesena
+1538,Apollon Limassol,အပိုလွန်လီမက်ဆို,Apollon Limassol
+1539,AEL,AELလီမက်ဆို,AEL
+154,Vietnam,ဗီယက်နမ်,Vietnam
+1540,Aris Limassol,အေရစ်လီမက်ဆို,Aris Limassol
+1541,Universitatea,ယူနီဗာစတီတာ,Universitatea
+1542,Borgo,ဘော်ဂို,Borgo
+1543,Peterhead,ပီတာဟတ်,Peterhead
+1544,Siena,ဆီနာ,Siena
+1545,Pardubice,ပါဒူဘိုက်,Pardubice
+1546,LKS Lodz,LKS လော့,LKS Lodz
+1547,Niepolomice,နီပိုလိုမိုက်,Niepolomice
+1548,Buchbach,ဘက်ဘတ်,Buchbach
+1549,Greuth Furth II,ဂရုသာဖတ်II,Greuth Furth II
+155,Chinese Taipei,တရုတ်တိုင်ပေ,Chinese Taipei
+1550,Lippstadt,လစ်စတက်,Lippstadt
+1551,Wegberg,ဝက်ဘတ်,Wegberg
+1552,Red Bull Salzburg,ရက်ဘူးဆဲဘတ်,Red Bull Salzburg
+1553,Lodz,လိုဒက်,Lodz
+1559,England,အင်္ဂလန်,England
+156,Indonesia,အင်ဒိုနီးရှား,Indonesia
+1562,skeid,စကိဗ်,skeid
+1563,Eyupspor,အီရတ်စပေါ်,Eyupspor
+1564,Boluspor,ဘိုလူစပေါ်,Boluspor
+1565,Arka Gdynia,အာကာ,Arka Gdynia
+1566,Klagenfurt,ကလာဂျန်ဖက်,Klagenfurt
+1567,katowice,ကာတိုဝိုက်,katowice
+1568,Czestochowa,ဇက်စတိုချိုဝါ,Czestochowa
+1569,Polkowice,ပေါ်ကိုဝိ်ုက်,Polkowice
+157,Korea Republic,ကိုရီးယား,Korea Republic
+1570,Jastrzebie,ဂျက်စတာဇီဘီ,Jastrzebie
+1571,LKS Lodz,LKS လိုဒက်,LKS Lodz
+1572,Opole,အိုပိုလီ,Opole
+1573,Niepolomice,နီပိုလိုမိုက်,Niepolomice
+1574,Tychy,တီချီ,Tychy
+1575,Stomil,စတိုမယ်,Stomil
+1576,Chelmsford,ချမ်းဖို့,Chelmsford
+1577,Concord,ကွန်းကော့,Concord
+1578,lllertissen,အယ်လာတီဆန်,lllertissen
+1579,Eltersdorf,အယ်တာဒေါ့,Eltersdorf
+158,Lebanon,Lebanon,Lebanon
+1580,Widzew,ဝစ်ဇူး,Widzew
+1581,Mezokovesd,မီဇိုကိုဗက်,Mezokovesd
+1582,Debrecen,ဒီဘရီစီနီ,Debrecen
+1583,Fehervar,ဖီဟာဗာ,Fehervar
+1584,Budapest,ဘူဒါပက်,Budapest
+1585,ူူLiefering,လိုက်ဖီရင်း,ူူLiefering
+1586,FC Juniors,FCဂျူနီယာ,FC Juniors
+1587,Queens Park,ကွင်းပက်,Queens Park
+1588,Heimstetten,ဟိန်းစတပ်တန်,Heimstetten
+1589,Rosenheim,ရိုဆန်ဟ်ိန်း,Rosenheim
+159,Kuwait,ကူဝိတ်,Kuwait
+1590,Paksi SE,ပက်စီ,Paksi SE
+1591,Gyirmot,ဂျီအာမော့,Gyirmot
+1592,Puskas,ပတ်စကပ်,Puskas
+1593,MTK Budapest,MTK ဘူဒါပက်,MTK Budapest
+1594,Ferencvaros,ဖာရန်ဗာရိုစီ,Ferencvaros
+1595,Zalaegerszeg,ဇယ်လယ်ဂါဇီဂီ,Zalaegerszeg
+1596,Ethnikos,အက်နီကော့,Ethnikos
+1597,Chrudim,ချရူဒင်,Chrudim
+1598,Taborsko,တာဘော်စကို,Taborsko
+1599,Atalanta U23,အတ္တလန်တာU23,Atalanta U23
+16,Everton,အဲဗာတန်,Everton
+160,Myanmar,မြန်မာ,Myanmar
+1600,Fiorentina U20,ဖီအိုရင်တီးနားU20,Fiorentina U20
+1601,Slovacko,စလိုဗက်ကို,Slovacko
+1602,Kisvarda,ကစ်ဗာဒါ,Kisvarda
+1603,Ujpest,ယူဂျေပက်,Ujpest
+1604,Petrolul,ပက်ထရိုလူ,Petrolul
+1605,ၤFredrikstad,ဖက်ဒရစ်စတပ်,ၤFredrikstad
+1606,Netanya,နီတန်ရာ,Netanya
+1607,Sakhnin,ဆက်ခနင်,Sakhnin
+1608,Alania,အလာနီယာ,Alania
+1609,Pardubice,ပါဒူဗိုက်,Pardubice
+161,Laos,လာအို,Laos
+1610,Zlin,ဇီလင်,Zlin
+1611,Teplice,တီပီလိုက်,Teplice
+1612,Karvina,ကာဗီနာ,Karvina
+1613,Bohemians,ဘိုဟီမီယံ,Bohemians
+1614,Nykobing,နိုင်ကိုဗင်,Nykobing
+1615,Monopoli,မိုနိုပိုလီ,Monopoli
+1616,Juventus U23,ဂျူဗင်U23,Juventus U23
+1617,Utsiktens,အက်ဆစ်တန်,Utsiktens
+1618,VIFK,VIFK,VIFK
+1619,Ligiyon,လီဂျီရွန်,Ligiyon
+162,Uzbekistan,ဥဇဘတ်,Uzbekistan
+1620,Parnug,ပါနူး,Parnug
+1621,Brommapojkarna,ဘရွန်မာပိုကာနာ,Brommapojkarna
+1622,Japs,ဂျာပက်,Japs
+1623,Fremad,ဖရီမတ်,Fremad
+1624,Bandirmaspor,ဘန်ဒီမာစပေါ်,Bandirmaspor
+1625,Orenburg,အိုရန်ဘတ်,Orenburg
+1626,Panu,ပါနု,Panu
+1627,Tellinar,တယ်လင်နာ,Tellinar
+1628,Cagliari U19,ကက်ဂလီ U19,Cagliari U19
+1629,Sampdoria U20,ဆမ်ဒိုး U20,Sampdoria U20
+163,Korea DPR,ကိုရီးယား DPR,Korea DPR
+1630,Odra Opole,အိုဒရာအိုပိုး,Odra Opole
+1631,Chrobry,ချရိုဘရီ,Chrobry
+1632,Afturelding,အက်တူရယ်ဒင်း,Afturelding
+1633,ုKV Reykjavik,KV ရေဂျာဗစ်,ုKV Reykjavik
+1634,PPJ,PPJ,PPJ
+1635,Kapa,ကာပါ,Kapa
+1636,Kiffen,ကီဖန်,Kiffen
+1637,Keski,ကက်စကီ,Keski
+1638,Klubi,ကလူဘီ,Klubi
+1639,Musa,မူဆာ,Musa
+164,Philippines,ဖိလစ်ပိုင်,Philippines
+1640,Gefle,ဂျီဖလီ,Gefle
+1641,ွSyriyanskar,ဆီရီရန်စကာ,ွSyriyanskar
+1642,BK Olympic,BK အိုလံပစ်,BK Olympic
+1643,Angelholms,အန်ဂယ်ဟွန်း,Angelholms
+1644,Vaja Koski,ဗာဂျာကိုစကီ,Vaja Koski
+1645,Komits,ကိုမီတက်,Komits
+1646,Kaunianan,ကွန်နီယာနန်,Kaunianan
+1647,ုKaarinan,ကာရီနန်,ုKaarinan
+1648,UAE U23,UAE U23,UAE U23
+165,Bahrain,ဘာရိန်း,Bahrain
+1652,Iran U23,အီရန်U23,Iran U23
+1653,Australia,သြစတေးလျ,Australia
+1654,Australia U23,သြစတေးလျ U23,Australia U23
+1655,Iraq U23,အီရတ်U23,Iraq U23
+1656,Uzbekistan U23,ဥဇဘတ် U23,Uzbekistan U23
+1657,Qatar U23,ကာတာ U23,Qatar U23
+1658,Netherlands U19,နယ်သာလန် U19,Netherlands U19
+1659,Norway U19,နော်ဝေးU19,Norway U19
+166,Yemen,ရီမင်,Yemen
+1660,Jordan U23,ဂျော်ဒန် U23,Jordan U23
+1661,Kuwait U23,ကူဝိတ် U23,Kuwait U23
+1662,Termanistan U23,တာမင်နစတန် U23,Termanistan U23
+1663,Gimnastic,ဂျင်နက်စတစ်,Gimnastic
+1664,De Ferrol,ဒီဖာရိုး,De Ferrol
+1665,Villarreal B,ဗီလာရီးရဲ B,Villarreal B
+1666,Mikili,မစ်ကီလီ,Mikili
+1667,Peka,ပီကာ,Peka
+167,Peru,ပီရူး,Peru
+1670,JJK,JJK,JJK
+1671,Kups II,ကူပက် II,Kups II
+1672,Epso,အက်စပွန်,Epso
+1675,Gibraltar U21,ဂျီဘရော်တာ U21,Gibraltar U21
+1676,GBK,GBK,GBK
+1677,Narpes,နာပက်,Narpes
+1678,Guinea Bissau,ဂီနီဘစ်ဆော,Guinea Bissau
+168,Paraguay,ပါရာဂွေး,Paraguay
+1680,Serbia U17,ဆားဗီးယားU17,Serbia U17
+1681,England U19,အင်္ဂလန်U19,England U19
+1682,AustriaU17,သြစတြီးယားU17,Austria U17
+1683,FC Arsenal,FC အာဆင်နယ်,FC Arsenal
+1684,Hammarby,ဟမ်းမားဘိုင်TFF,Hammarby
+1685,Taby,တာဘိုင်,Taby
+1686,Odd Bk II,အော့BK II,Odd Bk II
+1687,Valerenga II,ဗယ်လာရန်ဂါ II,Valerenga II
+1688,Baerum,ဘေရမ်,Baerum
+1689,Egersund,အီဂါဆန်,Egersund
+169,Bolivia,ဘိုလီဗီးယား,Bolivia
+1690,Goldoy,ဂိုးဒွိုင်း,Goldoy
+1691,Defensar,ဒီဖန်ဆာ,Defensar
+1692,Boston River,ဘော့စတွန်ရေးဗား,Boston River
+1693,Danubio,ဒန်ယူဘိုင်အို,Danubio
+1694,Italy U19,အီတလီ U19,Italy U19
+1695,Slovakia U19,ဆလိုဗက်ကီးယား U19,Slovakia U19
+1696,Romania U19,ရိုမေးနီးယား U19,Romania U19
+1697,Estdiantes,အက်စတူဒီရန်ဒက်,Estdiantes
+1698,Talleres,တယ်လီရတ်,Talleres
+1699,Central Cordoba,ဆန်ထရယ်ကော်ဒိုဗာ,Central Cordoba
+17,Leicester City,လက်စတာ,Leicester City
+170,Venezuela,ဗင်နီဇွဲလား,Venezuela
+1700,Parmius,ပါးမီးယက်,Parmius
+1701,Avai,အေဗိုင်,Avai
+1702,Ceara,စီရာ,Ceara
+1703,Goranieumsi,ဂိုရာနီရန်စီ,Goranieumsi
+1704,Aldosive,အယ်ဒိုစီဗီ,Aldosive
+1705,Goias,ဂိုရက်,Goias
+1706,Curabar,ကူရာဘာ,Curabar
+1707,Honka A,ဟွန်ကာ A,Honka A
+1708,Skeid II,စကိဗ် II,Skeid II
+1709,Grorud II,ဂရောက် II,Grorud II
+171,England U21,အင်္ဂလန်U21,England U21
+1710,Tampere,တမ်ပီရီ,တမ္ပီရီ
+1711,လင္ဒိုမီ,လင်ဒိုမီ,လင္ဒိုမီ
+1712,ူLanus,လာနက်,ူLanus
+1713,Mogiles,မိုဂီလပ်,Mogiles
+1714,Pyunik,ပျူနစ်,Pyunik
+1715,Sutjeska,စက်ဂျက်စကာ,Sutjeska
+1716,Ballkani,ဘော်ကာနီ,Ballkani
+1717,Vilnius,ဗီးနီးယက်,Vilnius
+1718,ႊTNS,နယူးစိန့်,ႊTNS
+1719,Shkupi,ရှကူပီ,Shkupi
+172,Korea Republic U20,ကိုရီးယား U20,Korea Republic U20
+1720,Kostanay,ကွန်စတန်နေ,Kostanay
+1721,Dudelange,ဒူဒီလန်ဂျီ,Dudelange
+1722,Mostar,မိုစတာ,Mostar
+1723,Maribor,မာရီဘော,Maribor
+1724,Drita,ဒရီတာ,Drita
+1725,Vikingur Gota,ဗိုက်ကင်းဂါဂိုတ,Vikingur Gota
+1726,Europa,ယူရိုပါ,Europa
+1727,Paide,ပါတီဇာနီ,Paide
+1728,SJk,SJK,SJk
+1729,Sfintul,စဖင်တယ်,Sfintul
+173,Argentina U23,အာဂျင်တီးနား U23,Argentina U23
+1730,Gjilani,ဂျီဂျယ်လာနီ,Gjilani
+1731,Liepaja,လီပါဂျာ,Liepaja
+1732,Bala,ဘာလာ,Bala
+1733,Rosariyo,ရိုဆာရီယို,Rosariyo
+1734,Fakar,ဖာကယ်,Fakar
+1735,Belshina,ဘယ်ရှီနာ,Belshina
+1736,Livardiar,လီဗာဒီယာကော့,Livardiar
+1737,Vokari,ဗော့ကာနီ,Vokari
+1738,ၤFer,ဖီအိုရီ,ၤFer
+1739,Streda,ဆက်ဒရီဒါ,Streda
+174,Guinea U20,ဂီနီ U20,Guinea U20
+1740,Paide,ပိုင်ဒီ,Paide
+1741,Valmiear,ဗယ်မီရာ,Valmiear
+1742,Makedonrja,မတ်ဒိုနီဂျာ,Makedonrja
+1743,Koper,ကိုပါ,Koper
+1744,Zira,ဇီရာ,Zira
+1745,Ruzomberok,ရူဇွန်ဘီရော့,Ruzomberok
+1746,Riga,ရီဂါ,Riga
+1747,Laci,လာစီ,Laci
+1748,Petrocub,ပက်ထရိုကတ်,Petrocub
+1749,Gzira,ဂျီဇီရာ,Gzira
+175,Venezuela U20,ဗင်နီဇွဲလား U20,Venezuela U20
+1750,Radnicki,ရတ်နီကီ,Radnicki
+1751,Levski,လပ်စကီ,Levski
+1752,Vorskla,ဗော့စကာလာ,Vorskla
+1753,Neftchi,နက်ဖ်ချီ,Neftchi
+1754,ံHillerod,ဟီလာရော့,ံHillerod
+1755,Westerlo,ဝက်စတာလို,Westerlo
+1756,Lustenau,လက်စတီနာယူ,Lustenau
+1757,Milsami,မယ်စာမီ,Milsami
+1758,Spartak,စပါတန်,Spartak
+1759,Nesvest,နေ့စ်ဗက်,Nesvest
+176,Mexico U20,မက္ကစီကို U20,Mexico U20
+1760,Kyzylzhar,ကီဇယ်ဇာ,Kizar
+1761,Ha,ဟတ်ဒက်စပလစ်,Ha
+1762,Bayreuth,ဘေရု,Bayreuth
+1763,Bari,ဘာရီ,Bari
+1764,Racing,ရေဆင်း,Racing
+1765,Sudtirol,စက်တီရော,Sudtirol
+1766,York City,ယော့စီးတီး,York City
+1767,Bayreuth,ဘေရု,Bayreuth
+1768,Bremer,ဘရီမား,Bremer
+1769,Rehden,ရတ်ဒန်း,Rehden
+177,Germany U21,ဂျာမနီU21,Germany U21
+1770,Boca Unidos,ဘိုကာယူနီဒေါ့,Boca Unidos
+1771,Odenbet,အိုဒန်ဘတ်,Odenbet
+1772,FC Utrecht,FC အုထရက်,FC Utrecht
+1773,Essen,အက်ဆန်,Essen
+1774,Paris Atletico,ပဲရစ်အလက်တီကို,Paris Atletico
+1776,Le Puy,လီပိုင်,Le Puy
+1777,Martigues,မာတီဂတ်,Martigues
+1778,FC Andorra,FC အန်ဒိုရာ,FC Andorra
+178,Vanuatu U20,ဗာနူအာ U20,Vanuatu U20
+1781,Belgium U19,ဘယ်ဂျီယံ U19,Belgium U19
+1782,Turkey U19,တူရကီ U19,Turkey U19
+1783,Bulgaria U19,ဘူဂေးရီးယား U19,Bulgaria U19
+1784,Sankanbi,ဆန်ဗီကန်,Sankanbi
+1785,Bastia Borgo,ဘက်စတီးယားဘော်ဂို,Bastia Borgo
+1786,Moreirense,မိုရီရန်စီ,Moreirense
+1787,Keciorengucu,အန်ကာရာ,Keciorengucu
+1788,Sakaryaspor,ဆာကာရာစပေါ်,Sakaryaspor
+1789,Italy U20,အီတလီ U20,Italy U20
+179,Zambia U20,ဇမ်ဘီယာ U20,Zambia U20
+1790,CzechU17,ချက် U17,CzechU17
+1791,Manchester U21,မန်ယူ U21,Manchester U21
+1793,PAO,PAOရော့,PAO
+1794,Prodastiki,ပရိုဒတ်တီကီ,Prodastiki
+1795,Canada,ကနေဒါ,Canada
+1796,Barcelona W,ဘာစီ W,Barcelona W
+1797,Bayern W,ဘိုင်ယန် W,Bayern W
+1798,Benfica W,ဘင်ဖီကာ W,Benfica W
+1799,Rosengard,ရိုစင်ဂတ်,Rosengard
+18,Swansea City,ဆွမ်ဆီး,Swansea City
+180,Portugal U21,ပေါ်တူဂီU21,Portugal U21
+1800,Arsenal W,အာဆင်နယ် W,Arsenal W
+1801,Juventus W,ဂျူဗင် W,Juventus W
+1802,Zemplin,ဇန်ပလင်,Zemplin
+1803,Torreense,တော်ရန်စီ,Torreense
+1804,Zlate,ဇလာတီ,Zlate
+1805,ွStreda,စထရီဒါ,ွStreda
+1806,Bodrumspor,ဘိုဒန်စပေါ်,Bodrumspor
+1807,Alvechurch,အယ်ဗီချာ့,Alvechurch
+1808,Farnborough,ဖန်ဘိုရော့,Farnborough
+181,Costa Rica U23,ကော့စတာရီU23,Costa Rica U20
+1810,Famalicao U23,ဖာမာလီကာအိုU23,Famalicao U23
+1811,Vicente U23,ဗီဆန်တီ U23,Vicente U23
+1812,Salamis,ဆာလာမစ်,Salamis
+1813,Olympiakos Nicosia,အိုကော့နီကိုးရှား,Olympiakos Nicosia
+1814,Altinordu,အယ်တီနော်ဒူ,Altinordu
+1815,Manisa,မာနီဆာ,Manisa
+1816,Arzignano,အာဇစ်နာနို,Arzignano
+1817,Giyanar,ဂျီယာနာ,Giyanar
+1818,Cremar,ခရီမာ,Cremar
+1819,Carrarese,ကာရာရီစီ,Carrarese
+182,Iran U20,အီရန် U20,Iran U20
+1820,Ancona,အန်ကိုနာ,Ancona
+1821,Pontedera,ပွန်တီဒီရာ,Pontedera
+1822,Torres,တော်ရက်,Torres
+1823,Fiorenzuola,ဖီအိုရန်ဇူု,Fiorenzuola
+1824,Lucchese,လက်ချိစ့်,Lucchese
+1825,Recanatese,ရီကာနာတီစီ,Recanatese
+1826,Rimini,ရီမီနီ,Rimini
+1827,Imolese,အိုင်မိုလက်,Imolese
+1828,San Donato,ဆန်ဒိုနာတို,San Donato
+1829,Aquila,အကွီလာ,Aquila
+183,Uruguay U20,ဥရုဂွေး U20,Uruguay U20
+1830,Siena,ဆီနာ,Siena
+1831,Fermana,ဖာမာနာ,Fermana
+1832,Pesaro,ပီဆာရို,Pesaro
+1833,Gubbio,ဂတ်ဘိုင်အို,Gubbio
+1834,Oliveirense,အိုလီဗီရန်စီ,Oliveirense
+1835,AZ Picerno,AZ ပီဆာနို,Picerno
+1836,Monterosi,မွန်တီရိုစီ,Monterosi
+1837,Foggia,ဖော့ဂီယာ,Foggia
+1838,Messina,မတ်ဆီနာ,Messina
+1839,Giugliano,ဂျူဂလီယာနို,Giugliano
+184,Italy U21,အီတလီ U21,Italy U21
+1840,Pro Patria,ပရိုပတ်ထရီရာ,Patria
+1841,Juventus,ဂျူဗင်နက်,Juventus
+1842,Latina,လာတီနာ,Latina
+1843,Lecco,လက်ကို,Lecco
+1844,Mantova,မန်တိုဗာ,Mantova
+1845,Pergolettese,ပါဂိုလက်တီစီ,Pergolettese
+1846,Novara,နိုဗာရာ,Novara
+1847,Triestina,ထရစ်စတီးနား,Triestina
+1848,Por Sesto,ပရိုစက်စတို,Por Sesto
+1849,City Nova,စီးတီးနိုဗာ,City Nova
+185,Japan U21,ဂျပန် U21,Japan U21
+1850,Potenza,ပိုတန်ဇာ,Potenza
+1851,Cerignola,စီရစ်နိုလာ,Cerignola
+1852,Andria,အန်ဒရီယာ,Andria
+1853,Viterbese,ဗီတာဘိ,Viterbese
+1854,Gelbison,ဂယ်ဘီဆန်,Gelbison
+1855,Francavilla,ဖရန်ကာဗီလာ,Francavilla
+1856,Everton U21,အဲဗာတန်U21,Everton U21
+1858,Vercelli,ဗာဆယ်လီ,Vercelli
+1859,Trento,ထရန်တို,Trento
+186,South Africa,တောင်အာဖရိက,South Africa
+1860,Kamirotiksa,ကာမီရိုတစ်ဆာ,Kamirotiksa
+1862,Pendikspor,ပန်ဒစ်စပေါ်,Pendikspor
+1863,Bradford PA,ဘရတ်ဖို့ PA,Bradford PA
+1864,Telford,တယ်ဖို့,Telford
+1865,Vizela U23,ဗီဇီလာ U23,Vizela U23
+1866,Barga U23,ဘရာဂါ U23,Barga U23
+1867,Deportivo,ဒီပို့,Deportivo
+1868,Nucia,နူစီယာ,Nucia
+1869,Intercity,အင်တာစီးတီး,Intercity
+1870,Badajoz,ဘာဒါဂျော့,Badajoz
+1871,Dorking,ဒေါ့ကင်း,Dorking
+1872,Brachnay,ဘရက်နဲ,Brachnay
+1873,Parguy,ပါကွေး,Parguy
+1874,Chasan,ချီရှမ်,Chasan
+1875,Yatitaugn,ရတီတောင်း,Yatitaugn
+1876,Linense,လီနာရတ်,Linense
+1877,Pontevedra,ပွန်တီဗီဒရာ,Pontevedra
+1878,Leonesa,လီယိုနီဆာ,Leonesa
+1879,Fernando,ဖာနန်ဒို,Fernando
+188,New Zealand,နယူးဇီလန်,New Zealand U20
+1880,Talavera,တယ်လာဗီရာ,Talavera
+1881,Celta Vigo B,ဆဲလ်တာ B,Celta Vigo B
+1882,Algeciras,အယ်ဂျီစီရတ်,Algeciras
+1883,RB Linense,ဘယ်လွန်ပတ်ဒီကာ,RB Linense
+1884,Calahorra,ကယ်လာဟော်ရာ,Calahorra
+1885,Eldense,အယ်ဒန်စီ,Eldense
+1886,Barca Atletic,ဘာစီ B,Barca Atletic
+1887,Numancia,နူမန်စီယာ,Numancia
+1888,Dosar,ဒိုဆာ,Dosar
+189,Honduras U20,ဟွန်ဒူရတ်U20,Honduras U20
+1890,FarenseU23,ဖာရန်စီU23,Farense U23
+1891,Slough Town,စလော့တောင်း,Slough Town
+1892,Redditch,ရက်ဒစ်,Redditch
+1893,Needham,နိဟမ်း,Needham
+1894,Carshalton,ကာရှက်တန်,Carshalton
+1895,Lewes,လီဝပ်,Lewes
+1896,Maidstone,မိတ်စတုန်း,Maidstone
+1897,Woking,ဝူကင်း,Woking
+1898,Leixoes U23,လိုက်ဇို့ U23,Leixoes U23
+1899,Kalamata,ကလာမာတာ,Kalamata
+19,Bournemouth AFC,ဘုန်းမောက်,Bournemouth AFC
+190,Viet Nam U23,ဗီယက်နမ် U23,Viet Nam U20
+1900,Kallithea,ကယ်လီသီယာ,Kallithea
+1901,Nantes II,နန့်တက် II,Nantes II
+1902,Hoffenheim II,ဟော်ဖန်ဟိန်း II,Hoffenheim II
+1903,ံHonburng,ဟွန်းဘတ်,ံHonburng
+1904,Sarfarciyan,ဆာဖာစီယန်,Sarfarciyan
+1905,Toniciyan,တူနီစီယန်,Toniciyan
+1906,Monarstin,မိုနာစတဲ,Monarstin
+1907,Arefikan,အာဖရိကန်,Arefikan
+1908,Hervank,ဟာဗန့်,Hervank
+1909,Darfork,ဒါ့ဖို့,Darfork
+191,USA U21,USA U21,USA U21
+1910,Lasharvir,လတ်ဟာဗီရာ,Lasharvir
+1913,Sporting Lisbon U23,လစ္စဘွန်း U23,Sporting Lisbon U23
+1914,Ceuta,စီယူတာ,Ceuta
+1915,Merida,မာရီဒါ,Merida
+1916,Sanliurfaspor,ဆန်လီရာဖာစပေါ်,Sanliurfaspor
+1917,ီDeinze,ဒိန်းဇီ,ီDeinze
+1918,Cacereno,ကာစီရီနို,Cacereno
+1919,Gernika,ဂါနီကာ,Gernika
+192,Senegal U20,ဆီနီဂေါ U20,Senegal U20
+1920,Arenteiro,အေရန်တီရို,Arenteiro
+1921,Omonnia Nicosia,အိုမိုနီကိုးရှား,Omonnia Nicosia
+1922,Virtus Verona,ဗားတက်ဗီရိုနာ,Virtus Verona
+1923,Nova,နိုဗာ,Nova
+1924,Sesto,စက်စတို,Sesto
+1925,Raith Rovers,ရိတ်ရိုဗာ,Raith Rovers
+1926,Becomfee,ဘီကွန်ဖီး,Becomfee
+1927,Ashdod,အက်ဒေါ့,Ashdod
+1928,Jerusalem,ဂျီရတ်ဆာလမ်,Jerusalem
+1929,Amadora U23,အမာဒိုရာ U23,Amadora U23
+193,Saudi Arabia U20,ဆော်ဒီအာရေဗျ U20,Saudi Arabia U20
+1930,West Ham United UTD,ဝက်ဟမ်းUTD,West Ham United UTD
+1931,Akritas,အက်ရီတက်,Akritas
+1932,Treffers,တီရတ်ဖာ,Treffers
+1933,ွSetubal,စီတူဘယ်,ွSetubal
+1934,Blauw,ဘလာယူ,Blauw
+1935,Spakenburg,စပါကန်ဘတ်,Spakenburg
+1936,Panserraikos,ပန်ဆာရိုင်ကော့,Panserraikos
+1937,Enosis,အီနိုစစ်,Enosis
+1938,Chemnitzer,ချန်နစ်ဇာ,Chemnitzer
+1939,Tennis,တန်းနစ်,Tennis
+194,Ecuador U20,အီကွေဒေါ U20,Ecuador U20
+1940,Berkane,ဘာကာနီ,Berkane
+1941,Mohammedia,မိုဟမ်မီဒီယာ,Mohammedia
+1942,Sabah,ဆာဘတ်,Sabah
+1943,Sao Bento,ဆာဘန်တို,Sao Bento
+1944,Limeira,လီမိုင်ရာ,Limeira
+1945,Aavarbug,အယ်ဗာဘတ်,Aavarbug
+1946,Madureira,မတ်ဒူရိုင်ရာ,Madureira
+1947,Portuguesa,ပေါ်တူဂူဆာ,Portuguesa
+1948,Trafar,ထရက်ဖာ,Trafar
+1949,Maritimo U23,မာရီတီမိုU23,Maritimo U23
+195,FC Porto,ပေါ်တို,FC Porto
+1950,Rio Ave U23,ရီအိုအေဗီU23,Rio Ave U23
+1951,Farense,ဖာရန်စီ,Farense
+1952,Portimonense U23,ပေါ်တီမိုနန်စီU23,Portimonense U23
+1953,Viyarson,ဗီယာဇွန်,Viyarson
+1954,Caswis,ကတ်ဝှစ်,Kawis
+1955,York City,ရော့စီးတီး,York City
+1956,Albans,အယ်ဘန်,Albans
+1957,Dundalk,ဒန်ဒက်,Dundalk
+1958,South Sudan,တ/ဆူဒန်,South Sudan
+1959,Niger,နိုင်ဂျာ,Niger
+196,Sporting Lisbon,စပို့တင်းလစ္စဘွန်း,Sporting Lisbon
+1960,KerryFC,ကာရီFC,Kerry
+1962,Akron,အက်ရွန်,Akron
+1963,Nayvass,နေ့စ်ဗတ်,Nayvass
+1964,Alloa,အယ်လိုဝါ,Alloa
+1965,Airdrieonians,အဲဒရီရိုနီရန်,Airdrieonians
+1966,Falkirk,ဖယ်ကတ်,Falkirk
+1967,Lebars,လီဘာတက်,Lebars
+1968,Moss,မော့စ်,Moss
+1969,Hodd,ဟော့,Hodd
+197,Benfica,ဘင်ဖီကာ,Benfica
+1970,Haugesund,ဟူဆန်,Haugesund
+1971,Ireland U17,အိုင်ယာလန်U17,Ireland U17
+1972,Poland U20,ပိုလန်U20,Poland U20
+1974,Scotland U17,စကော့တလန်U17,Scotland U17
+1975,Hungary U17,ဟန်ဂေရီU17,Hungary U17
+1976,Wales (W),ဝေးလ်(W),Wales(W)
+1977,Portugal U20,ပေါ်တူဂီU20,Portugal U20
+1978,Germany U19,ဂျာမနီU19,Germany U19
+1979,Airdrieonians,အယ်ဒရီရိုနီရန်,Airdrieonians
+198,Maritimo,မာရီတီမို,Maritimo
+1980,AC Milan U19,အေစီU19,AC Milan U19
+1981,Verona U20,ဗီရိုနာU20,Verona U20
+1982,Napoli U19,နာပိုလီU19,Napoli U19
+1983,Inter Milan U23,အင်တာU23,Inter Milan U23
+1984,Jelgava,ဂျယ်ဂါဗာ,Jelgava
+1985,Super Nova,စူပါနိုဗာ,Super Nova
+1986,Metta,မက်တာ,Metta
+1987,Daugavpils,ဒါဂယ်ပီလက်,Daugavpils
+1988,Doxa,ဒိုဇာ,Doxa
+1989,Guatemala U20,ဂွါတီမာလာU20,Guatemala U20
+1990,Nwe Zealand U23,နယူးဇီလန်U23,Nwe Zealand U23
+1991,Sigma,ဆစ်ကမာ,Sigma
+1992,Banik,ဘာနစ်,Banik
+1993,Colombia U20,ကိုလံဘီယာU20,Colombia U20
+1994,Israel U23,အစ္စရေးU23,Israel U23
+1995,Japan U23,ဂျပန် U23,Japan U23
+1996,Gambia U20,ဂမ်ဘီယာU20,Gambia U20
+1997,Tunisia U20,တူနီးရှားU20,Tunisia U20
+1998,South Korea U20,တ/ကိုရီးယားU20,South Korea U20
+1999,SJK Akatemia,SJKအကာတီမီယာ,SJK Akatemia
+2,Manchester United,မန်ယူ,Manchester United
+20,Crystal Palace,ပဲလေ့,Crystal Palace
+200,Rio Ave,Rio Ave,Rio Ave
+2000,Brazil U20,ဘရာဇီး(W),Brazil U20
+2001,Vyskov,ဗီစကော့,Vyskov
+2002,Pribram,ပရီဘရမ်,Pribram
+2003,Braywindar,ဘရေးဝမ်းဒါး,Braywindar
+2004,Torlno U19,တိုရီနိုU19,Torlno U19
+2005,Stal,စတဲ,Stal
+2006,Wisla Krakow,ဝစ်စလာကရာကော,Wisla Krakow
+2007,cottbus,ကော့ဘတ်,cottbus
+2008,Njardvik,အန်ဂျာဗစ်,Njardvik
+2009,Yemen U23,ယီမင်U23,Yemen U23
+201,Belenenses,Belenenses,Belenenses
+2010,Lebanon U23,လက်ဘရွန်U23,Lebanon U23
+2011,Palestine U23,ပါလက်စတိုင်းU23,Palestine U23
+2012,New York,နယူးယောက်,New York
+2013,Union,ယူနီယံ,Union
+2015,Naftan,နက်ဖ်တန်,Naftan
+2017,Guinea U23,ဂီနီယာU23,Guinea U23
+2018,Congo U23,ကွန်ဂိုU23,Congo U23
+2019,Morocco U23,မော်ရိုကိုU23,Morocco U23
+202,Boavista FC,Boavista FC,Boavista FC
+2020,Ghana U23,ဂါနာU3,Ghana U23
+2021,Egypt U23,အီဂျစ်U23,Egypt U23
+2022,Mali U23,မာလီU23,Mali U23
+2023,ြြြြြGabon U23,ဂါဘွန်U23,ြြြြြGabon U23
+2024,Niger U23,နိုင်ဂျာU23,Niger U23
+2026,Greece U19,ဂရိU19,Greece U19
+2027,Iceland U19,အိုက်စလန်U19,Iceland U19
+2028,Cruzeiro,ခရူဇဲရိုး,Cruzeiro
+2029,Botev Vratsa,ဘိုတက်ဗီရတ်ဆာ,Botev Vratsa
+2030,Lokomotiv Sofia,လိုကိုမိုးတစ်ဆိုဖီယာ,Lokomotiv Sofia
+2031,Slavia Sofia,ဆလားဗီးယားဆိုဖီယာ,Slavia Sofia
+2032,Tarnovo,တာနိုဗို,Tarnovo
+2033,Aegir,အီဂါ,Aegir
+2034,Avondale United,အေဗွန်ဒါလီ,Avondale United
+2035,Stomil Olsztyn,ရက်ချိုဇော,Stomil Olsztyn
+2036,Bragantino,ဘရာဂန်တီနို,Bragantino
+2037,Baltika,ဘယ်တီကာ,Baltika
+2038,Leiria,ဒီလိုင်ရီယာ,Leiria
+2039,Arda,အာဒါ,Arda
+204,Pacos de Ferreira,Pacos de Ferreira,Pacos de Ferreira
+2040,Beroe,ဘီရိုး,Beroe
+2041,Botev,ဘိုတက်,Botev
+2042,ြGalati,ဂယ်လာတီ,ြGalati
+2043,BW linz,BWလင့်,Bwlinz
+2044,Molenbeek,မိုလန်ဘတ်,Molenbeek
+2045,Valmiera,ဗယ်မီရာ,Valmiera
+2046,Penne,ပန်နီ,Penne
+2047,Zimbru,ဇင်ဘရူ,Zimbru
+2048,Balzan,ဘယ်ဇန်,Balzan
+2049,Hesperange,ဟတ်စပါအန်ဂျီ,Hesperange
+205,GD Chaves,GD Chaves,GD Chaves
+2050,Escaldes,အက်ကယ်ဒတ်,Escaldes
+2051,Struga,စထရူဂါ,Struga
+2052,Koiln,ကိုလုံးII,Koiln
+2053,Panevezys,ပါနီဗီဇီ,Panevezys
+2054,Dila Gori,ဒီလာဂိုရီ,Dila Gori
+2055,Zeljeznicar,ဇယ်ဂျတ်နီကာ,Zeljeznicar
+2056,Crusaders,ခရူဆာဒါ,Crusaders
+2057,Kecskemeti,ကပ်စကီမီတီ,Kecskemeti
+2058,Qabala,ကွာဘာလာ,Qabala
+2059,Levski Sofia,လပ်စကီဆိုဖီယာ,Levski Sofia
+206,Feirense,Feirense,Feirense
+2060,Progres,ပရိုဂရပ်,Progres
+2061,Dukagjini,ဒူကတ်ဂျီနီ,Dukagjini
+2062,D Escaldes,ဒီအက်စကယ်ဒက်,D Escaldes
+2063,Differdange,ဒစ်ဖာဒန်ဂျီ,Differdange
+2064,Haverfordwest,ဟာဗာဖို့ဝက်စ်,Haverfordwest
+2065,Ordabasy,အော်ဒါဘာစီ,Ordabasy
+2066,Debrecen,ဒီဘရီဆန်,Debrecen
+2067,Topolar,တိုပိုလာ,Topolar
+2068,Aktobe,အက်တိုဘီ,Aktobe
+2069,coloma,ကိုလိုမာ,coloma
+2070,Preussen,ပရီအက်ဆန်,Preussen
+2071,ြြြြြြြြGloria,ဂလိုရီယာ,ြြြြြြြြGloria
+2072,Ulm,UIM,Ulm
+2073,B 93,B93,B 93
+2074,Brighton U21,ဘရိုက်တန်U21,Brighton U21
+2075,Rouen,ရောင်အန်,Rouen
+2076,Tyumen,တီယူမန်း,Tyumen
+2077,Rodina,ရိုဒီနာ,Rodina
+2078,Hemel,ဟီမယ်,Hemel
+2079,Lumezzane,လူမတ်ဇာနီ,Lumezzane
+2080,Trento,တီရန်တို,Trento
+2081,NottinghamforestU21,နော့တင်ဟမ်U21,NottinghamforestU21
+2082,GermanyU20,ဂျာမနီU20,GermanyU20
+2085,Gignac FC,ဂျစ်နတ်FC,Gignac FC
+2086,Epinal,အီပီနယ်,Epinal
+2087,Pineto,ပီနီတို,Pineto
+2088,Olbia,အိုဘီယာ,Olbia
+2089,Pesaro,ပီဆာရို,Pesaro
+209,CD Tondela,CD Tondela,CD Tondela
+2090,Goal FC,ဂိုးလ်FC,Goal FC
+2091,Arezzo,အေရတ်ဇို,Arezzo
+2092,Sorrento,စော်ရန်တို,Sorrento
+2093,Sestri,စက်ထရီ,Sestri
+2094,Propatria,ပရိုပက်ထရီယာ,Propatria
+2095,Legnago,လတ်နာဂို,Legnago
+2098,Brindisi,ဘရင်ဒီစီ,Brindisi
+2099,West Ham U21,ဝက်ဟမ်းU21,West Ham U21
+21,Napoli,နာပိုလီ,Napoli
+2100,Stade,စတိတ်,Stade
+2101,AVS,AVS,AVS
+2102,Alania,အေလာနီယာ,Alania
+2103,Chania,ချန်နီယာ,Chania
+2106,ဲCasertana,ကာဆာတာနာ,ဲCasertana
+2108,Catania,ကာတာနီယာ,Catania
+2109,Pineto,ပီနီတို,Pineto
+2110,Vilaverdense,ဗီလာဗာဒန်စီ,Vilaverdense
+2111,Manchester City U21,မန်စီးတီး U21,Manchester City U21
+2112,Messina,မက်စီနာ,Messina
+2113,ုုLeicestar City,လက်စတာစီးတီး,ုုLeicestar City
+2114,Sokol,ဆိုကို,Sokol
+2115,Vitrus Entells,ဗားတက်အန်တယ်လာ,Vitrus Entells
+2116,Horshan,ဟော်ရှန်,Horshan
+2117,ွSlough town,စလော့တောင်း,ွSlough town
+2118,Scarborough,စကာဘိုရော့,Scarborough
+2119,Chester,ချက်စတာ,Chester
+212,Estoril,Estoril,Estoril
+2121,Ebbsfleet,အက်ဖလိ,Ebbsfleet
+2122,Fylde,ဖိုင်ဒီ,Fylde
+2124,Meliiia,မယ်လီလာ,Meliiia
+2125,Sestao,စက်စတာအို,Sestao
+2126,Beveren,ဘီဗီရန်,Beveren
+2127,Arandina,အေရန်ဒီနာ,Arandina
+2128,Alfreton,အယ်ဖရီတန်,Alfreton
+2129,Murcia,မာစီယာ,Murcia
+213,YANGON UNITED,ရန်ကုန်ယူနိုက်တက်,YANGON UNITED
+2130,Atletico B,အေတီကိုB,Atletico B
+2131,Recreativo,ရီခရေးတီဗို,Recreativo
+2132,Athinou,အေသီနိုယူ,Athinou
+2133,Osasuna B,အိုဆာ B,Osasuna B
+2134,Sabadell,ဆာဘာဒယ်,Sabadell
+2135,Tarazona,တာရာဇိုနာ,Tarazona
+2136,Zakakiou,ဇာကာကီအိုယူ,Zakakiou
+2137,Rayo,ရေယို,Rayo
+2138,Barbastro,ဘာဘက်စ်ထရို,Barbastro
+2139,Panetolikos,ပန်နီတိုလီကော့,Panetolikos
+214,Shan United,ရှမ်းယူနိုက်တက်,Shan United
+2140,Salamanca,ဆာလာမန်ကာ,Salamanca
+2141,Amarante FC,အမာရန်တီ,Amarante FC
+2142,Tanzania,တန်ဇာနီယာ,Tanzania
+2143,Mozambique,မိုဇမ်ဘီ,Mozambique
+2144,ိုTajikistan,တာဂျစ်ကစ္စတန်,ိုTajikistan
+2145,Niki,နစ်ကီ,Niki
+2146,Mauritania,မော်ရီတေးနီးယား,Mauritania
+2147,South Africa,တ/အာဖရိက,South Africa
+2148,Deportivo,ဒီပို့ရတ်ဆာ,Deportivo
+2149,Envigado,အန်ဗီဂါဒို,Envigado
+215,Yadanabon FC,ရတနာပုံ FC,Yadanabon FC
+2150,Chico,ချီကို,Chico
+2151,Boavista,ဘိုရာဗစ်စတာ,Boavista
+2152,St Priest,စိန့်ပရီရတ်,St Priest
+2153,Oxford City,အော့ဖို့စီးတီး,Oxford City
+2154,Sikamar,စစ်ကမာ,Sikamar
+2155,Delemont,ဒီလီမွန့်,Delemont
+2156,Rodina,ရိုဒီနာ,Rodina
+2157,Girona,ဂီယိုနာ,Girona
+2159,Bucaramanga,ဘူကာရာမန်ဂါ,Bucaramanga
+216,Laconi Lian,Laconi Lian,Laconi Lian
+2160,chacarita,ချာကာရီတာ,chacarita
+2161,ႊTaunton Town,တောင်တန်တောင်း,Taunton Town
+2162,Caldas,ကယ်ဒက်,Caltax
+2164,Uruguay,ဥရုဂွေး,Uruguay
+2165,ႈIvory Cosat,အိုင်ဗရီကို့,ႈIvory Cosat
+2166,Oddevold,အော့ဒီဗော့,Oddevold
+2167,ွSandvikens IF,ဆန်ဗီကန်,ွSandvikens IF
+2168,Welling,ဝယ်လင်း,Welling
+2169,Chippenham,ချစ်ပင်ဟန်,Chippenham
+217,Magway,မကွေး,Magway
+2170,Tiverton,တီဗာတန်,Tiverton
+2171,Winchester,ဝင်ချက်စတာ,Winchester
+2172,Hanwell,ဟန်းဝဲလ်,Hanwell
+2173,Weston,ဝက်စတန်,Weston
+2174,Weymouth,ဝေးမောက်,Weymouth
+2175,Truro,တီရူရို,Truro
+2176,Lyn,လင်း,Lyn
+2177,Egersund,အီဂျာဆန်,Egersund
+2178,Levanger,လီဗန်ဂျာ,Levanger
+2179,Dnyapro,ဒီနီပါ,Dnyapro
+218,Ayeyawady united,ဧရာဝတီယူနိုက်တက်,Ayeyawady united
+2180,Roma U19,ရိုးမားU19,Roma U19
+2181,Lazio U19,လာဇီယိုU19,Lazio U19
+2182,Estoril U23,အက်စတိုရယ်U23,Estoril U23
+2183,HannoverII,ဟန်နိုဗာII,HannoverII
+2184,IR Reykjavik,IRရေဂျာဗစ်,IR Reykjavik
+2185,Dalvik,ဒယ်ဗစ်,Dalvik
+2186,Dzerzhinsk,ဒီဇာဇင့်,Dzerzhinsk
+2187,Danubio,ဒန်နူဘိုင်အို,Danubio
+2188,Netherlands(W),နယ်သာလန်(W),Netherlands(W)
+2189,Finland(W),ဖင်လန်(W),Finland(W)
+219,Southern Myanmar,ဆောက်သန်းမြန်မာ,Southern Myanmar
+2190,Germany(W),ဂျာမနီ(W),Germany(W)
+2191,Poland(W),ပိုလန်(W),Poland(W)
+2192,Italy(W),အီတလီ(W),Italy(W)
+2193,Norway(W),နော်ဝေး(W),Norway(W)
+2194,Sweden(W),ဆွီဒင်(W),Sweden(W)
+2195,Ireland(W),အိုင်ယာလန်(W),Ireland(W)
+2196,Belgium(W),ဘယ်ဂျီယံ(W),Belgium(W)
+2197,Czech(W),ချက်(W),Czech(W)
+2199,England(W),အင်္ဂလန်(W),England(W)
+22,Juventus,ဂျူဗင်,Juventus
+220,Zwekapin United,ဇွဲကပင်ယူနိုက်တက်,Zwekapin United
+2200,Austria(W),သြစတြီးယား(W),Austria(W)
+2201,Iceland(W),အိုက်စလန်(W),Iceland(W)
+2202,Spain(W),စပိန်(W),Spain(W)
+2203,Denmark(W),ဒိန်းမတ်(W),Denmark(W)
+2204,MoroccoU23,မော်ရိုကို U23,MoroccoU23
+2205,Namibia,နမီဘီးယား,Namibia
+2206,Liberia,လိုင်ဘီရီးယား,Liberia
+2208,Uganda,ယူဂန်ဒါ,Uganda
+2209,Botswana,ဘော့စ်ဝမ်နာ,Botswana
+221,Hantharwady United,ဟံသာဝတီယူနိုက်တက်,Hantharwady United
+2210,Ivory coast U23,အိုင်ဗရီကို့,Ivory coast
+2211,Mauritania,မာရီတေးနီးယား,Mauritania
+2213,Panama U23,ပနားမားU23,Panama U23
+2214,Paraguay U23,ပါရာဂွေးU23,Paraguay U23
+2215,Central Africa,ဗဟိုအာဖရိက,Central Africa
+2216,Rampla,ရန်ပလာ,Rampla
+2217,Criciuma,ခရီစီယူမာ,Criciuma
+2219,KuPs Akatemia,ကူပက်အကာတီမီယာ,KuPs Akatemia
+222,Nay Pyi Taw FC,နေပြည်တော်ယူနိုက်တက်,Nay Pyi Taw FC
+2220,Tukums,တူကွန်း,Tukums
+2222,Miramar,မီရာမာ,Miramar
+2223,Atlanta,အက်လန်တာ,Atlanta
+2224,CA Fenix,CAဖီးနစ်,CA Fenix
+2225,Laferrere,လာဖာရီ,Laferrere
+2226,Albion,အယ်ဘီအွန်,Albion
+2227,Oriental,အိုရီရန်တယ်,Oriental
+2228,Trollhattan,သရိုဟတ်တန်,Trollhattan
+2229,Jonkoping S,ဂျွန်ကိုပင် S,Jonkoping S
+223,Chin United,ချင်းယူနိုက်တက်,Chin United
+2230,Karlstad,ကားစတက်,Karlstad
+2231,Lunds BK,လန်းBK,Lunds BK
+2232,Torns IF,တွန် IF,Torns IF
+2233,Herrestads,ဟာရီစတက်,Herrestads
+2234,Vanersborgs,ဗန်နာဘော့,Vanersborgs
+2236,Auda,အူဒါ,Auda
+2237,Botafogo SP,ဘိုတာဖိုဂို SP,Botafogo SP
+2238,Recife,ရီစီဖီ,Recife
+2239,ႈIttihad,အစ်တီဟတ်,ႈIttihad
+224,Gospel for Asia Football Club,Gospel for Asia Football Club,Gospel for Asia Football Club
+2240,ီDakhleya,ဒယ်ကယ်ရတ်,ီDakhleya
+2241,Zamalek,ဇာမာလတ်,Zamalek
+2242,Ceramica,စီရာမီကာ,Ceramica
+2243,Dziugas,ဒီဇီယူဂတ်,Dziugas
+2244,Hegelmann,ဟီဂယ်မန်း,Hegelmann
+2246,Corvinul,ကော်ဗီနူး,Corvinul
+2247,Kauno,ကာယူနို,Kauno
+2248,Siauliai,စီရာလီအီ,Siauliai
+2249,TransINVEST,ထရန်အင်ဗက်,TransINVEST
+2250,Runavik,ရူနာဗစ်,Runavik
+2251,Vestur,ဗက်စတာ,Vestur
+2252,Ajax,အယ်ဂျာ,Ajax
+2253,Belondez,ဘီလောင်ဇီဒတ်,Belondez
+2255,Grobina,ဂရိုဘီနာ,Grobina
+2256,Torque,တော်,Torque
+2257,Acassuso,အေကတ်ဆူဆို,Acassuso
+2258,Carlos,ကားလော့စ်,Carlos
+2259,Ferrocarril,ဖာရိုကာရေး,Ferrocarril
+2260,CA Fenix,CAဖီးနစ်,CA Fenix
+2261,Los Andes,လော့စ်အန်ဒက်,Los Andes
+2262,Villa Dalmine,ဒယ်မိုင်,Villa Dalmine
+2263,Colegiales,ကိုလီဂီယာလက်,Colegiales
+2264,Laferrere,လာဖာရီ,Laferrere
+2265,Comunicaciones,ကွန်မြူနီကာ,Comunicaciones
+2266,Merlo,မီရီယို,Merlo
+2267,Sacachispas,ဆာကာချီပတ်,Sacachispas
+2268,UAI,UAI,UAI
+2269,Dock Sud,ဒေါ့စက်,Dock Sud
+2270,Canuelas,ကန်နူလက်,Canuelas
+2271,Armenio,အာမီနီရို,Armenio
+2272,TNS,TNS,TNS
+2273,Tuzi,တူဇီ,Tuzi
+2275,La Luz,လာလတ်,La Luz
+2276,Montevideo,မွန်တီဗီဒီယို,Montevideo
+2277,Banjaluka,ဘန်ဂျာလူကာ,Banjaluka
+2278,Egnatia,အစ်ကနေးရှား,Egnatia
+2279,Atenas,အေတီနက်,Atenas
+2280,ဲ CA Juven,CA ဂျူဗင်,ဲ CA Juven
+2281,Flora tawlin,ဖလော်ရာတော်လင်း,Flora tawlin
+2282,KF larpi,KF လာပီ,KF larpi
+2283,ူLevadia,လီဗာဒီယာ,ူLevadia
+2284,Sarajevo,ဆာရာဂျီဗို,Sarajevo
+2285,Magpies,မတ်ပိုင်,Magpies
+2286,Noah,နိုအာ,Noah
+2287,ႊႊTalinna,တော်လင်နာ,ႊႊTalinna
+2288,Urartu,ယူရာတူ,Urartu
+2289,Floriana,ဖလိုရီယာနာ,Floriana
+2290,Kutaisi,ကူတိုင်စီ,Kutaisi
+2291,ွStrassen,စက်ထရတ်ဆန်,ွStrassen
+2292,Caernarfon,ကာအာနာဖွန်,Caernarfon
+2293,Bala Town,ဘလတောင်း,Bala Town
+2294,Marsaxlokk Fc,မာစက်လော့,Marsaxlokk Fc
+2295,ၤFiorita,ဖီအိုရီတာ,ၤFiorita
+2296,Mornar,မော်နားဘား,Mornar
+2297,Vllaznia,ဗီလတ်နီယာ,Vllaznia
+2298,Marlisheva,မာလီရှီဗာ,Marlisheva
+2299,Nomads,နိုမတ်,Nomads
+23,Inter Milan,အင်တာ,Inter Milan
+2300,Bravo,ဘရာဗို,Bravo
+2301,Joset,ဂျိုးစက်,Joset
+2302,ႊTivat,တစ်ဗက်,ႊTivat
+2303,Malsarp,မယ်ဆာပီ,Malsarp
+2304,Slobozia,စလိုဘိုဇီယာ,Slobozia
+2305,Banga,ဘန်ဂါ,Banga
+2306,Atlantis,အက်လက်တစ်,Atlantis
+2307,Sportivo,စပေါ့တီဗို,Sportivo
+2308,Kissat,ကစ်စက်,Kissat
+2309,ႊTembetary,တမ်ဘီတာရီ,ႊTembetary
+231,Chelsea[3],Chelsea[3],Chelsea[3]
+2310,Santani,ဆန်တာနီ,Santani
+2311,Virtus,ဗားတက်,Virtus
+2312,AL Ahly,အက်လီ,AL Ahly
+2313,Future,ဖျူးချား,Featuer
+2315,Kalidi,ကလိုင်ဒီ,Kalidi
+2316,Club escaldes,ကလပ်အက်စကယ်ဒတ်,Club escaldes
+2317,Milsami,မယ်ဆာမီ,Milsami
+2318,Roskilde,ရိုစကေဒီ,Roskilde
+2320,Motor Lubin,မော်တော်လူဘင်,Motor Lubin
+2321,FC,FCဒိုင်နမို,FC
+2322,Hebar,ဟီဘာ,Hebar
+2323,Spartak Varna,စပါးတပ်ဗာနာ,Spartak Varna
+2324,Beroe,ဘီရိုး,Beroe
+2325,Septemvri,စက်တန်ဗီရီ,Septemvri
+2327,ီီီီDomincian republic U23,ဒိုမီနီကန် U23,ီီီီDomincian republic U23
+2328,Cliftonville,ကလစ်တွန်ဗယ်လီ,Cliftonville
+2329,Junin,ဂျူနင်,Junin
+2330,Talleres,တော်လာရတ်,Talleres
+2331,Vojvodina,ဗော့ဗိုဒီနာ,Vojvodina
+2332,Sliema,စလိုင်မာ,Sliema
+2333,Sumqayit,ဆန်ဂါရစ်,Sumqayit
+2334,Cherno,ချာနို,Cherno
+2335,Iberia,အိုင်ဘီရီးယား,Iveria
+2336,Poliera,ပိုလစ်ယာ,Poliera
+2337,Kotwica,ကော့ဝီကာ,Kotwica
+2338,Dendar,ဒန်ဒါ,Dendar
+2341,Bolislag,ဘိုလီဆလပ်,Bolislag
+2342,Sealatt,စိလတ်,Sealatt
+2343,Rockscady,ရော့စကေဒီ,Rockscady
+2344,Spain U23,စပိန် U23,Spain 23
+2345,ြGzera,ဂျီရာဇာ,ြGyazar
+2348,Cribat,ခရစ်ဘတ်,Cribat
+2350,Bodrumspor,ဘိုဒရမ်စပေါ်,Bodrumspor
+2351,Felgueiras,ဖယ်ဂူရတ်,Felgueiras
+2352,Braintree,ဘရိန်းထရီး,Braintree
+2353,ႊTamworth,တန်ဝေါ့,ႊTamworth
+2354,Boston,ဘော်စတွန်,Boston
+2355,Karlbergs,ကားလ်ဘတ်,Karlbergs
+2356,Cavese,ကာဗီစီ,Cavese
+2357,Altamura,အယ်တာမူရာ,Altamura
+2358,Pianese,ပီယာနီစီ,Pianese
+2359,Chayka,ချာဝိုင်ကာ,Chayka
+2360,Madagascar,မတ်ဒါဂါစကာ,Madagascar
+2361,Lesotho,လီဆိုသို,Lesotho
+2362,Eswatini,အက်စ်ဝါတီနီ,Eswatini
+2363,North Korea,မ/ကိုရီးယား,North Korea
+2364,Aubagne,အူဘတ်နီ,Aubagne
+2366,karpi,ကာပီ,karpi
+2367,Campobaso,ကမ်ပိုဘက်ဆို,Campobaso
+2368,Cariro,ကယ်ဒိုင်ရို,Cariro
+2369,Sayartot,ဆာရာတော့,Sayartot
+2371,Oskar,အော်စကာ,Oskar
+2372,Futuro,ဖူတူရို,Futuro
+2373,Alemannia,အယ်လီမန်နီယာ,Alemannia
+2374,Clodienese,ကလိုဒီရန်စီ,Clodienese
+2375,Cadiz,ကာဒက်,Cadiz
+2376,Burundi,ဘူရွန်ဒီ,Burundi
+2377,Trapani,တီရာပါနီ,Trapani
+2378,Alania,အယ်လာနီယာ,Alania
+2379,KamAZ,ကာမက်,KamAZ
+238,Burnley[8],Burnley[8],Burnley[8]
+2380,Khabarovsa,ခါဘရိုဗက်,Khabarovsa
+2381,Madagascar,မက်ဒါဂါစကာ,Madagascar
+2390,Bodrum,ဘိုဒရမ်,Bodrum
+2391,Picerno,ပီဆာနို,Picerno
+2392,Boulogne,ဘိုလော့နီ,Boulogne
+2393,Alverca,အယ်ဗာကာ,Alverca
+2394,Celta,ဆဲလ်တာ,Celta
+2397,Chernomorets,ချာနိုမိုရတ်,Chernomorets
+2398,Rwanda,ရ၀မ်ဒါ,Rwanda
+24,Lazio,လာဇီယို,Lazio
+2400,Alcione,အယ်စီဝမ်း,Alcione
+2401,Panionios,ပါနီယွန်နီအို,Panionios
+2402,Trapani,ထရာပန်နီ,Trapani
+2403,Amed,အေမတ်,Amed
+2404,Pyramids,ပိရမစ်,Pyramids
+2405,Gouna,ဂိုယူနာ,Gouna
+2406,Al Ahly,ကိုင်ရို,Al Ahly
+2407,Enppi,အမ်ပီ,Enppi
+2408,ွSmouha,စမိုဟာ,ွSmouha
+2409,ZED,ZED,ZED
+2410,Pharco,ဖာကို,Pharco
+2411,Petrojet,ပတ်ထရိုဂျတ်,Petrojet
+2412,Omonia 29 Maiou,ALSအိုမိုနီယာ,Omonia 29 Maiou
+2413,Enosis,အီနိုစစ်,Enosis
+2414,Aradippou,အေရာဒစ်ပိုယူ,Aradippou
+2415,Kocaelispor,ကိုကာလီစပေါ်,Kocaelispor
+2416,East Fife,အိဖိုက်,East Fife
+2417,Sassuolo U20,ဆက်ဆူအိုလိုU20,Sassuolo U20
+2418,Panachaiki,ပါနာချာကီ,Panachaiki
+2419,Dives-Cabourg,ဒိုက်ကာဗော့,Dives-Cabourg
+2420,Haguenau,ဟာဂူနာယူ,Haguenau
+2421,Ourense,အူရန်စီ,Ourense
+2422,Cannes,ကန်နက်,Cannes
+2423,Haras,ဟာရတ်,Haras
+2424,Masry,မာစရီ,Masry
+2425,ွQuick Boys,ကွစ်ဘွိုင်း,ွQuick Boys
+2426,Erzurumspor,အာဇူရမ်စပေါ်,Erzurumspor
+2427,Borgoin,ဘော်ဂိုအင်,Borgoin
+2428,Empoli U20,အမ်ပိုလီU20,Empoli U20
+2429,Cremonese U20,ခရီမိုနန်စီU20,Cremonese U20
+2430,Arenteiro,အေရန်တိုင်ရို,Arenteiro
+2431,Barakaldo,ဘာရာကယ်ဒို,Barakaldo
+2432,Slaven,စလာဗန်,Slaven
+2433,Gorica,ဂိုရီကာ,Gorica
+2434,Primorje,ပရီမိုဂျီ,Primorje
+2435,Domzale,ဒွန်ဇာလီ,Domzale
+2436,Ghazl,ဂါဇယ်,Ghazl
+2437,Tala,တာလာ,Tala
+2440,Hollen,ဟော်လန်,Hollen
+2441,Sao Tome,ဆာတုန်း,Sao Tome
+2442,Djibouti,ဂျီဘူတီ,Djibouti
+2443,Ivory coast,အိုင်ဗရီကို့,Ivory coast
+2444,Erokspor,အီရော့စပေါ်,Erokspor
+2445,Polonia,ပိုလိုနီယာ,Polonia
+2446,GAK,GAK,GAK
+2447,Volsungur,ဗိုဆန်ဂါ,Volsungur
+2448,Antequera,အန်တီကွီရာ,Antequera
+2449,Maxline,မတ်လိုင်း,Maxline
+245,Velez Mostar,ဗီလက်မိုစတာ,Velez Mostar
+2451,Real Racing,ရီရဲရေဆင်း,Real Racing
+2452,OLS,OLSအိုလု,OLS
+2453,Ismaily,အစ်မလီ,Ismaily
+2454,ENPPI,အန်ပီ,ENPPI
+2455,National Bank,နေရှင်နယ်ဘန့်,National Bank
+2456,Merida,မီရီဒါ,Merida
+2458,Jazz,ဂျက်,Jazz
+2459,JPS,JPS,JPS
+2461,Colonia,ကိုလိုနီယာ,Colonia
+2462,Molodechno,မိုလိုဒက်နို,Molodechno
+2464,Pachuca,ပက်ဟူကာ,Pachuca
+2465,ံHilal,ဟီလယ်,ံHilal
+2466,Casablanca,ကာဆာဘလန်ကာ,Casablanca
+2467,Largo,လာဂို,Largo
+2468,Seattle,စီးတဲ,Seattle
+2469,Inter Miami,အင်တာမိုင်ယာမီ,Inter Miami
+2470,AL Ahly,အက်လီကိုင်ရို,AL Ahly
+2471,Los Angeles,လော့စ်အိန်ဂျယ်လိစ့်,Los Angeles
+2472,Esperance,အက်စ်ပီးရန့်,Esperance
+2473,Ulsan,အယ်ဆန်,Ulsan
+2474,Urawa,ယူရာဝါ,Urawa
+2475,Mamelodi,မာမီလိုဒီ,Mamelodi
+2477,Monterrey,မွန်တာရီ,Monterrey
+2478,St.Joseph's,စိန့်ဂျိုးစက်,St.Joseph's
+248,Home,Home,Home
+2480,Tre Fiori,ထရီဖီအိုရီ,Tre Fiori
+2481,Vardar,FKစပါးတပ်,Vardar
+2482,Birkirkara,ဘာကီကာရာ,Birkirkara
+2483,Racing Luxembourg,ရေဆင်းလူဇင်ဘတ်,Racing Luxembourg
+2484,Atletic,အတ်လက်တစ်,Atletic
+2485,Nomme Kalju,နွန်မီကယ်ဂျူ,Nomme Kalju
+2486,Daugavpils,ဒါဂါပီး,Daugavpils
+2487,Penybont,ပီနီဘွန့်,Penybont
+2488,Prishtina,ပရစ်တီးနား,Prishtina
+2489,Silleks,စီလတ်,Silleks
+249,FT,FT,FT
+2490,Paksi,ပတ်စကီ,Paksi
+2491,္FC Metaloglobus,မတ်တာလော့လိုဘက်,္FC Metaloglobus
+2492,Luqueno,လူကွီနို,Luqueno
+2493,Caballero,ကာဘာလီရို,Caballero
+2494,Santiago,ဆန်သီယာဂို,Santiago
+2495,Portugal W,ပေါ်တူဂီ(W),Portugal W
+2496,Ameliano,အေမီလီယာနို,Ameliano
+2497,Porteno,ပေါ်တီနို,Porteno
+2498,Asuncion,အေစန်ဆီယွန်,Asuncion
+2499,Serena,စီရီနာ,Serena
+25,AS Roma,ရိုးမား,AS Roma
+250,Ajaccio [3],Ajaccio [3],Ajaccio [3]
+2500,Huachipato,ဟာချီပါတို,Huachipato
+2501,Nublense,နူဘလန့်စ်,Nublense
+2502,JBK,JBKပိုင်တာဆာရီ,JBK
+2503,Rabotnicki,ရာဘော့နီကီ,Rabotnicki
+2504,Zhodino,ဇိုဒီနို,Zhodino
+2505,Wieczysta,ဝီဇီစတာ,Wieczysta
+2506,Znicz,ဇီနစ်,Znicz
+2507,Dukla,ဒူကလာ,Dukla
+2509,Montana,မွန်တာနာ,Montana
+251,Nimes [2],Nimes [2],Nimes [2]
+2510,Kralove,ကရာလပ်,Kralove
+2511,Warszawa,ဝါဇာဝါ,Warszawa
+2512,Csikszereda,စီစစ်ဇီရီဒါ,Csikszereda
+2513,Doberis,ဒိုဘရစ်,Doberis
+2514,Montrose,မွန်ထရိုစီ,Montrose
+2515,ETO,ETO,ETO
+2516,Dinamo City,ဒိုင်နမိုစီးတီး,Dinamo City
+2517,Paolar,ပါအိုလာ,Paolar
+2518,Novi Pazar,နိုဗီပါဇာ,Novi Pazar
+2519,Varazdin,ဗာရတ်ဒင်,Varazdin
+252,Valenciennes [13],Valenciennes [13],Valenciennes [13]
+2520,Shinnik,ရှင်းနစ်,Shinnik
+2521,Rzeszow,အာဇီဇော,Rzeszow
+2522,Louviere,လိုဗီရီ,Louviere
+2523,1948 Sofia,1948ဆိုဖီယာ,1948 Sofia
+2524,Kosice,ကိုစိုက်,Kosice
+2525,Schweinfurt,ရှဝိန်ဖတ်,Schweinfurt
+2526,Yenisey,ရီနီဆေး,Yenisey
+2527,Fleury,ဖလီယူရီ,Fleury
+2528,Truro City,တီရူရိုစီးတီး,Truro City
+2529,Middlefert,မစ်ဒယ်ဖတ်,Middlefert
+253,Le Havre [10],Le Havre [10],Le Havre [10]
+2530,Aarhus Fremad,အာဟတ်ဖရီမတ်,Aarhus Fremad
+2531,Brackley,ဘရက်လေ,Brackley
+2532,Livorno,လီဗော်နို,Livorno
+2533,Forli,ဖော်လီ,Forli
+2534,Guidonia,ဂူဒိုနီယာ,Guidonia
+2535,AC Bra,ACဘရာ,AC Bra
+2536,ူSambenedettese,ဆန်ဘီနီ,ူSambenedettese
+2537,Tamworth,တမ်ဝေါ့,Tamworth
+2538,Boston united,ဘော်စတွန်UTD,Boston united
+2539,AZ Alkmaar,AZအယ်ကမာ,AZ Alkmaar
+254,Orleans US 45 [12],Orleans US 45 [12],Orleans US 45 [12]
+2540,Leeds U21,လိဒ်U21,Leeds U21
+2541,Bradford,ဘရတ်ဖို့,Bradford
+2543,Real Sociedad B,ဆိုစီဒက်B,Real Sociedad B
+2544,Ravenna,ရာဗန်နာ,Ravenna
+2545,Montecelio,မွန်တီစီလီယို,Montecelio
+2546,Siracusa,စီရာကူဆာ,Siracusa
+2549,Ypsonas FC,ပီဆွန်နက်,Ypsonas FC
+255,Stade Brestois [8],Stade Brestois [8],Stade Brestois [8]
+2550,Modern,မိုဒန်,Modern
+2551,Kahrbaa,ကတ်ရာဘာ,Kahrbaa
+2552,Vratsa,ဗီရတ်ဆာ,Vratsa
+2553,Liberia,လိုက်ဘီးရီးယား,Liberia
+2555,CHAD,CHAD,CHAD
+2556,Mauritius,မောရစ်ရှတ်စ်,Mauritius
+2559,Dolomiti,ဒိုလိုမီတီ,Dolomiti
+256,AJ Auxerre [11],AJ Auxerre [11],AJ Auxerre [11]
+2560,Energie Cottbus,အန်နာဂျီ,Energie Cottbus
+2561,Illertissen,အီလာတစ်ဆန်,Illertissen
+2563,Ivory coast,အိုင်ဗရီကို့,Ivory coast
+2565,Casarano,ကာဆာရာနို,Casarano
+2567,Neftekhimik,နက်ဖ်တယ်ခီမစ်,Neftekhimik
+2568,Leczna,လက်ဇီနာ,Leczna
+2569,Zawisza,ဇာဝီဇာ,Zawisza
+257,Tours [20],Tours [20],Tours [20]
+2570,Corum FK,ကိုရမ်,Corum FK
+2571,Ospitaletto,အိုစပီတယ်လီတို,Ospitaletto
+2572,Gent U23,ဂျောင်းKAAဂျန့်,ေဂ်ာင္းKAAဂ်န္႕
+2573,Lierse,လိုင်ရာစီ,Lierse
+2574,ူLommel,လွန်မယ်,ူLommel
+2575,Charleroi CF,ချာလီယို့CF,Charleroi CF
+2576,Genk U23,ဂျန့်II,Genk U23
+2577,Borains,ဘိုရိန်း,Borains
+2578,Vila Mea,ဗီလာမီရာ,Vila Mea
+2579,Brussels,ဘရက်ဆဲလ်,Brussels
+258,Chamois Niortais [14],Chamois Niortais [14],Chamois Niortais [14]
+2580,Club Brugge NXT,ကလပ်ဘရုဂျက်II,Club Brugge NXT
+2581,ူLusitania,လူစီတာနီယာ,ူLusitania
+2582,Sportif,စပေါ့တစ်,Sportif
+2583,Sporting CP B,လစ္စဘွန်း B,Sporting CP B
+2584,Igdir,အစ်ဒီအာ,Igdir
+2585,ivory coast,အိုင်ဗရီကို,ivory coast
+2586,Ivory Coast,အိုင်ဗရီကို့,Ivory Coast
+2587,Ivory Coast,အိုင်ဗရီကို့,အိုင္ဗရီကို႔
+2588,Ivory Coast,အိုင်ဗရီကို့ ,Ivory Coast
+2589,Sevilla B,ဆီဗီလာ B,Sevilla B
+259,Paris FC [7],Paris FC [7],Paris FC [7]
+2590,Talavera,တာလာဗီရာ,Talavera
+2591,Cesena,စီဆီနာ,Cesena
+2592,Manisa,မနီဆာ,Manisa
+2593,Krasava,ကရာဆာဗာ,Krasava
+2594,Torreense U23,တော်ရန်စီU23,Torreense U23
+2595,BenficaU23,ဘင်ဖီကာU23,BenficaU23
+2596,Sporting Lisbon U23,စပို့တင်းလစ္စဘွန်းU23,Sporting Lisbon U23
+2597,Fafe,ဖာဖီ,Fafe
+2598,Bastia,ဘက်စတီးရီးယား,Bastia
+2599,Esenler,အီဆန်လာ,Esenler
+26,Torino,တိုရီနို,Torino
+260,Games,Games,Games
+2600,Stade Lausanne,စတိတ်လူဆန်နီ,Stade Lausanne
+2601,Dundalk,ဒန်ဒေါ့,Dundalk
+2602,Macclesfield,မက္ကလက်ဖီး   ,Macclesfield
+2603,Van spor,ဗန်စပေါ်,Van spor
+2604,Shinnik,ရှင်းနစ်,Shinnik
+2605,AIK,AIK,AIK
+2611,FRANCE,ပြင်သစ်,FRANCE
+2612,FRANCE U21,ပြင်သစ် U21,FRANCE U21
+2613,Guatemala,ဂွါတီမာလာ,Guatemala
+2614,Arenas,အေရီနက်,Arenas
+2615,Arges,အာဂတ်,Arges
+2616,Sporting CP B,စပို့တင်းလစ္စဘွန်းB,Sporting CP B
+2617,Nordic,နော်ဒစ်,Nordic
+2618,Degla,ဒက်လာ,Degla
+2619,RomaU20,ရိုးမားU20,RomaU20
+2620,BolognaU20,ဘိုလော့နာU20,BolognaU20
+2621,JaroII,ဂျာရိုးII,JaroII
+2622,VPSvarsaII,VPSဗာဆာII,VPSvarsaII
+2623,Shamakhi,ရှာမီခီ,Shamakhi
+2624,Spaeri,စပယ်ရီ,Spaeri
+2625,Rustavi,ရူစတာဗီ,Rustavi
+2626,Samgurali,စမ်ဂူရာလီ,Samgurali
+2627,ုုKerry,ကာရီ,ုုKerry
+2628,Mirassol,မီရက်ဆို,Mirassol
+2629,Daugavpils,ဒါဂါပေး,Daugavpils
+2630,Atletico GO,အလက်တီကို GO,Atletico GO
+2631,Haiti,ဟေတီ,Haiti
+2632,Vantaa,ဗန်တန်,Vantaa
+2633,္FC Arsenal,င်္FCအာဆင်နယ်,္FC Arsenal
+2634,Curacao,ကျူရာဆောင်,Curacao
+2635,Paysandu,ပေဆန်ဒူ,Paysandu
+2636,Vogum,ဗိုဂါ,Vogum
+2637,Kuressaare,ကူရက်စာရီ,Kuressaare
+2638,Narva,နာဗာ,Narva
+2639,Vilnius,ဗယ်နီးယက်,Vilnius
+264,Liverpool,လီဗာပူး,Liverpool
+2640,Siauliai,ရှာလီအိုင်,Siauliai
+2641,Senegal,ဆီနီဂေါ,Senegal
+2642,France,ပြင်သစ်,France
+2643,France,ပြင်သစ်,France
+2644,Inter turku,အင်တာတာကူး,Inter turku
+2645,Riga Fc,ရီဂါ,Riga Fc
+2646,Riga FC,ရီဂါFC,Riga FC
+2647,Telsiai,တယ်စီအိုင်,Telsiai
+2648,Ogre Unitd,အိုဂရီ,Ogre Unitd
+2649,Zamora,ဇာမိုရာ,Zamora
+265,Arsenal,အာဆင်နယ်,Arsenal
+2650,Baranovichi,ဘာရာနိုဗီချီ,Baranovichi
+2651,RC CeLta   ,RC ဆဲလ်တာ,RC CeLta   
+2652,Tacuarembo,တာကူအာရန်ဘို,Tacuarembo
+2653,Nautico,နာယူတီကို   ,Nautico
+2654,Barnardo,ဘာနာဒို,Barnardo
+2655,Guarani,ဂူရာနီ,Guarani
+2656,Tkibuli,တီကီဘူလီ,Tkibuli
+2657,Rafaela,ရာဖယ်လာ,Rafaela
+2658,Samgurai Tskh,ဆန်ဂူရာလီ,Samgurai Tskh
+2659,Gagra Tbillsi  ,ဂါဂရာ,Gagra Tbillsi  
+266,Blackburn,ဘလက်ဘန်း,Blackburn
+2660,Samgurali,ဆန်ဂူရာလီ    ,Samgurali
+2661,Dainava,ဒိုင်နာဗာ,Dainava
+2662,Karlbergs Bk,ကာဘတ်,Karlbergs Bk
+2663,Pitea,ပီတီး,Pitea
+2664,Cobresal,ကိုဘရီစဲ,Cobresal
+2665,Cobresal,ကိုဘရီစဲ,Cobresal
+2666,Calera,ကာလီရာ,Calera
+2667,Universidad,ယူနီဗာစီဒတ်,Universidad
+2668,ီD.Concepion,ဒီပို့တက်,ီD.Concepion
+2669,Huachipato,ဟူချီပါတို,Huachipato
+267,Doncaster,ဒွန်ကတ်စတာ,Doncaster
+2670,Colo,ကိုလို,Colo
+2671,Higgins,ဟစ်ဂျင်း,Higgins
+2672,Nublense,နူဘလန်စီ,Nublense
+2673,Concepcion,ကွန်စက်ဆီယွန်,Concepcion
+2674,Inter TurkuII,အင်တာတာကူးII,Inter TurkuII
+2675,Baranovichi,ဘရာနိုဗီချီ,Baranovichi
+2676,Serbia U19,ဆားဘီးယားU19,Serbia U19
+2677,Croatia U19,ခရိုအေးရှားU19,Croatia U19
+2678,Croatia U19,ခရိုအေးရှား U19,Croatia U19
+2679,Ukraine U19,ယူကရိန်းU19,Ukraine U19
+268,Preston,ပရက်စတန်,Preston
+2680,Univ Catolica,ယူနီဗာစီဒက်,Univ Catolica
+2681,Everton CD,အဲဗာတန် CD,Everton CD
+2682,Audax,အူဒက်,Audax
+2683,Palestino,ပါလက်တီနို,Palestino
+2684,Caxias Rs,ကာစီယက်,Caxias Rs
+2685,Anapolis FC,အနာပိုလစ်,Anapolis FC
+2686,Caxias RS,ကာစီယက်,Caxias RS
+2687,Anapolis FC,အနာပိုလစ်,Anapolis FC
+2688,Redonda,ရီဒွန်နာ,Redonda
+2689,Amazonas FC,အမေဇွန်နက်,Amazonas FC
+269,Mansfield,မန်ဖီး,Mansfield
+2690,ုုုုBotafogo PB,ပါရိုင်ဘာ,ုုုုBotafogo PB
+2691,Brusque FC,ဘရက်စ်,Brusque FC
+2692,Eskilsminne,အက်စကယ်မင်နီ,Eskilsminne
+2693,Kristianstad,ခရစ်စတီယံစတက်,Kristianstad
+2694,Unido,ယူနီဒို,Unido
+2695,Limache,လီမာချီ,Limache
+2696,Quito,ကွစ်တို,Quito
+2697,Orense,အိုရန်စီ,Orense
+2698,Forge,ဖော်ဂီ,Forge
+2699,Vancouver,ဗန်ကိုဗာ,Vancouver
+27,AC Milan,အေစီ,AC Milan
+270,Stevenage,စတီဗင်‌နေ့,Stevenage
+2700,Wanderers,ဝမ်းဒါးရား,Wanderers
+2701,Ottawa,အော့တာဝါ,Ottawa
+2702,WalesU19,ဝေးလ်U19,WalesU19
+2703,Atletico GO,အလက်တီကို GO,Atletico GO
+2704,Macara,မာကာရာ,Macara
+2705,Delfin,ဒယ်ဖင်,Delfin
+2706,Emelec,အီမီလက်,Emelec
+2707,Pacific,ပစိဖစ်,Pacific
+2708,Supra,စူပရာ,Supra
+2709,Piedras,ပိုင်ဒီရက်,Piedras
+271,Portsmouth,ပို့စ်မောက်,Portsmouth
+2710,Figueirense  ,ဖီဂူရန်စီ,Figueirense  
+2711,Itabaiana SE,အီတာဘိုင်အာနာ,Itabaiana SE
+2712,Temuco,တီမူကို,Temuco
+2713,Tecnico,တီစီနီကို,Tecnico
+2714,Guairena,ဂူအီရီနာ,Guairena
+2715,Encarnacion FC,အန်ကာနာဆီယွန်,Encarnacion FC
+2716,Aceval,အေစီဗယ်,Aceval
+2717,Capiata,ကာပီယာတာ,Capiata
+2718,Runav,ရူနာ,Runav
+2719,Vardar,ဗာဒါ,Vardar
+272,Stoke,စတုပ်,Stoke
+2720,Bissen,ဘစ်ဆန်,Bissen
+2721,La Fiorita,လာဖီအိုရီတာ,La Fiorita
+2722,Elbasani,အယ်ဘက်ဆာနီ,Elbasani
+2723,Cumbaya,ကမ်ဘာယာ,Cumbaya
+2724,Aluminij,အလူမီနီ,Aluminij
+2725,Novi sad,နိုဗီစက်,Novi sad
+2726,Mornar,မော်နာ,Mornar
+2727,Atletic Escaldes,အက်လက်တစ်ကလပ်,Atletic Escaldes
+2728,Alashkert,အလက်စကပ်,Alashkert
+2729,Yelimay,ရီလီမေ,Yelimay
+273,Blackpool,ဘလက်ပူး,Blackpool
+2730,Tuzi,တူဇီ,Tuzi
+2731,Marsaxlokk,မာဆက်လော့,Marsaxlokk
+2732,Mondorf,မွန်ဒေါ့,Mondorf
+2733,Vllaznia,ဗီလက်နီယာ,Vllaznia
+2734,Glentoran,ဂလန်တိုရန်,Glentoran
+2735,Petrovac,ပက်ထရိုဗက်,Petrovac
+2736,Harju,ဟာဂျု,Harju
+2737,Volga,ဗော်ဂ,Volga
+2738,Neftekhimik,နက်တီခီမစ်,Neftekhimik
+2739,Veles Moscow,ဗီလတ်မော်စကို,Veles Moscow
+274,Rennes,ရန်းနက်,Rennes
+2740,Nomme United,နွန်မီUTD,Nomme United
+2741,Spartak,စပါးတပ်,Spartak
+2742,KAMAZ,ကမ်AZ,KAMAZ
+2743,Aucas,အူကတ်,Aucas
+2744,Espanol,အက်စပါနို,Espanol
+2745,FC Kapa,င်္FCကိုပါ,FC Kapa
+2746,Akatemia,နက်ဖ်တာ,Akatemia
+2747,ုုKaPa,FC ကိုပါ,ုုKaPa
+2748,FC Dunav Ruse,ရူစီ,FC Dunav Ruse
+2749,Atletico Mitre de Santiago de Estero,မီထရီ,Atletico Mitre de Santiago de Estero
+275,Montpellier,ေ မာင့်ပယ်လီယာ,Montpellier
+2750,Agropecuario de Carlos Casares,အေဂရိုပီကူ,Agropecuario de Carlos Casares
+2751,Tekstilshchik,တက်စတီချစ်,Tekstilshchik
+2752,Chelyabink,ချယ်ယာဘင့်,Chelyabink
+2753,FK Leningradets,လီနင်ဂရာဒက်,FK Leningradets
+2754,Kostroma,ကော့စ်ထရိုမာ,Kostroma
+2755,Torpedo Moscow,တော်ပီဒိုမော်စကို,Torpedo Moscow
+2756,Volga,ဗိုဂ,Volga
+2757,Tecnico,တက်နီကို,Tecnico
+2758,Zeleznicar,ဇီလက်နီကာ,Zeleznicar
+2759,Valle,ဗယ်လီ,Valle
+276,Strasbourg,စထရာ‌ဘော့,Strasbourg
+2760,Colenaine,ကိုရီရိန်း,Colenaine
+2761,Cherkasy,ချာကာစီ,Cherkasy
+2762,Coleraine,ကိုလီရိန်း,Coleraine
+2763,TPV,TPV,TPV
+2764,Gdynia,ဂျီဒိုင်နီယာ,Gdynia
+2765,Gladsaxe,ဂလတ်ဆာစီ,Gladsaxe
+2766,Mazowiecki,မာဇိုဝီကီ,Mazowiecki
+2767,Pogon Siedlce,ပိုဂွန်စီလတ်,Pogon Siedlce
+2768,Brinje,ဘရင်ဂျီ,Brinje
+2769,Beograd,ဘီရိုဂရတ်,Beograd
+277,Nice,နိုက်,Nice
+2770,Zemun,ဇီမွန်,Zemun
+2771,OFK,OFK,OFK
+2772,Surdulica,ဆာဒူလီကာ,Surdulica
+2773,Unia,ယူနီယာ,Unia
+2774,Stal Miele,စတဲ့မီလက်,Stal Miele
+2775,Rubio,ရူဘိုင်အို,Rubio
+2776,Mayo,မာယို,Mayo
+2777, Dukagjini,ဒူကတ်ဂြ, Dukagjini
+2778,Dukagjini,ု ဒူကတ်ဂျီနီ   ,Dukagjini
+2779,Sacele, စာဆီလီ,Sacele
+278,Niort,နီေ အာ့,Niort
+2780,   Tampa, တမ် ပါ,   Tampa
+2781, lasi, လာစီ, lasi
+2782,   Miroslava, မီရိုဆလာဗာ,   Miroslava
+2783,Dej,ဒီဂျေ                                               ,Dej
+2784,Santana, ဆန်တာမာ,Santana
+2785, Viitorul, ဗီတိုရူ, Viitorul
+2786, Tampa   Brasov   , တမ်ပါ, Tampa
+2787,Trinidense,ထရီနီဒန်စီ,Trinidense
+2788,Olimpia,အိုလင်ပီယာ,Olimpia
+2789,Asuncion,အေဆန်စီယွန်,Asuncion
+279,Chambly,ချန်ဘီလီ,Chambly
+2790,Miroslava,မီရိုဆလာဗာ,Miroslava
+2791,Dej,ဒီဂျေ,Dej
+2792,Valletta,ဗယ်လက်တာ,Valletta
+2793,Velez Mostar,ဗီလတ်မိုစတာ,Velez Mostar
+2794,Lustenau,လူစတီနာယူ,Lustenau
+2795,Varna,ဗာနာ,Varna
+2796,Odder,အော့ဒါ,Odder
+2797,Tampere UTD,တမ်ပီရီUTD,Tampere UTD
+2798,Liberec,လီဘာရတ်,Liberec
+2799,Vandee,ဗန်ဒီး,Vandee
+28,Chievo,ချီယေဗို,Chievo
+280,Auxerre,‌အော်‌ဇေး,Auxerre
+2800,Cannes,ကန်နက်,Cannes
+2801,Lusitanos,လူစီတာနို,Lusitanos
+2802,Sonnenhof,ဆွန်နန်ဟော့,Sonnenhof
+2803,Fortuna  Koln,ဖော်တူနာကိုလုံး,Fortuna  Koln
+2804,Radomlje,ရာဒိုမီဂျီ,Radomlje
+2805,ALL BOYS,အော့ဘွိုင်း,ALL BOYS
+2806,Central Norte,ဆန်ထရယ်နော်တီ,Central Norte
+2807,Petrolspor,ပက်ထရိုစပေါ်,Petrolspor
+2808,Dleiria U23,ဒီလိုင်ရီယာU23,Dleiria U23
+2809,BirminghamU21,ဘာမင်ဂမ်U21,BirminghamU21
+281,Chateauroux,ချာ‌တေးရော့,Chateauroux
+2810,DerbyU21,ဒါဘီU21,DerbyU21
+2811,Hornchurch,ဟွန်ချာ,Hornchurch
+2812,StokeU21,စတုပ်U21,StokeU21
+2813,MiddlesbroughU21,မစ်ဒယ်U21,MiddlesbroughU21
+2814,IpswichU21,အစ်ဝှစ်U21,IpswichU21
+2815,Worthing,ဝေါ်သင်း,Worthing
+2816,Niki,နီကီ,Niki
+2817,Kalamata,ကာလာမာတာ,Kalamata
+2818,Chesham,ချက်ဟမ်း,Chesham
+2819,MoreirenseU23,မိုရီရန်စီU23,MoreirenseU23
+282,Grenoble,ဂရီနိုဘယ်,Grenoble
+2820,Sporting Farense,စပို့တင်းဖာရန်စီ,Sporting Farense
+2821,Lokomotiv Plovdiv,လိုကိုမိုးတစ်ပလော့ဒစ်,Lokomotiv Plovdiv
+2822,Chaco,ချာကို,Chaco
+2823,San Miguel,ဆန်မီဂူး,San Miguel
+2824,Patronato,ပက်ထရိုနာတို,Patronato
+2825,Mardin,မာဒင်,Mardin
+2826,Barsasport,ဘာဆာစပေါ်,Barsasport
+2827,Iraklis,အီရတ်လစ်,Iraklis
+2828,tanmica,တမ်မီကာ,tanmica
+283,Toulouse,တူး‌လော့,Toulouse
+284,Le Havre,လီဟာ‌ဗေး,Le Havre
+285,Amiens,ေ အမီနက်,Amiens
+286,Paris,ပဲရစ်,Paris
+287,Valenciennes,ဗလန်စီနက်,Valenciennes
+288,Troyes,ထွိုင်းယက်,Troyes
+289,Sochaux,ဆိုး‌ချော့,Sochaux
+29,Sampdoria,ဆမ်ဒိုး,Sampdoria
+290,Dunkerque,ဒန်ကာကွီ,Dunkerque
+291,Clermont,ကလဲယား‌မောက်,Clermont
+292,PAU,PAU,PAU
+293,Rodez,ရိုဒက်,Rodez
+294,Haugesund,ဟုဆန်,Haugesund
+295,valerenga,ဗယ်လာရန်ဂါ,valerenga
+296,Brann,ဘရန်း,Brann
+297,Stromsgodset,စတောင်ဂိုစတပ်,Stromsgodset
+298,Seinajoen,ဆီနာဂျုံး,Seinajoen
+299,Rovaniemi,ရိုဗန်နီမီ,Rovaniemi
+3,Tottenham Hotspur,စပါး,Tottenham Hotspur
+30,Bologna,ဘိုလော့နာ,Bologna
+300,Kups,ကူပက်,Kups
+301,TPS,TPS,TPS
+302,Eupen,ယူပန်,Eupen
+303,Sint Truidense,စိန့်ထရူဒန်,Sint Truidense
+304,Cercle Brugge,ဆာကယ်ဘရုဂျက်,Cercle Brugge
+305,Kortrijk,ေ ကာ့တက်,Kortrijk
+306,Waasland,ဝပ်စလာ,Waasland
+307,Heverlee,ဟီဗာလီ,Heverlee
+308,Zultewaregem,ဇူတီဝါရီဂျန်,Zultewaregem
+309,Mouscron,ေ မာက်ကွန်း,Mouscron
+31,Atalanta,အတ္တလန်တာ,Atalanta
+310,Kilmarnock,ကယ်မာ‌နော့,Kilmarnock
+311,Dundee,ဒန်ဒီး,Dundee
+312,Livingston,လီဗင်စတုန်း,Livingston
+313,Rosscounty,ေ ရာ့ေ ကာင်တီ,Rosscounty
+314,Saint johnstone,စိန့်ဂျွန်စတုန်း,Saint johnstone
+315,Saint mirren,စိန့်မာရီ,Saint mirren
+316,Rangers,ရိန်းဂျား,Rangers
+317,Hamilton,ဟာမီတန်,Hamilton
+318,Spartak moscow,စပါးတပ်‌မော်စကို,Spartak moscow
+319,Arsenal tula,အာဆင်နယ်တူလာ,Arsenal tula
+32,Fiorentina,ဖီအိုရင်တီးနား,Fiorentina
+320,Khimki,ခင်ကီ,Khimki
+321,FC Rotor,FC ရိုတာ,FC Rotor
+322,Wisla Krakow,ဝပ်စလာကရာေ ကာ,Wisla Krakow
+323,Slask,ဆလပ်,Slask
+324,Legia warszawa,လီဂီယာဝါ‌ဆော,Legia warszawa
+325,Jagiellonia,ေ ဂျာ်ဂျီလိုနီယာ,Jagiellonia
+326,Saint Truidense,စိန့်ထရူဒန်,Saint Truidense
+327,Dunkerque,ုဒန်ကာကွီ,Dunkerque
+328,Reims,ရိမ်း,Reims
+329,Angers,အန်ဂါ,Angers
+33,Udinese,အူဒီးနီး,Udinese
+330,Bordeaux,ဘော်ဒိုး,Bordeaux
+331,Nimes,နီမက်,Nimes
+332,Lorient,လော်ရီးယန့်,Lorient
+333,Brest,ဘရက်,Brest
+334,Odd BK,အော့ BK,Odd BK
+335,Mjondalen,မစ်ဒါလန်း,Mjondalen
+336,Rosenborg,ရိုစင်ဘော့,Rosenborg
+337,Stabaek,စတာဘတ်,Stabaek
+338,Kristiansund,ခရစ်စတယ်ဆောင်း,Kristiansund
+339,Sandefjord,ဆန်ဒီဂျော့,Sandefjord
+34,Cagliari,ကက်ဂလီ,Cagliari
+340,Bodo,ဘိုဒို,Bodo
+341,Sarpsborg,ဆာဘော့,Sarpsborg
+342,Start,စတက်,Start
+343,Aalesund,အယ်လီဆန်,Aalesund
+344,Molde,မိုဒီ,Molde
+345,Viking,ဗိုက်ကင်း,Viking
+346,Helsinki,ဟယ်ဆင်ကီး,Helsinki
+347,Mariehamn,မာရီဟမ်း,Mariehamn
+348,Standard Liege,စတန်းဒတ်လီဂီ,Standard Liege
+349,Beerschot,ဘီယာချော့,Beerschot
+35,Spal,Spal,Spal
+350,Charleroi,ချာလီယို့,Charleroi
+351,Antwerp,အန့်ဝပ်,Antwerp
+352,KAA Gent,KAAဂျန့်,KAA Gent
+353,Mechelen,မစ်ချဲလန့်,Mechelen
+354,Celtic,ဆဲလ်တစ်,Celtic
+355,Motherwell,မားသားဝဲလ်,Motherwell
+356,Hibernian,ဟိုက်ဘာနီယံ,Hibernian
+357,Aberdeen,အဘာဒင်း,Aberdeen
+358,Zenit,ဇင်းနစ်,Zenit
+359,Lokomotiv,လိုကိုမိုးတစ်,Lokomotiv
+36,Crotone,ခရိုတုန်း,Crotone
+360,Rubin kazan,ရူဘင်ကာဇန်,Rubin kazan
+361,FC Tambov,တန်ဘို့,FC Tambov
+362,CSKA,CSKA,CSKA
+363,Akhmat,ဂရိုဇန်နီ,Akhmat
+364,Sochi,ဆိုချီ,Sochi
+365,Ural,အူရယ်,Ural
+366,Krasnodar,ခရက်နိုဒါ,Krasnodar
+367,FC Rotor,ရိုတာ,FC Rotor
+368,Hammarby,ဟမ်းမားဘိုင်,Hammarby
+369,Kalmar,ကယ်မာ,Kalmar
+37,Sassuolo,ဆက်ဆူအိုလို,Sassuolo
+370,Malmo,မယ်မို,Malmo
+371,Elfsborg,အက်ဘော့,Elfsborg
+372,Norrkoping,နော့ကိုပင်,Norrkoping
+373,Orebro,အိုရီဘရို,Orebro
+374,Latvia,လတ်ဗီးယား,Latvia
+375,Andorra,အန်ဒိုရာ,Andorra
+376,Switzerland,ဆွစ်ဇာလန်,Switzerland
+377,Ukraine,ယူကရိန်း,Ukraine
+378,Serbia,ဆားဘီးယား,Serbia
+379,Turkey,တူရကီ,Turkey
+38,Verona,ဗီရိုနာ,Verona
+380,Hungary,ဟန်ဂေရီ,Hungary
+381,Bulgaria,ဘူဂေးရီးယား,Bulgaria
+382,Ireland,အိုင်ယာလန်,Ireland
+383,Finland,ဖင်လန်,Finland
+384,Wales,ဝေးလ်,Wales
+385,Moldova,မော်ဒိုဗာ,Moldova
+386,Kosovo U21,ကိုဆိုဗိုU21,Kosovo U21
+387,Slovenia,စလိုဗေးနီးယား,Slovenia
+388,Faroe Islands U21,ဖာရိုးကျွန်းစုU21,Faroe Islands
+389,Malta,မော်တာ,Malta
+39,Genoa,ဂျီနိုအာ,Genoa
+390,Middlesbrough,မစ်ဒယ်,Middlesbrough
+391,Shrewsbury,ရှရူးဘူရီ,Shrewsbury
+392,Iceland U21,အိုက်စလန်U21,Iceland U21
+393,Lithuania,လစ်သူရေးနီးယား,Lithuania
+394,Kazakhstan,ကာဇက်စတန်,Kazakhstan
+395,Sweden U21,ဆွီဒင်U21,Sweden U21
+396,ွSwitzerland U21,ဆွစ်ဇာလန်U21,ွSwitzerland U21
+397,ွSlovakia U20,စလိုဗက်ကီးယားU20,ွSlovakia U21
+398,Latvia U21,လတ်ဗီးယားU21,Latvia U21
+399,Serbia U21,ဆားဘီးယားU21,Serbia U21
+4,Chelsea,ချယ်လ်ဆီး,Chelsea
+40,Benevento,ဘီနီဗန်တို,Benevento
+400,Russia U21,ရုရှားU21,Russia U21
+401,Bulgaria U21,ဘူဂေးရီးယားU21,Bulgaria U21
+402,Belarus U21,ဘီလာရုU21,Belarus U21
+403,Netherlands U21,နယ်သာလန်U21,Netherlands U21
+404,Denmark U21,ဒိန်းမတ်U21,Denmark U21
+405,Ukraine U21,ယူကရိန်းU21,Ukraine U21
+406,Finland U21,ဖင်လန်U21,Finland U21
+407,Romania U21,ရိုမေးနီးယားU21,Romania U21
+408,Malta U21,မော်တာU21,Malta U21
+409,Northern Ireland U21,မ/အိုင်ယာလန်U21,Northern Ireland U21
+41,FC Barcelona,ဘာစီ,FC Barcelona
+410,Bosnia U21,ဘော့စနီးယားU21,Bosnia U21
+411,Wales U21,ဝေးလ် U21,Wales U21
+412,GAIS,ဂိုတီဘော့,GAIS
+413,Trelleborgs FF,ထရီလီဘော့,Trelleborgs FF
+414,Netherlands,နယ်သာလန်,Netherlands
+415,Poland,ပိုလန်,Poland
+416,Norway,နော်ဝေး,Norway
+417,Austria,သြစတြီးယား,Austria
+418,Romania,ရိုမေးနီးယား,Romania
+419,Northern Ireland,မ/အိုင်ယာလန်,Northern Ireland
+42,Sevilla,ဆီဗီလာ,Sevilla
+420,Scotland,စကော့တလန်,Scotland
+421,Isreal,အစ္စရေး,Isreal
+422,Slovakia,စလိုဗက်ကီးယား,Slovakia
+423,Czech,ချက်,Czech
+424,Belarus,ဘီလာရု,Belarus
+425,Albania,အယ်ဘေးနီးယား,Albania
+426,Burton,ဘာတန်,Burton
+427,Accrington,အက်ကရင်တန်,Accrington
+428,Turkey U21,တူရကီ U21,Turkey U21
+429,Andorra U21,အန်ဒိုရာU21,Andorra U21
+43,Valencia,ဗလင်,Valencia
+430,Waterford,ဝါးတားဖို့,Waterford
+431,St.Patrick,စိန့်ပါတစ်,St.Patrick
+432,Barnsley,ဘန်စလေ,Barnsley
+433,Nottm Forest U21,နော့တင်ဟမ်ဖော့ရက်U21,Nottm Forest
+434,Birmingham,ဘာမင်ဂမ်,Birmingham
+435,Cambirdge,ကမ်းဘရစ်,Cambirdge
+436,Boiton,ဘော်တန်,Boiton
+437,Bradford,ဘရက်ဖို့,Bradford
+438,Crewe,ခရူဝီ,Crewe
+439,Lincoln,လင်ကွန်း,Lincoln
+44,Atletico Madrid,အသလက်တီကို,Atletico Madrid
+440,Fleetwood,ဖလီးဝုဖ်,Fleetwood
+441,Wigan,ဝီဂန်,Wigan
+442,Forest Green,ဖောရက်ဂရင်း,Forest Green
+443,Leyton,လေတန်,Leyton
+444,Grimsby,ဂရင်းဘိုင်,Grimsby
+445,Morecambe,မိုကမ်ဘီ,Morecambe
+446,Ipswich,အစ်ဝှစ်,Ipswich
+447,Bristol Rovers,ဘရစ္စတိုးရိုဗာ,Bristol Rovers
+448,Luton,လူတန်,Luton
+449,Norwich,နော့ဝှစ်,Norwich
+45,Real Madrid,ရီးရဲမက်ဒရစ်,Real Madrid
+450,MK Dons,MKဒွန်း,MK Dons
+451,Coventry,ကိုဗင်ထရီ,Coventry
+452,ွSwansea,ဆွမ်ဆီး,ွSwansea
+453,Newport,နယူးပို့,Newport
+454,Northampton,နော့သင်တန်တောင်း,Northampton
+455,Cardiff,ကာဒစ်,Cardiff
+456,Oldham,အိုဟမ်း,Oldham
+457,Carlisle,ကာရစ္စလီ,Carlisle
+458,Oxford,အော့ဖို့ဒ်,Oxford
+459,Wimbledon,ဝင်ဘယ်တန်,Wimbledon
+46,Real Betis,ဘက်တစ်,Real Betis
+460,Peterborough,ပီတာဘရော့,Peterborough
+461,Cheltenham,ချဲတင်ဟမ်,Cheltenham
+462,Reading,ရီဒင်း,Reading
+463,Cokchester,ကိုချက်စတာ,Cokchester
+464,Huddersfield,ဟတ်ဒါဖီး,Huddersfield
+465,Rochdale,ရော့ဒါလီ,Rochdale
+466,Rotherham,ရိုသာဟမ်,Rotherham
+467,Salford,ဆဲလ်ဖို့,Salford
+468,Scunthorpe,စကန်သော်,Scunthorpe
+469,Port Vale,ပို့ဗေး,Port Vale
+47,Leganes,လီဂါနက်,Leganes
+470,Sunderland,ဆန်းဒါးလန်း,Sunderland
+471,Hull,ဟူး,Hull
+472,Swindon,ဆွစ်ဒန်း,Swindon
+473,Charlton,ချာတန်,Charlton
+474,Tranmere,ထရန်မီးယား,Tranmere
+475,Harrogate,ဟာရိုဂိတ်,Harrogate
+476,Azerbaijan,အဇာဘိုင်ဂျန်,Azerbaijan
+477,Luxembourg U21,လူဇင်ဘတ်U21,Luxembourg
+478,Montenegro,မွန်တီနီဂရိုး,Montenegro
+479,Cyprus U21,ဆိုက်ပရပ်U21,Cyprus U21
+48,Real Sociedad,ရီးရဲဆိုစီဒက်,Real Sociedad
+480,Georgia,ဂျော်ဂျီယာ,Georgia
+481,Estonia,အက်စတိုးနီးယား,Estonia
+482,Iceland,အိုက်စလန်,Iceland
+483,Belgium,ဘယ်ဂျီယံ,Belgium
+484,Denmark,ဒိန်းမတ်,Denmark
+485,Sweden,ဆွီဒင်,Sweden
+486,Macedonia,မက်ဆီဒိုးနီးယား,Macedonia
+487,Armenia U21,အာမေးနီးယားU21,Armenia U21
+488,Jaro,ဂျာရိုး,Jaro
+489,Gnistan,ဂျီနီစတန်,Gnistan
+49,Villarreal,ဗီလာရီးရဲ,Villarreal
+490,Vasteras,ဗက်စတာရက်,Vasteras
+491,Dalkurd,ဒယ်ကပ်,Dalkurd
+492,Den Bosch,ဒန်ဘို့,Den Bosch
+493,Dordrecht,ဒေါ့ဒရက်,Dordrecht
+494,Breda,ဘရီဒါ,Breda
+495,Helmond,ဟဲမွန်,Helmond
+496,Croatia U21,ခရိုအေးရှားU21,Croatia U21
+497,Czech U21,ချက် U21,Czech U21
+498,Azerbaijan U21,အဇာဘိုင်ဂျန် U21,Azerbaijan U21
+499,ၤFC KTP,KTP,ၤFC KTP
+5,Arsenal,အာဆင်နယ်,Arsenal
+50,Levante,လီဗန်တေး,Levante
+500,Academia,အကာဒီမီယာ,Akatemia
+501,Halmstads,ဟာမန်းစတပ်,Halmstads
+502,Degerfors,ဒီဂျာဖို့,Degerfors
+503,Sligo,စလီဂို,Sligo
+504,Finn Harps,ဖင်းဟတ်,Finn Harps
+505,Le Mans,လီမန့်,Le Mans
+506,SC Bastia,ဘက်စတီးယား,SC Bastia
+507,FC Bastia Borgo,ဘော်ဂို,FC Bastia Borgo
+508,Boulogne,ဘူလော့နီ,Boulogne
+509,Liechtenstein,လက်ချင်စတိန်း,Liechtenstein
+51,Celta Vigo,ဆဲလ်တာဗီဂို,Celta Vigo
+510,San Marino U21,ဆန်မာရီနိုU21,San MarinoU21
+511,Estonia U21,အက်စတိုးနီးယားU21,Estonia U21
+512,Georgia U21,ဂျော်ဂျီယာU21,Georgia U21
+513,Liechtenstein U21,လက်ချင်စတိန်းU21,Liechtenstein U21
+514,Scotland U21,စကော့တလန်U21,Scotland U21
+515,Lithuania U21,လစ်သူရေးနီးယားU21,Lithuania U21
+516,Moldova U21,မော်ဒိုဗာU21,Moldova U21
+517,Denmark U19,ဒိန်းမတ်U19,Denmark U19
+518,Poland U21,ပိုလန်U21,Poland U21
+519,Isreal U21,အစ္စရေးU21,Isreal U21
+52,Getafe,ဂီတာဖေး,Getafe
+520,Kazakhstan U21,ကာဇက်စတန်U21,Kazakhstan U21
+521,Albania U21,အယ်ဘေးနီးယားU21,Albania U21
+522,Norway U21,နော်ဝေးU21,Norway U21
+523,Austria U21,သြစတြီးယားU21,Austria U21
+524,Branuschweig,ဘရန်ရှဝှစ်,Branuschweig
+525,Havelse,ဟာဗယ်ဆီ,Havelse
+526,Midtjylland,မစ်ဂျေးလန်း,Midtjylland
+527,Sonderjyske,ဆောင်ဒါးစကီး,Sonderjyske
+528,KAA Gent,KAAဂျန့်,KAA Gent
+529,Rapid Wien,ရက်ပစ်ဝီယန်,Rapid Wien
+53,Athletic Bilbao,ဘီဘာအို,Athletic Bilbao
+530,Admira,အက်မီယာ,Admira
+531,Sonderjyske,ဆောင်ဒါးစကီး,Sonderjyske
+532,MP Mikily,မီကီလီ,MP Mikily
+533,Akropolis,အေရိုပိုလစ်,Akropolis
+534,Osters,အိုစတာ,Osters
+535,Umea,ယူမီရာ,Umea
+536,Orgryte,အော်ဂရီတီ,Orgryte
+537,Ljungskile,လီဂျန်စကီး,Ljungskile
+538,Brage,IK ဘရေ့,Brage
+539,Rizespor,ရီဇီစပေါ်,Rizespor
+54,RCD Espanyol,အက်စပန်ညို,RCD Espanyol
+540,Fenerbache,ဖီနာဘာချီ,Fenerbache
+541,LASK,LASK,LASK
+542,Austria Wein,သြစတြီးယားဝီယန်,Austria Wein
+543,Dundalk,ဒမ်ဒက်,Dundalk
+544,Shelbourne,ရှဲဘုန်းနီ,Shelbourne
+545,Wisla Plock,ဝစ်စလာပလော့,Wisla Plock
+546,Legia Warszawa,လီဂီယာဝါဆော,Legia Warszawa
+547,Aris,အေရစ်,Aris
+548,Lamia,လာမီယာ,Lamia
+549,PAOK,PAOK,PAOK
+55,Deportivo La Coruna,ဒီပို့တီဗို,Deportivo La Coruna
+550,Bohemian,ဘိုဟီမိန်း,Bohemian
+551,Waterford,ဝါးတားဖို့,Waterford
+552,AE Larissa,လာရစ်ဆာ,AE Larissa
+553,Jagiellonia,ဂျာဂျီလိုနီယာ,Jagiellonia
+554,Bielsko,ဘက်စကို,Bielsko
+555,Bristol,ဘရစ္စတိုး,Bristol
+556,Cardiff City,ကာဒစ်စီးတီး,Cardiff City
+557,Nottm,နော့တင်ဟမ်,Nottm
+558,Sporting Gijon,စပို့တင်းဂီဂျွန်,Sporting Gijon
+559,Niort,နီအော့,Niort
+56,Girona FC,ဂီယိုနာFC,Girona
+560,Fulham,ဖူဟမ်,Fulham
+561,Leeds,လိဒ်,Leeds
+562,Montpellier,မောင့်ပယ်လီယာ,Montpellier
+563,Eibar,အီဗာ,Eibar
+564,Granada,ဂရန်နာဒါ,Granada
+565,Brentford,ဘရန်ဖို့,Brentford
+566,Wycombe,ဝိုင်ကမ်ဘီ,Wycombe
+567,Sheff Wed,ရှက်ဖီးဝင့်နက်ဒေး,Sheff Wed
+568,ီDerby,ဒါဘီ,ီDerby
+569,Miwall,မီဝေါ,Miwall
+57,Las Palmas,လက်ပါးမက်,Las Palmas
+570,Ajaccio,အေဂျက်စီယို,Ajaccio
+571,Amiens,အေမီနက်,Amiens
+572,Grenoble,ဂရီနိုဘယ်,Grenoble
+573,Nancy,နန်စီ,Nancy
+574,Cadiz,ကာဒက်CF,Cadiz
+575,Osasuna,အိုဆာ,Osasuna
+576,Albacete,ွှအယ်ဘာစီတီ,Albacete
+577,Logrones,လိုဂရိုနက်,Logrones
+578,Ponferradina,ပွန်ဖာရာဒီနာ,Ponferradina
+579,Castellon,ကက်စတယ်လွန်,Castellon
+58,Eibar,အိုက်ဘာ,Eibar
+580,QPR,QPR,QPR
+581,Albacete,အယ်ဘာစီတီ,Albacete
+582,Reims,ရိန်း,Reims
+583,PSG,PSG,PSG
+584,AIK Sona,AIKဆိုနာ,AIK Sona
+585,Valladolid,ဗယ်လာဒိုးလစ်,Valladolid
+586,Huesca,ဟူစကာ,Huesca
+587,Mallorca,မာယော့ကာ,Mallorca
+588,Vallecano,ဗယ်လာကာနို,Vallecano
+589,Fuenlabrada,ဖူအန်လာဘရာဒါ,Fuenlabrada
+59,Alaves,အလာဗက်,Alaves
+590,Lugo,လူဂို,Lugo
+591,Tenerife,တီနီရိုက်,Tenerife
+592,Malaga,မာလာဂါ,Malaga
+593,Alcorcon,အယ်ကော်ကွန်,Alcorcon
+594,Mirandes,မီရန်ဒက်,Mirandes
+595,Lens,လန့်,Lens
+596,Mjallby,မစ်ဂျေးဘိုင်,Mjallby
+597,Varbergs,ဗာဘတ်,Varbergs
+598,Ilves,အင်ဗက်,Ilves
+599,Brondby,ဘရွန်ဘိုင်,Brondby
+6,Burnley,ဘန်လေ,Burnley
+60,Malaga,အာလာဂါ,Malaga
+600,Nordsjaelland,နော့ဂျေးလန်း,Nordsjaelland
+601,Kobenhavn,ကိုပင်ဟေဂင်,Kobenhavn
+602,Odense,အိုဒန်စီ,Odense
+603,Kortrijk,ကော့ထရစ်,Kortrijk
+604,Mouscorn,မောက်ကွန်း,Mouscorn
+605,Kasimpasa,ကာစင်ပါဆာ,Kasimpasa
+606,Kayserispor,ကာရီဆာစပေါ်,Kayserispor
+607,Ankaragucu,အန်ကာရာဂူကူး,Ankaragucu
+608,Erzurum,အာဇူရမ်,Erzurum
+609,Antalyaspor,အန်တယ်ရာစပေါ်,Antalyaspor
+61,Paris Saint Germain (PSG),ပီအက်စ်ဂျီ,Paris Saint Germain (PSG)
+610,Genclerbirligi,ဂျန်ဂလာဘာလီဂီ,Genclerbirligi
+611,Trabzonspor,ထရာဇွန်စပေါ်,Trabzonspor
+612,Besiktas,ဘီဆစ်တပ်,Besiktas
+613,Dinamo Moscow,ဒိုင်နမိုမော်စကို,Dinamo Moscow
+614,Pogon,ပိုဂွန်,Pogon
+615,Wisla Krakow,ဝပ်စလာကရာကော,Wisla Krakow
+616,Gornik,ဂေါ်နစ်,Gornik
+617,Lechia,လီချီယာ,Lechia
+618,HIFK,HIFK,HIFK
+619,Wolves,ဝူဘာတန်,Wolves
+62,Monaco,မိုနာကို,Monaco
+620,Sheff UTD,ရှက်ဖီးUTD,Sheff UTD
+621,Mariehamn,မာရီဟမ်း,Mariehamn
+622,Lathi,လာတီ,Lathi
+623,Inter Turku,အင်တာတာကူး,Inter Turku
+624,Hamburger,ဟမ်းဘတ်,Hamburger
+625,Dynamo Dresden,ဒရက်ဒန်း,Dynamo Dresden
+626,RW Essen,RWအက်ဆန်,RW Essen
+627,Bielefeld,ဘီလီဖီး,Bielefeld
+628,Kickers,ကစ်ကာ,Kickers
+629,Strommen,စတောင်မန်း,Strommen
+63,Marseille,မာဆေး,Marseille
+630,Hamkam,ဟမ်မာကန်,Hamkam
+631,Jerv,ဂျာဗီ,Jerv
+632,Songdal,ဆောင်းဒယ်,Songdal
+633,Kongsvinger,ကောင်ဗင်ဂျာ,Kongsvinger
+634,Asane,အဆာနီ,Asane
+635,Oygarden,အိုဝိုင်ဂါးဒန်း,Oygarden
+636,KFUM,KFUM,KFUM
+637,Ranheim,ရန်ဟိန်း,Ranheim
+638,Kisa,ကီဆာ,Kisa
+639,Raufoss,ရော့ဖော့,Raufoss
+64,Nantes,နန့်တက်,Nantes
+640,Grorud,ဂရောက်,Grorud
+641,Stjordals,စိန့်ဂျော်ဒယ်,Stjordals
+642,Sandness,ဆန်းနက်,Sandness
+643,Hacken,ဟာကန်,Hacken
+644,Sirius,ဆီးရီးယက်,Sirius
+645,Ostersunds,အိုစတာဆောင်း,Ostersunds
+646,Orebro,အိုရီဘရို,Orebro
+647,Genk,ရေဆင်းဂျန့်,Genk
+648,Duisburg,ဒုဘတ်,Duisburg
+649,Tromso,ထရွန်ဆို,Tromso
+65,Caen,ကိန်း,Caen
+650,Lillestrom,လီလီစထရွန်,Lillestrom
+651,Aarhus,အာဟတ်,Aarhus
+652,Vejle,ဗီဂျေလီ,Vejle
+653,Hatayspor,ဟာတယ်စပေါ်,Hatayspor
+654,Istanbul,အစ္စတန်ဘူ,Istanbul
+655,Rakow,ရာကော,Rakow
+656,Lubin,လူဘင်,Lubin
+657,Luton Town,လူတန်တောင်း,Luton Town
+658,Newcastle,နယူးကာဆယ်,Newcastle
+659,Gillingham,ဂျီလင်ဟမ်,Gillingham
+66,Bordeaux,ဘော်ဒိုး,Bordeaux
+660,Aston Villa,အေဗီလာ,Aston Villa
+661,Plymouyh,ပလိုင်းမောက်,Plymouyh
+662,Dynamo Kyiv,ဒိုင်နမိုကိဗ်,Dynamo Kyiv
+663,AZ Alkmaar,အယ်ကမာ,AZ Alkmaar
+664,Northampton,နော့သင်တန်,Northampton
+665,Olympiakos Nicosia,အိုလံပီယာနီကိုးရှား,Nicosia
+666,Zvezda,ဇီဗက်ဒါ,Zvezda
+667,Ferencvaros,ဖာရန်ဗာရို့,Ferencvaros
+668,Zagreb,ဇာဂရက်,Zagreb
+669,Dinamo Zagreb,ဒိုင်နမိုဇာဂရက်,Dinamo Zagreb
+67,Saint Etienne,စိန့်အီတိန်း,Saint Etienne
+670,Maccabi Tel Aviv,မက္ကာဘီတဲအဗစ်,Maccabi Tel Aviv
+671,Dynamo Brest,ဒိုင်နမိုဘရက်,Dynamo Brest
+672,Qarabag,ကွာရာဘတ်,Qarabag
+673,KPV,ကိုကိုလာ,KPV
+674,MYPA,မိုင်ပါ,MYPA
+675,Kajaani,ကာဂျာနီ,Kajaani
+676,FF Jaro,ဂျာရိုး,FF Jaro
+677,EIF,အီကန်နက်,EIF
+678,SJK Akatemia,အကာနီမီယာ,SJK Akatemia
+679,VPS,VPSဗာဆာ,VPS
+68,Lyon,လိုင်ယွန်,Lyon
+680,AC Ouiu,အိုလု,AC Ouiu
+681,Sundsvall,ဆန့်စပဲ,Sundsvall
+682,Umea,ယူမီရာ,Umea
+683,IK Brage,ဘရေ့,IK Brage
+684,Jonkoping,ဂျွန်ကိုပင်,Jonkoping
+685,Young Boys,ယန်းဘွိုင်း,Young Boys
+686,MUSA,မူဆာ,MUSA
+687,Falkenbergs,ဖယ်ကင်ဘတ်,Falkenbergs
+688,Norrby,နော့ဘိုင်,Norrby
+689,Hafnarfjordur,ဟတ်နာဂျော်ဒါ,Hafnarfjordur
+69,Troyes,ထရွိုင်းစ်,Troyes
+690,Vikingur,ဗိုက်ကင်းဂါ,Vikingur
+691,Akranes,အာကာနက်,Akranes
+692,Valur,ဗယ်လာ,Valur
+693,Fredericia,ဖာရာရီစီယာ,Fredericia
+694,Amager,အေမက်ဂါ,Amager
+695,Dusseldorf,ဒူဆယ်ဒေါ့,Dusseldorf
+696,Nurnberg,နုယင်ဘတ်,Nurnberg
+697,Regensburg,ရီဂျင်ဘတ်,Regensburg
+698,Kaiser,ကိုင်ဇာ,Kaiser
+699,Atromitos,အက်ထရိုမီတော့,Atromitos
+7,Liverpool,လီဗာပူး,Liverpool
+70,Nice,နိုက်,Nice
+700,Derry City,ဒါရီစီးတီး,Derry City
+701,Voiendam,ဗိုလင်ဒန်,Voiendam
+702,Jong PSV,ဂျောင်းPSV,Jong PSV
+703,ၤFC Eindhoven,FCအိုင်ဟိုဗင်,ၤFC Eindhoven
+704,Podbeskidze,ပေါ့ဘီစကီဇီ,Podbeskidze
+705,Yeni,ရီနီ,Yeni
+706,G0ztepe,ဂေါ့တီပီ,G0ztepe
+707,Olympiacos,အိုလံပီယာကော့,Olympiacos
+708,Tripolis,ထရီပိုလစ်,Tripolis
+709,Eagles,အီးဂဲလ်,Eagles
+71,Guingamp,ဂူအင်ဂမ့်,Guingamp
+710,Jong Ajax,ဂျောင်းအေဂျက်,Jong Ajax
+711,Roda JC,ရိုဒါJC,Roda JC
+712,Wisla Krakow,ဝပ်စလာကရာကော,Wisla Krakow
+713,Wisla Plock,ဝပ်စလာပလော့,Wisla Plock
+714,Famalicao,ဖာမာလီကာအို,Famalicao
+715,Guimaraes,ဂွီမာရေ့,Guimaraes
+716,Belenenses,ဘီလီနန်ဆက်,Belenenses
+717,Utrecht,အုထရက်,Utrecht
+718,Venlo,ဗန်လို,Venlo
+719,Union Berlin,ယူနီယံဘာလင်,Union Berlin
+72,Angers,အန်းဂါးစ်,Angers
+720,Mgladbach,မိုချန်ဂလာဘတ်,Mgladbach
+721,Parma,ပါးမား,Parma
+722,Cartagena,ကာတာဂျီနာ,Cartagena
+723,Moreirense,မိုရီနန်ဆက်,Moreirense
+724,Farense,ဖာရန်ှစီ,Farense
+725,Rio Ave,ရီအိုအေဗီ,Rio Ave
+726,Tondela,တွန်ဒီလာ,Tondela
+727,Santa Clara,ဆန်တာ,Santa Clara
+728,Aalborg BK,အယ်ဘော့,Aalborg BK
+729,Horsens,ဟော့ဆန်,Horsens
+73,Montpellier,မွန်ပီလီယာ,Montpellier
+730,Mannheim,မန်ဟိန်း,Mannheim
+731,Kolen,ကိုလင်,Kolen
+732,Helsingborg,ဟယ်ဆင်ဘော့,Helsingborg
+733,Bochum,ဘိုချန်,Bochum
+734,St.Pauli,စိန့်ပေါ်လီ,St.Pauli
+735,Shamrock,ရှမ်းရော့,Shamrock
+736,Portimonense,ပေါ်တီမိုနန်စီ,Portimonense
+737,Pacos de Ferreira,ပါကို့ဖာရဲယား,Pacos de Ferreira
+738,Gliwice,ဂဲလွိုက်,Gliwice
+739,Jagiellonia,ဂျော်ဂျီလိုနီယာ,Jagiellonia
+74,Toulouse,တူးလော့,Toulouse
+740,Ternana,တာနာနာ,Ternana
+741,Albinoleffe,အဘီနိုလက်,Albinoleffe
+742,Excelsior,အိတ်ဇယ်စီယာ,Excelsior
+743,Telstar,တက်စတာ,Telstar
+744,Slavia Prague,ဆလားဗီးယားပရပ်,Slavia Prague
+745,Notts County,နော့ကောင်တီ,Notts County
+746,Maastricht,မက်စရစ်,Maastricht
+747,Limassol,လီမက်ဆို,Limassol
+748,Lech Poznan,လပ်ပေါ့နန်,Lech Poznan
+749,Honka,ဟွန်ကာ,Honka
+75,Rennes,ရေးနိုက်စ်,Rennes
+750,Haka,ဟာကာ,Haka
+751,Ararat,အေရာရတ်,Ararat
+752,Ceije,ဆယ်ဂျီ,Ceije
+753,Suduva,ဆူဒူဗာ,Suduva
+754,Fehervar,ဖီဟာဗာ,Fehervar
+755,Plzen,ပယ်ဇန်,Plzen
+756,Maccabi Haifa,မက္ကာဘီဟိုင်ဖာ,Maccabi Haifa
+757,Djurgarden,ဒီဂျာဂါးဒင်း,Djurgarden
+758,Cluj,ကလု,Cluj
+759,NK Lokomotiva,NKလိုကိုမိုးတစ်,NK Lokomotiva
+76,Amiens,အားမီးယန်းစ်,Amiens
+760,Mura,မူရာ,Mura
+761,PSV Eindhoven,PSVအိုင်ဟိုဗင်,PSV Eindhoven
+762,Riga,ရီဂျာ,Riga
+763,Alanyaspor,အလန်ယာစပေါ်,Alanyaspor
+764,Partizan Beograd,ပါတီဇန်ဘဲဂရိတ်,Partizan Beograd
+765,Hapoel Beer Sheva,ဟာပိုးဘီရှာဗာ,Hapoel Beer Sheva
+766,Sheriff,ရှရစ်,Sheriff
+767,Sarajevo,ဆာရာယေဗို,Sarajevo
+768,Buducnost,ဘူဒက်နော့,Buducnost
+769,Apoel Nicosia,အေပိုးနီကိုးရှား,Apoel Nicosia
+77,Dijon,ဒီဂျွန်,Dijon
+770,Zrinjski,ဇီရင်စကီး,Zrinjski
+771,Galatasaray,ဂါလာတာစာရေး,Galatasaray
+772,Hajduk Split,ဟာဂျက်စပလစ်,Hajduk Split
+773,Shkendija,ရှကန်ဒီဂျာ,Shkendija
+774,Dunajska,ဒူနာစကာ,Dunajska
+775,St.Gallen,စိန့်ဂါလန်,St.Gallen
+776,AEK Athens,AEKအေသင်,AEK Athens
+777,Rijeka,ရီဂျီကာ,Rijeka
+778,Kolos,ကိုလော့,Kolos
+779,Willem ll,ဝီလျှံ ll,Willem ll
+78,Lille,လိုင်လီ,Lille
+780,Desna,ဒီစနာ,Desna
+781,Erzgebirge,အာဂျီဘာဂျီ,Erzgebirge
+782,Greuther Furth,ဂရုသာဖတ်,Greuther Furth
+783,Osnabruck,အိုစနာဘရက်,Osnabruck
+784,Unterhaching,အန်တာဟတ်ချင်း,Unterhaching
+785,Lubeck,လူဘတ်,Lubeck
+786,Monza,မွန်ဇာ,Monza
+787,Spal,စပဲ,Spal
+788,Almere City,အယ်မီရီစီးတီး,Almere City
+789,Jong Az Alkmaar,ဂျောင်းအယ်ကမာ,Jong Az Alkmaar
+79,Strasbourg,စထရာဘောက်,Strasbourg
+790,Wisla,ဝပ်စလာ,Wisla
+791,Warta Poznan,ဝါးတားပေါ့နန်,Warta Poznan
+792,Karaguruk,ကာရာဂူမက်,Karaguruk
+793,Istanbul,အစ္စတန်ဘူ,Istanbul
+794,ႊTwente,တွမ်တီး,ႊTwente
+795,Groningen,ဂရိုနင်ဂျန်,Groningen
+796,Camburr,ကမ်းဘား,Camburr
+797,Jong Utrecht,ဂျောင်းအုထရက်,Jong Utrecht
+798,Maastricht,မက်စထရစ်,Maastricht
+799,Top Oss,တော့အော့,Top Oss
+8,Watford,ဝက်ဖို့,Watford
+80,Metz,မက်ဇ်,Metz
+800,Braga,ဘရာဂါ,Braga
+801,Hamkam,ဟာမန်ကန်,Hamkam
+802,Elche,အယ်ချီ,Elche
+803,Spezia,စပီဇီယာ,Spezia
+804,Cremonese,ခရီမိုနန်စီ,Cremonese
+805,Cittadella,ဆီတာဒယ်လာ,Cittadella
+806,Atietico,အေတီကို,Atietico
+807,Granada,ဂရန်နာဒါ,Granada
+808,Sabadell,စဘာဒယ်,Sabadell
+809,Nacional,နေစီယွန်နယ်,Nacional
+81,Borussia Dortmund,ဒေါ့မွန်,Borussia Dortmund
+810,Vicente,ဗီဆန်တီ,Vicente
+811,OVIEDO,အိုဗီဒို,OVIEDO
+812,Reggiana,ရက်ဂျီးယားနား,Reggiana
+813,Pisa,ပီဆာ,Pisa
+814,Lyngby,လင်းဘိုင်,Lyngby
+815,Uerdigen,အာဒင်ဂျန်,Uerdigen
+816,Meppen,မက်ပန်,Meppen
+817,Mielec,မီလတ်,Mielec
+818,Denizlispor,ဒန်နီဇီစပေါ်,Denizlispor
+819,Oostende,အော်စတန်ဒီ,Oostende
+82,Bayern Munchen,ဘိုင်ယန်,Bayern Munchen
+820,Paderborn,ပါဒါဘွန်း,Paderborn
+821,Academica,အကာဒီမီကာ,Academica
+822,Feirense,ဖဲယားနက်,Feirense
+823,Hobro,ဟိုဘရို,Hobro
+824,Skive,စကီဗွီ,Skive
+825,Amager,အေမက်ဂါ,Amager
+826,Esbjerg,အက်ဂျက်,Esbjerg
+827,Viborg,ဗွီဘော့,Viborg
+828,Vendsyssel,ဗန်ဒယ်ဆီ,Vendsyssel
+829,Helsingor,ဟယ်ဆင်ဂါ,Helsingor
+83,TSG Hoffenheim,ဟော်ဖန်ဟိန်း,TSG Hoffenheim
+830,Koge,ကိုဂျီ,Koge
+831,Kolding,ကိုဒင်း,Kolding
+832,Silkeborg,စကယ်ဘော့,Silkeborg
+833,Flora,ဖလော်ရာ,Flora
+834,Slovan Liberec,စလိုဗန်လီဗာရက်,Slovan Liberec
+835,Ludogorets,လူဒိုဂိုရက်,Ludogorets
+836,Klaksvik,ကလပ်စဗစ်,Klaksvik
+837,Tirana,တီရာနာ,Tirana
+838,Basel,ဘေဆယ်,Basel
+839,CSKA-Sofia,CSKAဆိုဖီယာ,CSKA-Sofia
+84,RB Leipzig,လစ်ပဇစ်,RB Leipzig
+840,Sandhausen,ဆန်ဟော့ဆန်,Sandhausen
+841,Bayern II,ဘိုင်ယန်II,Bayern II
+842,ြGaziantep,ဂါဇီယန်တပ်,ြGaziantep
+843,Kilmarnock,ကယ်မာနော့,Kilmarnock
+844,Boavista,ဘိုဗစ်စတာ,Boavista
+845,Caracovia,ကရာကိုဗီယာ,Caracovia
+846,ံHeerenveen,ဟီရန်ဗင်း,ံHeerenveen
+847,Randers,ရန်းဒါး,Randers
+848,Almeria,အယ်မာရီယာ,Almeria
+849,Sabadell,ဆာဗာဒယ်,Sabadell
+85,Hannover 96,ဟန်နိုဗာ,Hannover 96
+850,Brescia,ဘရက်ရှား,Brescia
+851,Fulham U21,ဖူဟမ်U21,Fulham U21
+852,West BromU21,ဝက်ဘရွန်းU21,West BromU21
+853,Norwich U21,နော့ဝှစ်U21,Norwich U21
+854,Wolves U21,ဝူဘာတန် U21,Wolves U21
+855,Southampton U21,ဆောက်သင်တန်U21,Southampton U21
+856,Southampton U21,ဆောက်သင်တန်U21,Southampton U21
+857,Aston Villa U21,အေဗီလာU21,Aston Villa U21
+858,Leicestar U21,လက်စတာU21,Leicestar U21
+859,Doncaster,ဒွန်ကတ်စတာ,Doncaster
+86,Augsburg,အော့ဘတ်,Augsburg
+860,Southend,ဆောက်အမ်း,Southend
+861,Exeter,အိတ်စတာ,Exeter
+863,Slovakia U21,ဆလိုဗက်ကီးယားU21,Slovakia U21
+864,ြGreece U21,ဂရိU21,ြGreece U21
+865,Montenegro U21,မွန်တီနီဂရိုးU21,Montenegro U21
+866,Faroe Islands U21,ဖါရိုးကျွန်းစုU21,Faroe Islands U21
+867,ွSpain U21,စပိန်U21,ွSpain U21
+868,Spain,စပိန်,Spain
+869,Faroe Island,ဖာရိုးကျွန်းစု,Faroe Island
+87,Borussia Monchengladbach,မွန်ချန်ဂလာဘတ်ခ်ျ,Borussia Monchengladbach
+870,Gibraltar,ဂျီဘရော်တာ,Gibraltar
+871,Halmstads,ဟမ်းစတပ်,Halmstads
+872,Zaragoza,ဇာရာဂိုဇာ,Zaragoza
+873,Walsall,ဝါဆော,Walsall
+874,Cyprus,ဆိုက်ပရပ်,Cyprus
+875,San Marino,ဆန်မာရီနို,San Marino
+876,Luxembourg,လူဇင်ဘတ်,Luxembourg
+877,Armenia,အာမေးနီးယား,Armenia
+878,Kosovo,ကိုဆိုဗို,Kosovo
+879,Hvidovre,ဟာဒိုဗာ,Hvidovre
+88,Eintracht Frankfurt,ဖရန့်ဖွတ်,Eintracht Frankfurt
+880,Graafschap,ဂရပ်ချက်,Graafschap
+881,Nijmegen,နီမီဂျန်,Nijmegen
+882,Lecce,လက်ချီ,Lecce
+883,Magdeburg,မက်ဒီဘတ်,Magdeburg
+884,Turkgucu,တာဂူကူး,Turkgucu
+885,Eskilstuna,အက်စကဲတူနာ,Eskilstuna
+886,Anderlecht,အန်းဒါးလက်,Anderlecht
+887,Panetolikos,ပါနီတိုလီကော့,Panetolikos
+888,Podbeskidzie,ပေါ်ဘီစကီဇီ,Podbeskidzie
+889,Hacken,BKဟာကန်,Hacken
+89,Schalke 04,ရှော်ကေး,Schalke 04
+890,Brugge,ဘရုဂျက်,Brugge
+891,Bristol City,ဘရစ္စတိုးစီးတီး,Bristol City
+892,Ascoli,အက်စကိုလီ,Ascoli
+893,Reggiana,ရီဂျီရာနာ,Reggiana
+894,Pordenone,ပေါ်ဒီနန်,Pordenone
+895,Empoli,အမ်ပိုလီ,Empoli
+896,Frosinone,ဖရိုစီနန်,Frosinone
+897,Entella,အန်တယ်လာ,Entella
+898,Vicenza,ဗီဆင်ဇာ,Vicenza
+899,Salernitana,ဆီလာနီတာနာ,Salernitana
+9,Newcastle United,နယူး,Newcastle United
+90,Hertha,ဟာသာ,Hertha
+900,Reggina,ရက်ဂျီးနား,Reggina
+901,Consenza,ကွန်ဆင်ဇာ,Consenza
+902,Venezia,ဗီနီဇီယာ,Venezia
+903,Pescara,ပက်ကာရာ,Pescara
+904,Shakhtar Donetsk,ရှက်တာဒိုးနက်,Shakhtar Donetsk
+905,Salzburg,ဆဲလ်ဘတ်,Salzburg
+906,Ajax,အေဂျက်,Ajax
+907,Hallescher,ဟော်လက်ချာ,Hallescher
+908,Ingolstadt,အင်ဂိုစတက်,Ingolstadt
+909,1860Munchen,1860မြူးနစ်,1860Munchen
+91,Bayer Leverkusen,လေဗာကူဆင်,Bayer Leverkusen
+910,Saarbruken,ဆာဘရူကန်,Saarbruken
+911,Zwolle,ဇိုးလီ,Zwolle
+912,Waalwijk,ဝယ်ဝှစ်,Waalwijk
+913,Sofia,ဆိုဖီယာ,Sofia
+914,Zorya,ဇိုရာ,Zorya
+915,Sparta Prague,စပါတာပရပ်,Sparta Prague
+916,Sivasspor,ဆီဗက်စပေါ်,Sivasspor
+917,CSKA Moscow,CSKAမော်စကို,CSKA Moscow
+918,Wolfsberger,ဝုဘာဂျာ,Wolfsberger
+919,Feyenoord,ဖီယင်နု,Feyenoord
+92,VfL Wolfsburg,ဝုဖ်ဘတ်,VfL Wolfsburg
+920,Karlsruher,ကာရူးဟာ,Karlsruher
+921,Zwickau,ဇစ်ကူ,Zwickau
+922,Darmstadt,ဒန်စတပ်,Darmstadt
+923,Catanzaro,ကာတန်ဇာရို,Catanzaro
+924,Padova,ပါဒိုဗာ,Padova
+925,Heidenheim,ဟိုက်ဒန်ဟိန်း,Heidenheim
+926,Kolding FC,ကိုဒင်းFC,Kolding FC
+927,Hvidovre,ဗီဒိုရီ,Hvidovre
+928,Hansa Rostock,ဟန်ဇာရော့စတော့,Hansa Rostock
+929,Zurich,ဇူးရစ်,Zurich
+93,FSV Mainz 05,မိန့်,FSV Mainz 05
+930,Giannina,ဂျီယာနီနာ,Giannina
+931,Larissa,လာရီဆာ,Larissa
+932,Ufa,ယူဖာ,Ufa
+933,Aalborg,အဲဘော့,Aalborg
+934,Wehen,ဝီဟန်း,Wehen
+935,Ross County,ရော့ကောင်တီ,Ross County
+936,Fortuna,ဖော်တူနာ,Fortuna
+937,Russia,ရုရှား,Russia
+938,Panama,ပနားမား,Panama
+939,Venezuela,ဗီနီဇွဲလား,Venezuela
+94,VfB Stuttgart,စတုဂတ်,VfB Stuttgart
+940,Mexico,မက်ဆီကို,Mexico
+941,Ireland U21,အိုင်ယာလန်U21,Ireland U21
+942,Verl,ဗား,Verl
+943,NFC Volos,ဘိုလော့,NFC Volos
+944,OFI,OFI,OFI
+945,Apollon,အပိုလွန်,Apollon
+946,Lausanne,လူဆန်နီ,Lausanne
+947,Sion,ဆီယွန်,Sion
+948,Servette,ဆာဗက်တီ,Servette
+949,Slovan,စလိုဗန်,Slovan
+95,SC Freiburg,ဖရိုင်းဘတ်,SC Freiburg
+950,FC Vaduz,ဗာဒက်,FC Vaduz
+951,Luzern,လူဇန်,Luzern
+952,Waasland,ဝစ်စလာ,Waasland
+953,Holstein,ဟော့တိန်း,Holstein
+954,Rotterdam,ရော့တာဒမ်,Rotterdam
+955,Emmen,အီမန်,Emmen
+956,Servette,စာဗက်တီ,Servette
+957,Start,စတပ်,Start
+958,Heracles,ဟီးယားကဲ,Heracles
+959,Biala,ဘီယာလာ,Biala
+96,Hamburger SV,ဟမ်ဘာဂါ,Hamburger SV
+960,Lugano,လူဂါနို,Lugano
+961,Montijo,မွန်တီဂျို,Montijo
+962,Arad,အေရတ်,Arad
+963,Craiova,ကရာအိုဗာ,Craiova
+964,Rostov,ရော့စတော့,Rostov
+965,Estoril,အက်စတိုရယ်,Estoril
+966,Vitesse,ဗီတက်စီ,Vitesse
+967,Dinamo Bucuresti,ဒိုင်နမိုဘူခါရက်,Dinamo Bucuresti
+968,Konyaspor,ကွန်ယာစပေါ်,Konyaspor
+969,Stockport County,စတော့ပို့,Stockport County
+97,Werder Bremen,ဝါဒါ,Werder Bremen
+970,Wrexham,ဝရက်ဟမ်း,Wrexham
+971,Hartlepool,ဟာတယ်ပူး,Hartlepool
+972,Yeovil,ရီအိုဗယ်,Yeovil
+973,Aldershot,အယ်ဒါရှော့,Aldershot
+974,Mjondalen,ဂျွန်ဒါးလန်း,Mjondalen
+975,Crawley Town,ခရူလေတောင်း,Crawley
+976,Panathinaikos,ပါနာသီနာကော့,Panathinaikos
+977,Torreense,တိုရန်စီ,Torreense
+978,Den Haag,ဒန်ဟတ်,Den Haag
+979,Fafe,ဖာဖီ,Fafe
+98,FC Koln,ကိုလုံး,FC Koln
+980,Botosani,ဘိုတိုဆာနီ,Botosani
+981,Arges,FCအာဂတ်,Arges
+982,Viseu,ဗီဆုU23,Viseu
+983,Clinceni,ကလင်ဆန်နီ,Clinceni
+984,Navalcarnero,နာဗယ်ကာနီရို,Navalcarnero
+985,Politehnica,ပိုလိုက်နီကာ,Politehnica
+986,Wassland,ဝစ်စလန်,Wassland
+987,Ibiza,အီဗစ်ဆာ,Ibiza
+988,Cornella,ကော်နယ်လာ,Cornella
+989,Chorley,ချော်လေ,Chorley
+99,Brazil,ဘရာဇီး,Brazil
+990,Arbroath,အာဘရော့,Arbroath
+991,Sturm Graz,စတန်းဂရပ်,Sturm Graz
+992,Red Star,ရက်စတား,Red Star
+993,Alcoyano,အယ်ကိုယာနို,Alcoyano
+994,Astra,အက်စထရာ,Astra
+995,Chindia,ချင်ဒီယာ,Chindia
+996,Viitorul,ဗစ်တိုရယ်,Viitorul
+997,Vitorul,ဗီတိုရယ်,Vitorul
+998,Voluntari,ဗိုလန်တာရီ,Voluntari
+999,Chojnice,ချော့နိုက်,Chojnice

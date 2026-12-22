@@ -8,6 +8,7 @@ const EMPTY: DiscountSettings = { bodyCommission: "", goalCommission: "", discou
 
 export default function DiscountDialog({ onClose }: { onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const fieldRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [accountsState] = useState(() => {
     try { return { accounts: getDiscountAccounts(), error: "" }; }
     catch { return { accounts: [{ id: "$CASH", name: "$CASH" }], error: "Unable to load customers." }; }
@@ -40,7 +41,7 @@ const dialog = dialogRef.current;
     try {
       discountService.save(accountId, settings);
       setSettings(discountService.get(accountId));
-      setStatus("သိမ်းဆည်းပြီးပါပြီ။ Saved.");
+      setStatus("သိမ်းဆည်းပြီးပါပြီ။");
     } catch (err) { setError(err instanceof Error ? err.message : "Unable to save settings."); }
   }
 
@@ -52,8 +53,12 @@ const dialog = dialogRef.current;
         <div className="discount-fields">{([
           ["bodyCommission", "ကော် (ဘော်ဒီ)", "Body commission"],
           ["goalCommission", "ကော် (ဂိုးပေါင်း)", "Goal commission"],
-
-        ] as const).map(([field, label, english]) => <label key={field}><span>{label}</span><input type="number" inputMode="decimal" min="0" step="0.01" required aria-label={english} value={settings[field]} onChange={event => { setSettings({ ...settings, [field]: event.target.value }); setStatus(""); setError(""); }} /></label>)}</div>
+          ["discount", "အကောက်", "အကောက်"],
+        ] as const).map(([field, label, english], index) => <label key={field}><span>{label}</span><input ref={element => { fieldRefs.current[index] = element; }} type="text" inputMode="decimal" required aria-label={english} value={settings[field]} onFocus={event => event.currentTarget.select()} onClick={event => event.currentTarget.select()} onKeyDown={event => {
+          if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          if (!event.repeat) fieldRefs.current[(index + 1) % 3]?.focus();
+        }} onChange={event => { setSettings({ ...settings, [field]: event.target.value }); setStatus(""); setError(""); }} /></label>)}</div>
         {error && <p className="discount-error" role="alert">{error}</p>}
         <p className="discount-status" role="status">{status}</p>
         <div className="discount-buttons">

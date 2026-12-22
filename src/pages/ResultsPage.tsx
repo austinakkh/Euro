@@ -3,7 +3,7 @@ import { useResizableColumns } from "../hooks/useResizableColumns";
 import { useEffect, useRef, useState } from "react";
 import type { Ref } from "react";
 import { useNavigate } from "react-router-dom";
-import { Printer, RefreshCw, LogOut } from "lucide-react";
+import { Printer, RefreshCw, LogOut, LockKeyhole, Calculator } from "lucide-react";
 import { useSchedule } from "../context/ScheduleContext";
 import { useScheduleMatches } from "../hooks/useScheduleMatches";
 import { matchService } from "../services/matchService";
@@ -36,7 +36,12 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
   function focusNextRow(id: number) {
     const nextIndex = matches.findIndex(match => match.id === id) + 1;
     const next = matches[nextIndex];
-    if (!next) return;
+    if (!next) {
+      pendingFocus.current = null;
+      awayInputs.current.get(id)?.blur();
+      setSelectedId(null);
+      return;
+    }
     const nextPage = Math.floor(nextIndex / 100) + 1;
     if (nextPage !== page) {
       pendingFocus.current = next.id;
@@ -80,12 +85,16 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
           </table>
         </div>
         {scoreError && <p className="results-score-error" role="alert">{scoreError}</p>}
-        <div className="results-score-status" role="status">{scoreStatus || "Enter: Home → Away → နောက်ပွဲ Home။ ပြင်ဆင်ရန် ဂိုးအကွက်ကို နှိပ်ပါ။"}</div>
-        <div className="results-pagination"><button disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button><span>{page} / {totalPages} · {matches.length} matches</span><button disabled={page === totalPages} onClick={() => setPage(page + 1)}>Next</button></div>
+        {scoreStatus && <div className="results-score-status" role="status">{scoreStatus}</div>}
+        <div className="results-pagination" hidden={totalPages === 1}><button disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button><span>{page} / {totalPages} · {matches.length} matches</span><button disabled={page === totalPages} onClick={() => setPage(page + 1)}>Next</button></div>
         <footer className="results-actions">
           <label><input type="checkbox" checked={myanmar} onChange={event => setMyanmar(event.target.checked)} />Show Myanmar</label>
-          <button type="button" onClick={() => window.print()}><Printer size={16} />Print</button>
-          <button type="button" onClick={() => navigate("/")}><LogOut size={16} />ထွက်ရန်</button>
+          <div className="results-action-buttons">
+            <button type="button" onClick={() => window.print()}><Printer size={21} />ပရင့်ထုတ်ရန်</button>
+            <button type="button" disabled><LockKeyhole size={21} />ဂိုးရလဒ်ပေါင်း</button>
+            <button type="button" disabled><Calculator size={21} />တွက်ရန်</button>
+            <button type="button" onClick={() => navigate("/")}><LogOut size={21} />ထွက်ရန်</button>
+          </div>
         </footer>
       </div>
       <div className="results-source">

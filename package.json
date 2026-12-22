@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "data:generate": "node scripts/convert-mock-data.mjs",
+    "predev": "npm run data:generate",
     "dev": "vite",
+    "prebuild": "npm run data:generate",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

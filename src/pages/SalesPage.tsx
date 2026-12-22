@@ -1,5 +1,5 @@
 ﻿import { salesService } from "../services/salesService";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TriangleAlert, X } from "lucide-react";
 import { useSchedule } from "../context/ScheduleContext";
@@ -43,6 +43,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
   const [units, setUnits] = useState("0");
   const [manualPayment, setManualPayment] = useState<string | undefined>(undefined);
   const [items, setItems] = useState<TemporarySaleItem[]>([]);
+  const [goalWarning, setGoalWarning] = useState<string[] | null>(null);
   const [error, setError] = useState("");
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const oddsRef = useRef<HTMLInputElement>(null);
@@ -107,6 +108,20 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
       paymentRef.current?.blur();
     } catch (err) { setError(err instanceof Error ? err.message : "Unable to add temporary row."); }
   }
+  function requestSave() {
+    if (savingRef.current || !items.length || savedState.error || goalWarning) return;
+    try {
+      const draftMatches = new Set(items.map(item => item.matchId));
+      const scoredMatches = matchService.getBySchedule(scheduleDate).filter(match =>
+        draftMatches.has(match.id) && (match.homeGoals !== undefined || match.awayGoals !== undefined),
+      );
+      if (scoredMatches.length) {
+        setGoalWarning(scoredMatches.map(match => `${teamName(match.homeTeamId)} -vs- ${teamName(match.awayTeamId)} (${match.homeGoals ?? 0}-${match.awayGoals ?? 0})`));
+        return;
+      }
+      saveSales();
+    } catch (err) { setError(err instanceof Error ? err.message : "Unable to check goal results. Temporary entries have been kept."); }
+  }
   function saveSales() {
     if (savingRef.current || !items.length || savedState.error) return;
     savingRef.current = true;
@@ -141,7 +156,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
       unitRef={unitRef} paymentRef={paymentRef} onUnitsEnter={() => addItem()} onAddItem={() => addItem(manualPayment)}
       accounts={initial.accounts} accountId={accountId} onAccountChange={changeAccount} bodyCommission={rates.bodyCommission || "0"} goalCommission={rates.goalCommission || "0"} />
     <div className="sales-workspace">
-      <div className="sales-left-panel"><SalesItemsTable items={items} selectedId={selectedItemId} onSelect={setSelectedItemId} onRemove={id => { setItems(previous => previous.filter(item => item.id !== id)); setSelectedItemId(null); }} /><SalesActions onSave={saveSales} canSave={items.length > 0 && !savedState.error} teamCount={new Set(items.filter(item => item.type === "Body").map(item => item.teamId)).size} /></div>
+      <div className="sales-left-panel"><SalesItemsTable items={items} selectedId={selectedItemId} onSelect={setSelectedItemId} onRemove={id => { setItems(previous => previous.filter(item => item.id !== id)); setSelectedItemId(null); }} /><SalesActions onSave={requestSave} canSave={items.length > 0 && !savedState.error} teamCount={new Set(items.filter(item => item.type === "Body").map(item => item.teamId)).size} /></div>
       <div className="sales-right-panel"><SalesMatchTable selectedId={selectedMatchId} onSelectRow={setSelectedMatchId} balances={balances} balancesUnavailable={!!savedState.error} scheduleDate={scheduleDate} onSelectTeam={selectTeam} onFavoriteChanged={match => {
         refreshMatches();
         setSelection(previous => previous?.match.id === match.id ? { ...previous, match } : previous);
@@ -153,7 +168,26 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
         }
       }} /></div>
     </div>
+    {goalWarning && <GoalSaveWarning matches={goalWarning} onCancel={() => setGoalWarning(null)} onConfirm={() => { setGoalWarning(null); saveSales(); }} />}
   </section>;
+}
+
+function GoalSaveWarning({ matches, onCancel, onConfirm }: { matches: string[]; onCancel: () => void; onConfirm: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+  return <dialog ref={dialogRef} className="sales-goal-warning" aria-labelledby="sales-goal-warning-title" aria-describedby="sales-goal-warning-description" onCancel={event => { event.preventDefault(); onCancel(); }}>
+    <h2 id="sales-goal-warning-title"><TriangleAlert size={21} />သတိပြုရန်</h2>
+    <p id="sales-goal-warning-description">ဂိုးရလဒ် ထည့်သွင်းထားသော ပွဲစဉ်များ ပါဝင်နေပါသည်။ ယခင်အရောင်းစာရင်းများနှင့် ပေါင်းမိနိုင်သဖြင့် စစ်ဆေးပါ။ ဆက်လက်သိမ်းဆည်းမလား။</p>
+    <ul>{matches.map(match => <li key={match}>{match}</li>)}</ul>
+    <div className="sales-goal-warning-actions">
+      <button type="button" autoFocus onClick={onCancel}>မသိမ်းပါ</button>
+      <button type="button" onClick={onConfirm}>ဆက်လက်သိမ်းရန်</button>
+    </div>
+  </dialog>;
 }
 
 

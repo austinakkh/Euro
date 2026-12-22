@@ -336,3 +336,94 @@ Status: Completed
 ## Preserve deleted slip numbers
 
 - New slips no longer reuse deleted numbers. Tests covered deleting 4 and creating 5, removing the last detail, emptying a schedule and separate schedules. Lint and build passed.
+
+## Three commission settings fields
+
+- Enlarged the commission dialog to 560px wide with a 460px workspace, constrained to the viewport. Expanded fields to 120px by 32px, increased text size and spacing, and kept the account list independently scrollable.
+
+- Renamed the third commission field from အလျော့ to အကောက်, including its accessible label. Storage and calculation behavior remain unchanged.
+
+- Removed the English “Saved.” suffix from the commission save confirmation; retain သိမ်းဆည်းပြီးပါပြီ။
+
+- Enter in a commission input advances to the next input and selects its value, wrapping from Discount to Body commission. It no longer submits the form; the Save button still saves. Ignore composition Enter and repeated key presses.
+
+- Made all three fields plain decimal-entry text boxes with no spinner arrows. Focus or a single click selects the entire value for replacement. Existing service percentage validation remains in place.
+
+- Restored the third Discount (အလျော့) input alongside Body and Goal commission to match the user's reference. Save all three per account, validate discount percentages and format saved discounts to two decimal places. Existing blank discounts remain compatible; Sale calculations retain their existing rules.
+- Project lint and production build passed.
+
+## Reports layout references
+
+- Renamed the third report's ပေးငွေ column to ရပေး, including its preview heading.
+
+- Matched the third report's control panel to the latest reference: schedule range, customer selector and Preview/Print/Exit only; hide slip filters, သုညမပါ and Dot Print.
+
+- Corrected the report checkbox label from စုစုပေါင်း to သုညမပါ as requested; this is a label change for the empty report UI.
+
+- Fixed the Print scope box height and option spacing so All and Choice fit within its border at the larger font size.
+
+- Restored the All/Choice print scope box only for the second report, လက်ငင်းအလျှော်စာရင်း. Choice remains disabled while record selection is unavailable.
+
+- Replaced the report date pickers with existing-schedule dropdowns sourced from scheduleService. Display dates as day/month/year, default to the active existing schedule (or latest) and disable selection when no schedules exist.
+
+- Clarified control visibility: remove slip filters and the totals checkbox only from အလျှော်စာရင်း. Restored them for the other three reports.
+
+- Removed both slip range filters and the စုစုပေါင်း checkbox as requested.
+
+- Enlarged report text to 14px and workspace table text to 13px with taller controls and a wider report selector. Increased shared ribbon labels to 16px and tabs/schedule fields to 15px, including Home. Print table sizing remains suited to A4.
+
+- Increased report page and preview text to medium weight, with semibold filter labels and column headers for readability.
+
+- Removed the All/Choice print scope control at the user's request. Print and Dot Print buttons remain.
+
+- Added pointer and keyboard column resizing to all four report tables using the existing reusable controls. Each layout saves widths separately and its print preview uses those saved proportions. Switching layouts reloads the appropriate preferences.
+
+- Widened the detail report's ပွဲစဉ် column to 22% in the workspace and preview to allow space for both team names.
+
+- Keep report column headers visible while scrolling the table. Renamed ဖော်ရန် to ပရင့် and connected it to the printable preview.
+
+- Updated the date filter labels to the user's wording: အပါတ်စဉ်မှ and အပါတ်စဉ်အထိ.
+
+- Corrected the first three report names to the user's exact Burmese labels: အ‌လျှော် စာရင်း, လက်ငင်းအလျှော်စာရင်း and ငွေစာရင်းရှင်းတမ်း. The fourth label stays unchanged.
+
+- Follow-up: keep both slip filters, totals checkbox and All/Choice print scope visible for every report type, including empty tables. Prevent filter panel shrinking.
+
+- Replaced the Reports → စာရင်းများ placeholder with a lazy-loaded desktop report workspace: report selector, date range, account and slip filter shells, blue table headers, totals strip and empty-record status.
+- Added detail, slip, customer summary and daily layouts with no sample records or financial calculations. Preview opens an A4 sheet with alternating blue/peach rows, report heading, footer, zoom controls and browser printing. Escape or Close returns to the workspace.
+- Lint and production build passed. Visual fidelity and printer output have not been verified in a browser.
+## Finish final goal result entry
+
+- Corrected the footer label to ဂိုးရလဒ်ပေါင်း and made all four footer button labels bold (700).
+
+- Renamed the disabled Lock footer button to the user's label: ၈ိုးရလဒ်ပေါင်း.
+
+- Corrected scrolling per the user's clarification: table fits its panel with no horizontal scrollbar and scrolls vertically for additional matches. Restored standard 100-row pagination for large schedules. Added the reference's four footer buttons: Print, Lock, Calculate and Exit; Lock and Calculate are disabled pending confirmed labels/actions.
+
+- Removed the visible keyboard hint and save-status strip, retaining accessible save announcements. Results now scroll horizontally for wide columns without a vertical table scrollbar. A ResizeObserver sets page capacity from available height; Previous/Next appear only when matches need multiple pages. Enter navigation uses that capacity across pages. Team names stay on one line with full names in tooltips.
+- Lint and production build passed; browser layout has not been visually verified.
+
+- After a valid Enter on the final match's Away score, clear input focus, pending navigation and row selection. Earlier rows continue to the next match's Home score, including across pages. Invalid entries retain the existing error behavior.
+
+## Confirm Sale saves with existing goal results
+
+- Before saving, check current match records for draft match IDs. If either goal field exists (including an explicitly entered zero), show a Burmese modal listing affected matches and warning about previous transactions. Cancel or Escape preserves the draft; only explicit confirmation continues saving. Matches without stored goal fields save normally.
+## Slips totals at the panel bottom
+
+- Added the missing machine and operator dropdowns, matching the reference order: schedule, machines, operators, customer/dealer. Machine/operator selectors contain All only until those records and slip metadata are implemented; no fake M1 or operator IDs are introduced.
+
+- Matched the top toolbar to the four reference buttons: Print, Send SMS, Send Phone and Exit. Removed the extra Sale button and added consistent icon tiles, colored icons and clearer spacing. Printing/messaging retain their existing disabled state.
+
+- Added a draggable horizontal divider between summary and detail panels. Up/Down adjusts the split; Home or double-click resets it. Save the split independently as a layout preference, with limits preserving both panels.
+
+- Styled summary totals as a distinct blue strip with a raised top divider, stronger bottom border, extra spacing and bold values, keeping amounts aligned under their columns.
+
+- Renamed summary headings to ကျသင့်‌ငွေ and စလစ်ထုတ်အရေအတွက်. Money User now displays an automatically checked, disabled checkbox on every slip as a presentation placeholder, without changing saved records or business logic.
+
+- Added missing စက်ကိုင်, စက် and Money User summary columns with unavailable values shown as em dashes. Improved the detail commission column's input typography; continue displaying each slip's saved commission to two decimal places, as confirmed by the user. One additional reference header awaits legible wording. Lint and build passed.
+
+- Keep the slip summary totals at the bottom of the upper panel, including when only a few slips exist. A flexible empty table row fills unused space; the existing sticky footer keeps totals visible when rows scroll vertically. Constrain panel and scroll area heights so long lists scroll inside the panel. Totals still cover all filtered slips, across pages.
+## Public CSV demo preparation
+
+- Prepared a standard Ubuntu GitHub Actions build/deploy workflow for free GitHub Pages hosting, with relative Vite asset paths. Publishing remains blocked until a GitHub account with write access to austinakkh/Euro is connected; the current AungKoKoHein identity received a 403 on push.
+
+- User confirmed all three team/league CSVs are public and approved publishing them for a live demo. Added narrow Git ignore exceptions for those files and automatic JSON generation before development/build. Kept other exports and generated JSON ignored; documented the static build and per-browser demo storage in docs/DEMO.md.

@@ -327,6 +327,12 @@
   height: 100%;
 }
 
+/* Larger shared ribbon text, including the Home workspace. */
+.ribbon-tab { font-size: 15px; font-weight: 500; }
+.ribbon .ribbon-button > .ribbon-label { font-size: 16px; font-weight: 600; }
+.ribbon-field label { font-size: 15px; font-weight: 600; }
+.ribbon .ribbon-field input, .ribbon .ribbon-field select { font-size: 15px; font-weight: 500; }
+
 /* ========================================
    APPLICATION PAGES
 ======================================== */

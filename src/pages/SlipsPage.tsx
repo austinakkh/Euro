@@ -2,9 +2,9 @@ import SlipCell from "../components/sales/SlipCell";
 import type { SlipChange, SlipField } from "../services/slips";
 import type { KeyboardEvent } from "react";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowBigDown, ArrowBigUp, ChevronLeft, ChevronRight, Mail, Printer, X } from "lucide-react";
+import { ArrowBigDown, ArrowBigUp, ChevronLeft, ChevronRight, Mail, Smartphone, Printer, X } from "lucide-react";
 import { useSchedule } from "../context/ScheduleContext";
 import { getDiscountAccounts } from "../services/discountService";
 import { salesService } from "../services/salesService";
@@ -17,6 +17,48 @@ const money = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximum
 const unitsFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 });
 const time = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit" });
 const dateLabel = (date: string) => date.split("-").reverse().join("/");
+const SPLIT_KEY = "euro_ui_slips_split_v1";
+
+function SlipDivider({ value, onChange }: { value: number; onChange: (value: number) => void }) {
+  const drag = useRef<{ y: number; start: number; height: number; latest: number } | null>(null);
+  function persist(next: number) {
+    try { localStorage.setItem(SPLIT_KEY, String(next)); } catch { /* Layout preferences are optional. */ }
+  }
+  function finish() {
+    if (!drag.current) return;
+    persist(drag.current.latest);
+    drag.current = null;
+  }
+  return <div className="slip-divider" role="separator" aria-label="Resize slip list and details" aria-orientation="horizontal"
+    aria-valuemin={15} aria-valuemax={85} aria-valuenow={Math.round(value)} tabIndex={0}
+    title="Drag up or down to resize. Arrow keys adjust height; double-click resets."
+    onPointerDown={event => {
+      if (event.button !== 0) return;
+      const above = event.currentTarget.previousElementSibling;
+      const below = event.currentTarget.nextElementSibling;
+      if (!above || !below) return;
+      event.preventDefault();
+      event.currentTarget.focus();
+      event.currentTarget.setPointerCapture(event.pointerId);
+      drag.current = { y: event.clientY, start: value, height: above.getBoundingClientRect().height + below.getBoundingClientRect().height, latest: value };
+    }}
+    onPointerMove={event => {
+      const current = drag.current;
+      if (!current || current.height <= 0) return;
+      event.preventDefault();
+      const next = Math.max(15, Math.min(85, current.start + (event.clientY - current.y) / current.height * 100));
+      current.latest = next;
+      onChange(next);
+    }}
+    onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
+    onDoubleClick={() => { onChange(40); persist(40); }}
+    onKeyDown={event => {
+      if (event.key !== "ArrowUp" && event.key !== "ArrowDown" && event.key !== "Home") return;
+      event.preventDefault();
+      const next = event.key === "Home" ? 40 : Math.max(15, Math.min(85, value + (event.key === "ArrowUp" ? -2 : 2)));
+      onChange(next); persist(next);
+    }}><span /></div>;
+}
 
 function Amounts({ values }: { values: ReturnType<typeof slipTotals> }) {
   const { units, amountCents, paidCents } = values;
@@ -41,14 +83,21 @@ export default function SlipsPage() {
   const { scheduleDate } = useSchedule();
   const [date, setDate] = useState(scheduleDate);
   const [dates] = useState(() => scheduleService.getAll());
+  const [split, setSplit] = useState(() => {
+    try {
+      const saved = Number(localStorage.getItem(SPLIT_KEY));
+      if (Number.isFinite(saved) && saved >= 15 && saved <= 85) return saved;
+    } catch { /* Use the default layout when storage is unavailable. */ }
+    return 40;
+  });
   const navigate = useNavigate();
-  return <section className="slips-page">
+  return <section className="slips-page" style={{ gridTemplateRows: `25px auto minmax(90px, ${split}fr) 8px minmax(90px, ${100 - split}fr)` }}>
     <header>Slips — {dateLabel(date)}<button aria-label="Close Slips" onClick={() => navigate("/")}><X size={16} /></button></header>
-    <SlipList key={date} date={date} dates={dates} setDate={setDate} />
+    <SlipList key={date} date={date} dates={dates} setDate={setDate} split={split} setSplit={setSplit} />
   </section>;
 }
 
-function SlipList({ date, dates, setDate }: { date: string; dates: { date: string }[]; setDate: (date: string) => void }) {
+function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dates: { date: string }[]; setDate: (date: string) => void; split: number; setSplit: (value: number) => void }) {
   const navigate = useNavigate();
   const [data, setData] = useState(() => {
     try {
@@ -107,22 +156,25 @@ function SlipList({ date, dates, setDate }: { date: string; dates: { date: strin
       <label>အပတ်စဉ်<select value={date} onChange={e => setDate(e.target.value)}>
         {dates.map(d => <option key={d.date} value={d.date}>{dateLabel(d.date)}</option>)}
       </select></label>
+      <label>စက်များ<select defaultValue="all"><option value="all">အားလုံး</option></select></label>
+      <label>စက်ကိုင်များ<select defaultValue="all"><option value="all">အားလုံး</option></select></label>
       <label>ထိုးသား / ဒိုင်<select value={account} onChange={e => { setAccount(e.target.value); select(0); }}>
         <option value="">အားလုံး</option>
         {accounts.map(id => <option key={id} value={id}>{name(id)}</option>)}
       </select></label>
       {warning && <span role="alert">{warning}</span>}
-      <button disabled><Printer size={18} />ပရင့်ထုတ်</button>
-      <button disabled><Mail size={18} />Send SMS</button>
-      <button disabled><Mail size={18} />Send Phone</button>
-      <button onClick={() => navigate("/sales")}>အရောင်း</button>
-      <button onClick={() => navigate("/")}><X size={18} />ထွက်ရန်</button>
+      <div className="slip-toolbar-actions">
+        <button className="slip-print-action" disabled><Printer size={24} /><span>ပရင့်ထုတ်</span></button>
+        <button className="slip-sms-action" disabled><Mail size={24} /><span>Send SMS</span></button>
+        <button className="slip-phone-action" disabled><Smartphone size={24} /><span>Send Phone</span></button>
+        <button className="slip-exit-action" onClick={() => navigate("/")}><X size={24} /><span>ထွက်ရန်</span></button>
+      </div>
     </div>
     <section className="slip-panel">
       <h2>စလစ်များ ({slips.length})<Pager count={slips.length} page={page} change={p => select(p * size)} /></h2>
-      <div className="slip-scroll" key={account + ":" + page}>
+      <div className="slip-scroll slip-summary-scroll" key={account + ":" + page}>
         <table>
-          <thead><tr>{["အပတ်စဉ်", "အချိန်", "ထိုးသား / ဒိုင်", "စလစ်နံပါတ်", "ယူနစ်ပေါင်း", "ပမာဏ", "ပေးငွေ", "ကျန်ငွေ", "အရေအတွက်"].map(h => <th key={h}>{h}</th>)}</tr></thead>
+          <thead><tr>{["အပတ်စဉ်", "အချိန်", "ထိုးသား / ဒိုင်", "စလစ်နံပါတ်", "ယူနစ်ပေါင်း", "ကျသင့်‌ငွေ", "ပေးငွေ", "ကျန်ငွေ", "စလစ်ထုတ်အရေအတွက်", "စက်ကိုင်", "စက်", "Money User"].map(h => <th key={h}>{h}</th>)}</tr></thead>
           <tbody>{slips.slice(page * size, (page + 1) * size).map((slip, i) =>
             <tr key={slip.id} className={selected === slip ? "active" : ""} tabIndex={0}
               onClick={event => { event.currentTarget.focus(); select(page * size + i); }}
@@ -130,14 +182,16 @@ function SlipList({ date, dates, setDate }: { date: string; dates: { date: strin
               onKeyDown={event => handleDelete(event, () => revise(slip.id, { kind: "deleteSlip" }))}>
               <td>{dateLabel(date)}</td><td>{time.format(new Date(slip.savedAt))}</td>
               <td>{slip.accounts.map(name).join(", ")}</td><td><button aria-label={"Select slip " + slip.number}>{slip.number}</button></td>
-              <Amounts values={slip} /><td>{slip.items.length}</td>
+              <Amounts values={slip} /><td>{slip.items.length}</td><td>—</td><td>—</td><td><input type="checkbox" checked disabled aria-label={`Money User: slip ${slip.number}`} /></td>
             </tr>)}
-            {!selected && <tr><td colSpan={9}>{data.error || "စလစ် မရှိပါ။"}</td></tr>}
+            {!selected && <tr><td colSpan={12}>{data.error || "စလစ် မရှိပါ။"}</td></tr>}
+            <tr className="slip-summary-spacer" aria-hidden="true"><td colSpan={12} /></tr>
           </tbody>
-          <tfoot><tr><th colSpan={4}>စုစုပေါင်း</th><Amounts values={totals} /><td /></tr></tfoot>
+          <tfoot><tr><th colSpan={4}>စုစုပေါင်း</th><Amounts values={totals} /><td colSpan={4} /></tr></tfoot>
         </table>
       </div>
     </section>
+    <SlipDivider value={split} onChange={setSplit} />
     <section className="slip-panel">
       <h2>စလစ် {selected?.number}<Pager count={selected?.items.length ?? 0} page={detailPage} change={setDetailPage} /></h2>
       <div className="slip-scroll" key={selected?.id + ":" + detailPage}>

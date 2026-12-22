@@ -81,7 +81,7 @@
 - salesService stores batches under a schedule-specific local-storage key (euro_mock_saved_sales:<date>), separate from matches and account commission settings. Batch records preserve stable transaction IDs, account IDs, match IDs, direction, per-entry odds, Units, Payment and commission.
 - Validate existing records and pending items before any write. Save appends an entire batch through one storage write; only a successful return clears UI drafts. Transaction IDs make retrying an already saved batch idempotent. No server/database or background synchronization is introduced.
 - Aggregate saved Units by match and market across all accounts in that schedule: Body upper minus lower; Goal Over minus Under. Drafts are excluded. Saved Unit totals refresh on entering Sale and after pressing Save, with arrows indicating the remaining side and zero for a balanced market.
-- Commission and Discount are one percentage for each market. Body and Goal rates remain independently configurable. The old standalone discount property is retained for storage compatibility but hidden from the settings UI and never deducted separately.
+- Body and Goal commission rates remain independently configurable. The user's reference confirms a third standalone Discount (အလျော့) input in the settings dialog. Store it per account using the existing discount property, validate percentages from 0 to 100 and normalize saved values to two decimal places. Existing blank discounts remain readable. Applying the standalone discount to Sale calculations awaits confirmed rules.
 - The user explicitly requested no further testing; validation is left for their manual review.
 
 ## Balance display convention
@@ -133,3 +133,33 @@ Sale records the unit price on new calculated lines. For older lines or manual a
 ## Slip number continuity
 
 Each schedule stores its highest deleted slip number before removing a slip or its final detail. New numbers advance past both the highest surviving number and the highest recorded deletion. Earlier deletions without a stored record cannot be reconstructed.
+
+## Results viewport pagination
+
+Results uses the shared 100-row schedule pagination and vertical table scrolling, following the user's clarified direction. Fit the table to the panel width without horizontal scrolling; resize columns within the available width. Show pagination only above 100 matches. Keep the four reference footer actions visible; Print and Exit work, while Lock and Calculate await confirmed business rules and remain disabled.
+
+## Report presentation shells
+
+The third report (ငွေစာရင်းရှင်းတမ်း) uses only schedule range and account filters with Preview, Print and Exit actions, following the user's specific reference. It omits slip range, the zero-exclusion checkbox and Dot Print.
+
+Report range dropdowns read existing schedules from scheduleService and use their ISO date values, matching the ribbon. They do not create schedules or allow arbitrary dates.
+
+Report tables reuse useResizableColumns and ResizableTableHeader with a separate preference key per report index. Remount the workspace table on layout changes so different column counts and stored widths remain isolated. Preview reads the same saved proportions without showing resize handles.
+
+The report control panel stays visible across report types and empty states. Prevent the panel from shrinking when table content grows. Hide slip range filters and the totals checkbox only for the first report (အလျှော်စာရင်း); show them for the other three reports. Show All/Choice print scope only for the second report (လက်ငင်းအလျှော်စာရင်း); Choice stays disabled until record selection is implemented. Keep the date range, account filter and action buttons; printing opens the full report preview.
+
+The lazy reports/summary route implements the user's reference layouts without reading financial records or introducing settlement rules. Shared column definitions drive the empty workspace tables and A4 preview. Filter values stay in component state; account and slip options remain All until report data integration is confirmed. Preview uses a native modal dialog, CSS zoom and browser printing without new dependencies. Only one empty preview page is needed; no historical customer data from the reference photos is copied.
+## Slip reference metadata columns
+
+The four-filter toolbar includes machine and operator dropdown shells with All as the sole option, since the app has no source for these records or saved slip associations. Schedule and customer filtering remain active.
+
+Slip summary/detail heights use a pointer-captured horizontal separator and grid fractions. Persist only the split percentage in euro_ui_slips_split_v1 on drag completion or keyboard adjustment. Keep both panels at least 90px high; no global listeners or new dependencies are required.
+
+The summary exposes operator and machine columns with em dashes until metadata capture is confirmed. Money User displays a checked, disabled checkbox on every slip at the user's request; it is a UI placeholder and has no stored value or business effect yet. Commission details continue to use the saved line commission rather than current customer settings, per user confirmation.
+
+## Sale goal-result save confirmation
+
+Sale checks latest schedule matches at Save time rather than relying on displayed default 0-0 or draft score snapshots. A stored homeGoals or awayGoals triggers a native modal for affected draft matches only, with Cancel focused by default. No sale is persisted before confirmation. This adds a warning only; it does not introduce settlement or merge calculations.
+## Public reference data builds
+
+Track only the three user-approved public team/league CSVs. Generate ignored mock JSON using the existing validated converter during predev/prebuild so a fresh checkout can build without private local files. CSVs remain build inputs, not browser-fetched files; original IDs and relationships are preserved. Demo writes remain browser-local.

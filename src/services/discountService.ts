@@ -2,7 +2,7 @@
 export interface DiscountSettings {
   bodyCommission: string;
   goalCommission: string;
-  /** Legacy value retained for compatibility; commission and discount are one rate. */
+  /** Separate account discount; sales calculation rules are not yet confirmed. */
   discount: string;
 }
 
@@ -17,6 +17,9 @@ function validate(settings: DiscountSettings) {
     if (value.trim() === "" || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 100) {
       throw new Error("Enter a valid commission / discount percentage from 0 to 100.");
     }
+  }
+  if (settings.discount.trim() !== "" && (!Number.isFinite(Number(settings.discount)) || Number(settings.discount) < 0 || Number(settings.discount) > 100)) {
+    throw new Error("Enter a valid discount percentage from 0 to 100.");
   }
 }
 
@@ -42,7 +45,7 @@ function save(accountId: string, settings: DiscountSettings) {
   const normalized: DiscountSettings = {
     bodyCommission: Number(settings.bodyCommission).toFixed(2),
     goalCommission: Number(settings.goalCommission).toFixed(2),
-    discount: settings.discount,
+    discount: Number(settings.discount).toFixed(2),
   };
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...records, [accountId]: normalized }));
 }

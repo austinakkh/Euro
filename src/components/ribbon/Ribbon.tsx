@@ -119,7 +119,7 @@ const otherTabs: Record<Exclude<RibbonTab, "Home">, RibbonGroup[]> = {
   Reports: [
     [
       {
-        label: "စာရင်းချုပ်",
+        label: "စာရင်းများ",
         path: "/reports/summary",
         icon: Files,
       },

@@ -17,6 +17,7 @@ const SalesPage = lazy(() => import("./pages/SalesPage"));
 
 const ResultsPage = lazy(() => import("./pages/ResultsPage"));
 const MatchPage = lazy(() => import("./pages/MatchPage"));
+const ReportsPage = lazy(() => import("./pages/ReportsPage"));
 
 const placeholderRoutes = [
   {
@@ -68,10 +69,6 @@ const placeholderRoutes = [
   {
     path: "database",
     title: "Database",
-  },
-  {
-    path: "reports/summary",
-    title: "စာရင်းချုပ်",
   },
   {
     path: "reports/customers",
@@ -145,6 +142,7 @@ export default function App() {
             <Route index element={<HomePage />} />
 
             <Route path="teams" element={<TeamPage />} />
+            <Route path="reports/summary" element={<ReportsPage />} />
 
             <Route path="leagues" element={<LeaguePage />} />
 
