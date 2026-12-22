@@ -45,6 +45,5 @@
 .customer-buttons button[type="button"]:hover { background: #eaf2f7; }
 .customer-buttons svg { width: 17px; height: 17px; color: currentColor; }
 .customer-error { color: #b42318; background: #fff3f1; border: 1px solid #f5d0ca; border-radius: 4px; padding: 8px 10px; margin: 0; }
-.customer-status { color: #207447; min-height: 22px; margin: -3px 0 0; }
 .customer-dialog :focus-visible { outline: 2px solid #0078ba; outline-offset: 2px; }
 @media (max-width: 400px) { .customer-form { padding-right: 16px; padding-left: 16px; } .customer-buttons { margin-right: -16px; margin-left: -16px; padding-right: 16px; padding-left: 16px; } }

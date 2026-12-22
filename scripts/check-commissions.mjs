@@ -8,6 +8,8 @@ import ts from "typescript";
 // Run the actual TypeScript services against isolated in-memory browser storage.
 const storage = new Map();
 const localStorage = {
+  get length() { return storage.size; },
+  key: index => [...storage.keys()][index] ?? null,
   getItem: key => storage.get(key) ?? null,
   setItem: (key, value) => storage.set(key, String(value)),
   removeItem: key => storage.delete(key),
@@ -32,6 +34,13 @@ const { discountService } = load("src/services/discountService.ts");
 const { calculateSalePayment, createTemporarySaleItem } = load("src/services/salesDraft.ts");
 const { calculateSalePayout } = load("src/services/salePayout.ts");
 const { salesService } = load("src/services/salesService.ts");
+for (const discount of ["7.5", "0"]) {
+  discountService.save("$CASH", { bodyCommission: "", goalCommission: "", discount });
+  const saved = discountService.get("$CASH");
+  assert.equal(saved.discount, Number(discount).toFixed(2));
+  assert.equal(saved.bodyCommission, "");
+  assert.equal(saved.goalCommission, "");
+}
 discountService.save("$CASH", { bodyCommission: "2", goalCommission: "5", discount: "5" });
 const settings = discountService.get("$CASH");
 assert.equal(settings.bodyCommission, "2.00");
@@ -69,3 +78,46 @@ delete saved.items[0].winningFeePercent;
 localStorage.setItem(`euro_mock_saved_sales:${match.scheduleDate}`, JSON.stringify([saved]));
 assert.equal(salesService.getBySchedule(match.scheduleDate)[0].items[0].winningFeePercent, undefined);
 console.log("Commission settings, entry deductions, saved rates, winning fees, tie/loss payouts and legacy compatibility passed.");
+const date = saved.scheduleDate;
+const edit = { kind: "edit", itemId: item.id, field: "commission", value: "3" };
+salesService.revise(date, saved.id, edit);
+salesService.revise(date, saved.id, edit);
+assert.throws(() => salesService.revise(date, saved.id, { ...edit, value: "101" }));
+salesService.revise(date, saved.id, { ...edit, value: "4" });
+salesService.revise(date, saved.id, { kind: "deleteSlip" });
+assert.equal(salesService.getBySchedule(date).length, 0);
+salesService.save(date, [item, { ...item, id: randomUUID() }], "100");
+const next = salesService.getBySchedule(date)[0];
+salesService.revise(date, next.id, { kind: "deleteItem", itemId: item.id });
+const log = salesService.getHistory();
+assert.equal(log.length, 4);
+assert.equal(log[0].before.items.length, 2);
+assert.equal(log[0].after.items.length, 1);
+assert.equal(log[1].after, undefined);
+assert.equal(log[1].before.items[0].commission, 4);
+assert.equal(log[2].after.items[0].commission, 4);
+assert.equal(log[2].before.items[0].commission, 3);
+assert.equal(log[3].after.items[0].commission, 3);
+assert.equal(log[3].before.items[0].commission, 2);
+console.log("Slip history passed.");
+const { customerService } = load("src/services/customerService.ts");
+const customer = customerService.create({ name: "Test", phone: "", type: "customer" });
+const oldSlip = log[0].after;
+const reassigned = salesService.revise(date, next.id, { kind: "customer", accountId: customer.id })[0];
+assert.equal(reassigned.items[0].accountId, customer.id);
+assert.equal(reassigned.paidCents, oldSlip.paidCents);
+assert.equal(salesService.getHistory()[0].before.items[0].accountId, "$CASH");
+const detail = { kind: "detail", itemId: reassigned.items[0].id, values: {
+  team: "2", units: "250", commission: "3", fee: "4", line: "2", adjustment: "-15", odd: "1.5",
+} };
+const changed = salesService.revise(date, next.id, detail)[0].items[0];
+assert.equal(changed.teamName, "Team 2");
+assert.equal(changed.direction, "down");
+assert.equal(changed.payment, 24250);
+assert.equal(changed.winningFeePercent, 4);
+assert.equal(changed.hdp, "2(-15)");
+assert.equal(changed.odd, 1.5);
+salesService.revise(date, next.id, detail);
+assert.throws(() => salesService.revise(date, next.id, { ...detail, values: { ...detail.values, fee: "101" } }));
+assert.equal(salesService.getHistory().length, 6);
+console.log("Customer and detail revisions passed.");

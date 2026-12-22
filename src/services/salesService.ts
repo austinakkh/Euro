@@ -37,10 +37,10 @@ function clearLegacySales() {
   for (const key of keys) {
     const date = key.slice(STORAGE_PREFIX.length);
     if (!date) continue;
-    const batches = getBySchedule(date);
+    const { batches, history } = readSchedule(date);
     const retained = batches.filter(batch => batch.paidCents !== undefined);
     if (retained.length === batches.length) continue;
-    if (retained.length) localStorage.setItem(key, JSON.stringify(retained));
+    if (retained.length || history.length) writeSchedule(date, retained, history);
     else localStorage.removeItem(key);
   }
   localStorage.setItem(marker, "1");
@@ -55,11 +55,24 @@ function highestDeletedNumber(date: string) {
   return number;
 }
 
-function getBySchedule(scheduleDate: string): SavedSaleBatch[] {
-  if (!scheduleDate) return [];
+interface Revision {
+  before: SavedSaleBatch;
+  changedAt: string;
+  change: SlipChange;
+}
+
+function writeSchedule(date: string, batches: SavedSaleBatch[], history: Revision[]) {
+  // Commit active slips and their history in the same storage write.
+  localStorage.setItem(STORAGE_PREFIX + date, JSON.stringify(history.length ? { batches, history } : batches));
+}
+
+function readSchedule(scheduleDate: string): { batches: SavedSaleBatch[]; history: Revision[] } {
+  if (!scheduleDate) return { batches: [], history: [] };
   const raw = localStorage.getItem(STORAGE_PREFIX + scheduleDate);
-  const data: unknown = raw ? JSON.parse(raw) : [];
-  if (!Array.isArray(data)) throw new Error("Unable to read saved sales. No records were changed.");
+  const stored: unknown = raw ? JSON.parse(raw) : [];
+  const data = isRecord(stored) ? stored.batches : stored;
+  const history = isRecord(stored) ? stored.history : [];
+  if (!Array.isArray(history) || !Array.isArray(data)) throw new Error("Unable to read saved sales. No records were changed.");
   const ids = new Set<string>();
   for (const batch of data) {
     if (!isRecord(batch) || typeof batch.id !== "string" || batch.scheduleDate !== scheduleDate || typeof batch.savedAt !== "string" || !Array.isArray(batch.items) || batch.items.length === 0) throw new Error("Unable to read saved sales. No records were changed.");
@@ -71,10 +84,36 @@ function getBySchedule(scheduleDate: string): SavedSaleBatch[] {
       ids.add(item.id);
     }
   }
-  return (data as SavedSaleBatch[]).map((batch, index) => ({
+  const batches = (data as SavedSaleBatch[]).map((batch, index) => ({
     ...batch, slipNumber: batch.slipNumber ?? index + 1,
   }));
+  return { batches, history };
 }
+
+function getBySchedule(date: string) {
+  return readSchedule(date).batches;
+}
+
+function getHistory() {
+  const entries = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key?.startsWith(STORAGE_PREFIX)) continue;
+    const { batches, history } = readSchedule(key.slice(STORAGE_PREFIX.length));
+    // The next revision's original is this revision's result.
+    const latest = new Map(batches.map(batch => [batch.id, batch]));
+    for (const revision of history.reverse()) {
+      const { before } = revision;
+      if (!before.items.length || !Number.isFinite(Date.parse(revision.changedAt))) throw new Error("Invalid slip history.");
+      before.items.forEach(validateItem);
+      entries.push({ ...revision, after: latest.get(before.id) });
+      latest.set(before.id, before);
+    }
+  }
+  return entries.sort((a, b) => b.changedAt.localeCompare(a.changedAt));
+}
+
+export type SlipRevision = ReturnType<typeof getHistory>[number];
 
 function getBalances(batches: SavedSaleBatch[]): Map<number, SaleBalance> {
   const balances = new Map<number, SaleBalance>();
@@ -101,7 +140,7 @@ function save(scheduleDate: string, items: TemporarySaleItem[], payment: string)
   if (!/^\d+(\.\d{1,2})?$/.test(payment.trim()) || !Number.isSafeInteger(paidCents)) {
     throw new Error("ပေးငွေကို မှန်ကန်စွာ ထည့်သွင်းပါ။");
   }
-  const existing = getBySchedule(scheduleDate);
+  const { batches: existing, history } = readSchedule(scheduleDate);
   const savedIds = new Set(existing.flatMap(batch => batch.items.map(item => item.id)));
   const inputIds = new Set<string>();
   const matches = new Map(matchService.getBySchedule(scheduleDate).map(match => [match.id, match]));
@@ -123,15 +162,17 @@ function save(scheduleDate: string, items: TemporarySaleItem[], payment: string)
   const batches = [...existing, { slipNumber, id: crypto.randomUUID(), scheduleDate, savedAt: new Date().toISOString(), paidCents, items: fresh }];
   const balances = getBalances(batches);
   // One storage write commits the batch; UI clears drafts only after it succeeds.
-  localStorage.setItem(STORAGE_PREFIX + scheduleDate, JSON.stringify(batches));
+  writeSchedule(scheduleDate, batches, history);
   return balances;
 }
 
 function revise(date: string, slipId: string, change: SlipChange) {
-  const batches = getBySchedule(date);
+  const { batches, history } = readSchedule(date);
   const index = batches.findIndex(batch => batch.id === slipId);
   if (index < 0) throw new Error("စလစ် ရှာမတွေ့ပါ။");
-  const updated = changeSlip(batches[index], change);
+  const before = batches[index];
+  const updated = changeSlip(before, change);
+  if (updated && JSON.stringify(updated) === JSON.stringify(before)) return batches;
   if (updated) {
     updated.items.forEach(validateItem);
     batches[index] = updated;
@@ -143,9 +184,10 @@ function revise(date: string, slipId: string, change: SlipChange) {
     batches.splice(index, 1);
   }
   getBalances(batches);
-  localStorage.setItem(STORAGE_PREFIX + date, JSON.stringify(batches));
+  history.push({ before, change, changedAt: new Date().toISOString() });
+  writeSchedule(date, batches, history);
   return batches;
 }
 
-export const salesService = { revise, clearLegacySales, getBySchedule, getBalances, save };
+export const salesService = { getHistory, revise, clearLegacySales, getBySchedule, getBalances, save };
 

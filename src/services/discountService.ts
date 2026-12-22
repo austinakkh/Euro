@@ -14,7 +14,8 @@ const EMPTY: DiscountSettings = { bodyCommission: "", goalCommission: "", discou
 
 function validate(settings: DiscountSettings) {
   for (const value of [settings.bodyCommission, settings.goalCommission]) {
-    if (value.trim() === "" || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 100) {
+    if (value.trim() === "") continue;
+    if (!Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 100) {
       throw new Error("Enter a valid commission / discount percentage from 0 to 100.");
     }
   }
@@ -43,8 +44,8 @@ function save(accountId: string, settings: DiscountSettings) {
   const records: unknown = raw ? JSON.parse(raw) : {};
   if (!records || typeof records !== "object" || Array.isArray(records)) throw new Error("Unable to read saved discounts.");
   const normalized: DiscountSettings = {
-    bodyCommission: Number(settings.bodyCommission).toFixed(2),
-    goalCommission: Number(settings.goalCommission).toFixed(2),
+    bodyCommission: settings.bodyCommission.trim() ? Number(settings.bodyCommission).toFixed(2) : "",
+    goalCommission: settings.goalCommission.trim() ? Number(settings.goalCommission).toFixed(2) : "",
     discount: Number(settings.discount).toFixed(2),
   };
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...records, [accountId]: normalized }));

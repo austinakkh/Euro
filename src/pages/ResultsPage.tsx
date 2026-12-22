@@ -7,6 +7,7 @@ import { Printer, RefreshCw, LogOut, LockKeyhole, Calculator } from "lucide-reac
 import { useSchedule } from "../context/ScheduleContext";
 import { useScheduleMatches } from "../hooks/useScheduleMatches";
 import { matchService } from "../services/matchService";
+import { enableResultReports } from "../services/resultReports";
 import "../styles/results.css";
 
 export default function ResultsPage() {
@@ -56,6 +57,16 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
     refreshMatches();
     setScoreError(""); setScoreStatus("ဂိုးရလဒ် သိမ်းဆည်းပြီးပါပြီ။");
   }
+  function prepareReports() {
+    try {
+      enableResultReports(scheduleDate);
+      setScoreError("");
+      setScoreStatus("ဤအပတ်စဉ်အတွက် စာရင်းများ ကြည့်ရှုနိုင်ပါပြီ။");
+    } catch {
+      setScoreStatus("");
+      setScoreError("စာရင်းများအတွက် ဂိုးရလဒ်များကို သိမ်းဆည်း၍ မရပါ။");
+    }
+  }
   function openSource() {
     try {
       const url = new URL(address);
@@ -92,7 +103,7 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
           <div className="results-action-buttons">
             <button type="button" onClick={() => window.print()}><Printer size={21} />ပရင့်ထုတ်ရန်</button>
             <button type="button" disabled><LockKeyhole size={21} />ဂိုးရလဒ်ပေါင်း</button>
-            <button type="button" disabled><Calculator size={21} />တွက်ရန်</button>
+            <button type="button" disabled={!scheduleDate} onClick={prepareReports}><Calculator size={21} />တွက်ရန်</button>
             <button type="button" onClick={() => navigate("/")}><LogOut size={21} />ထွက်ရန်</button>
           </div>
         </footer>

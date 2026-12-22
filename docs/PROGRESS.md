@@ -457,3 +457,33 @@ Status: Completed
 - Renamed စာရွက် to အထွေထွ and added the four requested checkbox options in a compact, dismissible popup. Persist Print and Hide by Time preferences separately. ပွဲပြီးဖျောက် and ဖုန်းဖြင့်ပို့ရန် remain disabled without business actions.
 - With Print enabled, a successful save opens the browser print dialog for Save as PDF, using the saved slip number, account, schedule date, save time, market-marked teams, recorded odds, Units and Total Units. Receipt uses the reference's narrow layout, Copy[1], Thank You and Host[—] because machine metadata is unavailable. A print cancellation does not undo the sale.
 - Hide by Time filters matches whose scheduled local match date/time has passed, before pagination and in the entry selector. Invalid times remain visible; turning the option off restores the list. Schedule one timer for the next kickoff and refresh after window focus/visibility changes; no timer runs with the option off. Existing drafts/slips are retained.
+
+- Customer Setup now shows the shared save confirmation with an OK button. Validation errors remain inline.
+
+- Discount / Commission initially displays 5 for accounts with a blank winning fee. Saved rates and sales calculations are unchanged.
+- Allow saving a manual winning fee, including zero, while leaving both commission fields blank.
+- Sales plays a short tone for successful selections and a rising two-note chime when adding a temporary transaction.
+
+## Sale Log
+
+- Reports > Sale Log records new slip edits, row deletions and whole-slip deletions. Filter by schedule or account and compare original and revised rows in paginated panels. Machine and operator metadata remain unavailable.
+- Verified chained revisions, failed and unchanged edits, deletion and later sales with node scripts/check-commissions.mjs. Lint and build passed.
+- Sale Log loads history only on View. Changing filters clears the list and comparison panels.
+
+## Slip editing dialogs
+
+- Double-click a summary row to reassign the whole slip or a detail row to edit the selection and rates. Single click selects. Enter does not open either editor. Reset Goal is disabled pending its definition.
+- The existing Sale Log displays customer and detail change descriptions and supports both original and new account filters. Service tests, lint and build passed.
+- Restored Burmese Unicode reasons for saved Sale Log changes and arranged Edit Slip Detail in two columns of five fields.
+- Both slip editors and the row Delete shortcut ask for confirmation in Burmese. No is focused by default. Removing the final detail warns that the whole slip will be deleted.
+- Successful slip and detail deletions now show the shared OK dialog after Yes.
+
+## Report PDF preview
+
+- The summary workspace keeps the area below its controls blank. View opens a separate PDF dialog. The existing print preview uses the same filtered saved sales. Unavailable settlement amounts show a dash.
+- Verified generation and modal dismissal for all four empty reports in headless Edge, plus lint and build.
+- Results > Calculate now enables the first three summary reports for the selected schedule. View and print check every requested schedule. Daily Sales is independent. Settlement figures remain unavailable.
+- Removed the slip range, zero exclusion and Dot Print controls from Daily Sales. Daily Sales includes all slip numbers and zero totals.
+- View now displays a paginated, resizable bottom table for the three results reports after Calculate. Daily Sales retains the standalone PDF dialog. Changing filters clears the table.
+
+- Matched the Daily Sales PDF to the seven-column portrait reference with customer totals, payments and a red balance. Checked a 27-row sample layout in Edge and tested account, date and mixed-slip totals.

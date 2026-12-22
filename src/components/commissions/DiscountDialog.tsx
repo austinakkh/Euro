@@ -1,10 +1,16 @@
 ﻿import { useEffect, useRef, useState } from "react";
+import SaveConfirmation from "../SaveConfirmation";
 import { BadgePercent, Save, RefreshCw, CircleX, X } from "lucide-react";
 import { getDiscountAccounts, discountService } from "../../services/discountService";
 import type { DiscountSettings } from "../../services/discountService";
 import "../../styles/discount.css";
 
-const EMPTY: DiscountSettings = { bodyCommission: "", goalCommission: "", discount: "" };
+const DEFAULT_DISCOUNT_SETTINGS: DiscountSettings = { bodyCommission: "", goalCommission: "", discount: "5" };
+
+function getFormSettings(id: string): DiscountSettings {
+  const settings = discountService.get(id);
+  return { ...settings, discount: settings.discount || DEFAULT_DISCOUNT_SETTINGS.discount };
+}
 
 export default function DiscountDialog({ onClose }: { onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -16,8 +22,8 @@ export default function DiscountDialog({ onClose }: { onClose: () => void }) {
   const discountAccounts = accountsState.accounts;
   const [accountId, setAccountId] = useState(discountAccounts[0]?.id ?? "");
   const [initial] = useState(() => {
-    try { return { settings: discountService.get(discountAccounts[0]?.id ?? ""), error: "" }; }
-    catch { return { settings: { ...EMPTY }, error: "Unable to load saved values. Please check local storage." }; }
+    try { return { settings: getFormSettings(discountAccounts[0]?.id ?? ""), error: "" }; }
+    catch { return { settings: { ...DEFAULT_DISCOUNT_SETTINGS }, error: "Unable to load saved values. Please check local storage." }; }
   });
   const [settings, setSettings] = useState<DiscountSettings>(initial.settings);
   const [error, setError] = useState(initial.error || accountsState.error);
@@ -26,8 +32,8 @@ export default function DiscountDialog({ onClose }: { onClose: () => void }) {
   function load(id: string) {
     setError("");
     setStatus("");
-    try { setSettings(discountService.get(id)); }
-    catch { setSettings({ ...EMPTY }); setError("Unable to load saved values. Please check local storage."); }
+    try { setSettings(getFormSettings(id)); }
+    catch { setSettings({ ...DEFAULT_DISCOUNT_SETTINGS }); setError("Unable to load saved values. Please check local storage."); }
   }
 
   useEffect(() => {
@@ -54,7 +60,7 @@ const dialog = dialogRef.current;
           ["bodyCommission", "ကော် (ဘော်ဒီ)", "Body commission"],
           ["goalCommission", "ကော် (ဂိုးပေါင်း)", "Goal commission"],
           ["discount", "အကောက်", "အကောက်"],
-        ] as const).map(([field, label, english], index) => <label key={field}><span>{label}</span><input ref={element => { fieldRefs.current[index] = element; }} type="text" inputMode="decimal" required aria-label={english} value={settings[field]} onFocus={event => event.currentTarget.select()} onClick={event => event.currentTarget.select()} onKeyDown={event => {
+        ] as const).map(([field, label, english], index) => <label key={field}><span>{label}</span><input ref={element => { fieldRefs.current[index] = element; }} type="text" inputMode="decimal" required={field === "discount"} aria-label={english} value={settings[field]} onFocus={event => event.currentTarget.select()} onClick={event => event.currentTarget.select()} onKeyDown={event => {
           if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
           event.preventDefault();
           if (!event.repeat) fieldRefs.current[(index + 1) % 3]?.focus();
@@ -70,20 +76,3 @@ const dialog = dialogRef.current;
     {status && <SaveConfirmation message={status} onDismiss={() => setStatus("")} />}
   </dialog>;
 }
-
-function SaveConfirmation({ message, onDismiss }: { message: string; onDismiss: () => void }) {
-  const confirmationRef = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = confirmationRef.current;
-    dialog?.showModal();
-    return () => dialog?.close();
-  }, []);
-  return <dialog ref={confirmationRef} className="discount-save-confirmation" role="alertdialog" aria-labelledby="discount-save-message"
-    onCancel={event => { event.preventDefault(); event.stopPropagation(); onDismiss(); }}>
-    <p id="discount-save-message">{message}</p>
-    <button type="button" autoFocus onClick={onDismiss}>OK</button>
-  </dialog>;
-}
-
-
-

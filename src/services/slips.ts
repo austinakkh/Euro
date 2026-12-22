@@ -1,4 +1,6 @@
 import { validateSaleUnits, validateSaleOdds } from "./salesDraft";
+import { getDiscountAccounts } from "./discountService";
+import { matchService } from "./matchService";
 import type { TemporarySaleItem } from "../types/sales";
 import type { SavedSaleBatch } from "../types/sales";
 
@@ -35,9 +37,48 @@ export function slipTotals(slips: ReturnType<typeof summarizeSlips>): SlipAmount
 
 export type SlipField = "units" | "line" | "adjustment" | "commission";
 export type SlipChange =
+  | { kind: "customer"; accountId: string }
+  | { kind: "detail"; itemId: string; values: DetailValues }
   | { kind: "deleteSlip" }
   | { kind: "deleteItem"; itemId: string }
   | { kind: "edit"; itemId: string; field: SlipField; value: string };
+
+export type DetailValues = Record<SlipField | "team" | "fee" | "odd", string>;
+
+export function teamChoices(date: string, item: TemporarySaleItem) {
+  if (item.type !== "Body") return [
+    { value: "Over", name: "Over", direction: "up", type: "Over", teamId: null },
+    { value: "Under", name: "Under", direction: "down", type: "Under", teamId: null },
+  ] as const;
+  const match = matchService.getBySchedule(date).find(m => m.id === item.matchId);
+  const names = item.matchName.split(" -vs- ");
+  if (!match || names.length !== 2 || ![match.homeTeamId, match.awayTeamId].includes(item.teamId!)) {
+    return [{ value: String(item.teamId), name: item.teamName, direction: item.direction, type: item.type, teamId: item.teamId }];
+  }
+  return [match.homeTeamId, match.awayTeamId].map((id, i) => ({
+    value: String(id), name: names[i], type: item.type, teamId: id,
+    direction: id === item.teamId ? item.direction : item.direction === "up" ? "down" as const : "up" as const,
+  }));
+}
+
+function percent(value: string) {
+  if (!/^\d+(\.\d+)?$/.test(value.trim()) || Number(value) > 100) {
+    throw new Error("ရာခိုင်နှုန်းကို 0 မှ 100 အတွင်း ထည့်သွင်းပါ။");
+  }
+  return Number(value);
+}
+
+function editDetail(date: string, item: TemporarySaleItem, values: DetailValues): TemporarySaleItem {
+  const choice = teamChoices(date, item).find(option => option.value === values.team);
+  if (!choice) throw new Error("အသင်း ရွေးချယ်ပါ။");
+  const next = reprice(item, validateSaleUnits(values.units), percent(values.commission));
+  const fee = percent(values.fee);
+  return {
+    ...next, type: choice.type, teamId: choice.teamId, teamName: choice.name, direction: choice.direction,
+    hdp: validateSaleOdds(values), odd: Number(values.odd),
+    winningFeePercent: fee === (item.winningFeePercent ?? 0) ? item.winningFeePercent : fee,
+  };
+}
 
 function editItem(item: TemporarySaleItem, { field, value }: Extract<SlipChange, { kind: "edit" }>) {
   const input = value.trim();
@@ -51,10 +92,11 @@ function editItem(item: TemporarySaleItem, { field, value }: Extract<SlipChange,
     return { ...item, hdp };
   }
   const units = field === "units" ? validateSaleUnits(input) : item.units;
-  const commission = field === "commission" ? Number(input) : item.commission;
-  if (field === "commission" && (!/^\d+(\.\d+)?$/.test(input) || commission > 100)) {
-    throw new Error("ကော်မရှင်ကို ၀ မှ ၁၀၀ အတွင်း ထည့်သွင်းပါ။");
-  }
+  const commission = field === "commission" ? percent(input) : item.commission;
+  return reprice(item, units, commission);
+}
+
+function reprice(item: TemporarySaleItem, units: number, commission: number) {
   if (units === item.units && commission === item.commission) return item;
 
   // Old slips and manually priced rows only recorded their net line amount.
@@ -70,10 +112,17 @@ function editItem(item: TemporarySaleItem, { field, value }: Extract<SlipChange,
 
 export function changeSlip(batch: SavedSaleBatch, change: SlipChange): SavedSaleBatch | null {
   if (change.kind === "deleteSlip") return null;
+  if (change.kind === "customer") {
+    if (!getDiscountAccounts().some(a => a.id === change.accountId)) throw new Error("ထိုးသား/ဒိုင် ရွေးချယ်ပါ။");
+    return { ...batch, items: batch.items.map(item => ({ ...item, accountId: change.accountId })) };
+  }
   if (!batch.items.some(item => item.id === change.itemId)) throw new Error("စလစ်စာရင်း ရှာမတွေ့ပါ။");
   const items = change.kind === "deleteItem"
     ? batch.items.filter(item => item.id !== change.itemId)
-    : batch.items.map(item => item.id === change.itemId ? editItem(item, change) : item);
+    : batch.items.map(item => {
+      if (item.id !== change.itemId) return item;
+      return change.kind === "detail" ? editDetail(batch.scheduleDate, item, change.values) : editItem(item, change);
+    });
   if (!items.length) return null;
   const amount = amountCents(items);
   const paidCents = amount === amountCents(batch.items) ? batch.paidCents : Math.round(amount / 100) * 100;

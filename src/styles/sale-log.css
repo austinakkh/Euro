@@ -1,0 +1,45 @@
+.slips-page.sale-log {
+  grid-template-rows: 25px auto minmax(120px, 2fr) minmax(150px, 3fr);
+  background: #c6e6f1;
+}
+.sale-log .slip-tools label, .sale-log .slip-panel h2 { background: #172e45; }
+.sale-log .slip-tools select { width: clamp(120px, 13vw, 200px); }
+.sale-log .slip-tools button { background: linear-gradient(#f4fcff, #a7dcf4); }
+.sale-log .slip-scroll thead { background: linear-gradient(#effaff, #96d4eb); }
+.sale-log .slip-scroll tbody tr.active { background: #285996; }
+.sale-log tr[tabindex] { cursor: pointer; }
+.log-snapshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 5px;
+  min-height: 0;
+}
+.sale-log .log-detail {
+  min-width: 0;
+  grid-template-rows: 26px auto minmax(0, 1fr);
+  border-color: #3788a4;
+}
+.sale-log .log-detail h2 { justify-content: start; background: #096581; }
+.log-values {
+  display: grid;
+  grid-template-columns: auto minmax(0, 2fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: #8ed4e6;
+}
+.log-values output {
+  background: #f8fdff;
+  border: 1px solid #65a5bb;
+  line-height: 24px;
+  padding: 0 6px;
+  overflow: auto;
+  white-space: nowrap;
+}
+.log-values output:last-child { text-align: right; }
+.log-detail .slip-scroll table { min-width: 540px; }
+.log-detail th, .log-detail td { padding-inline: 3px; white-space: nowrap; }
+@media (max-width: 850px) {
+  .log-snapshots { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(160px, 1fr)); overflow: auto; }
+}

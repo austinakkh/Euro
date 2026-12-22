@@ -179,3 +179,15 @@ Store only printAfterSave and hideByTime in euro_ui_sales_options_v1. SalesActio
 Match visibility compares validated local matchDate (fallback scheduleDate) and time against the current clock before pagination. Both the Sale dropdown and table receive the same clock/filter. A timer targets the next future kickoff; window activation also refreshes the clock. This is a visibility preference, not record deletion or settlement.
 
 PDF output uses the browser print destination, without a PDF library or silent printer configuration. After a successful save, read back that exact batch by transaction ID and render a print-only body portal. This preserves recorded odds/units and does not print the Sale workspace. No receipt is produced for a rejected or cancelled save. afterprint removes the portal; cancelling print leaves the saved sale intact. Host metadata is explicitly unavailable rather than fabricated.
+
+## Slip revision history
+
+Sales storage accepts the original per-schedule array. After the first revision, a single localStorage write stores active batches and history together. Each entry contains the previous slip, change and timestamp. The report walks entries backwards by slip ID to recover each result from the next snapshot or active slip. Deleted slips stay out of active totals. History is local to this browser and subject to storage limits. Earlier changes cannot be reconstructed.
+
+Slip dialogs submit a single revision per save. Customer changes replace account IDs across the slip while preserving saved pricing. Detail edits validate the combined fields before repricing once. The log compares snapshots for field labels and retains support for earlier single-field revisions.
+
+Report previews read active slips on request. PDF pages use browser-shaped Burmese text rendered to JPEG and packaged locally as A4 portrait pages. This preserves glyph shaping without a font dependency. Text in these PDFs is image-based. The preview releases its object URL on close. Mixed-account payments remain unallocated when filtering to one customer.
+
+The Results Calculate action stores a per-schedule snapshot of fixture IDs, teams and scores in localStorage. Report access compares current values against that snapshot. This records the user action independently of any future financial settlement.
+
+Daily Sales groups lines by account ID over the selected schedules. Gross amounts use saved unit prices or, for net-only entries, the inverse of the recorded commission discount when possible. Commission is gross less saved net. A filtered partial slip has no identifiable received payment, so paid and balance display a dash.

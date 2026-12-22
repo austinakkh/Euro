@@ -101,20 +101,78 @@
 .slip-scroll svg { vertical-align: middle; }
 
 .slip-scroll tbody tr { cursor: pointer; }
-.slip-scroll td.slip-edit { padding: 0; width: 8%; }
-.slip-edit input {
-  font: inherit;
-  width: 100%;
-  min-width: 0;
-  height: 27px;
-  text-align: center;
-  border: 1px solid transparent;
-  background: transparent;
-  color: inherit;
-}
 .slip-panel:last-child .slip-scroll th:last-child,
 .slip-panel:last-child .slip-scroll td:last-child { min-width: 85px; }
-.slip-panel:last-child .slip-scroll td:last-child input { font-weight: 600; }
-.slip-edit input:hover { border-color: #619fcf; }
-.slip-edit input:focus { background: white; color: #18344f; outline: 2px solid #147db2; outline-offset: -2px; }
 .slip-tools [role="alert"] { align-self: center; color: #a62117; background: #fff1ef; padding: 4px; }
+
+.slip-editor {
+  padding: 0;
+  max-width: calc(100vw - 24px);
+  border: 1px solid #338bbb;
+  border-radius: 4px;
+  background: #effaff;
+  color: #18344f;
+  font: 14px "Myanmar Text", sans-serif;
+  box-shadow: 0 8px 26px #10355540;
+}
+.slip-editor::backdrop { background: #17354c40; }
+.slips-page .slip-editor header {
+  margin: 0;
+  height: 32px;
+  padding: 0 5px 0 10px;
+  background: linear-gradient(#46bee9, #0077ac);
+}
+.slip-editor header button { background: #c73434; padding: 4px; }
+.slip-editor-fields { display: flex; flex-wrap: wrap; padding: 18px; gap: 10px 24px; }
+.slip-editor-fields > div { flex: 1 1 310px; display: grid; gap: 9px; }
+.slip-detail-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(284px, 1fr));
+  width: min(660px, calc(100vw - 64px));
+}
+.slip-detail-fields > div { min-width: 0; grid-template-rows: repeat(5, auto); }
+.slip-editor label {
+  display: grid;
+  grid-template-columns: 112px minmax(164px, 1fr);
+  align-items: center;
+  gap: 8px;
+  text-align: right;
+}
+.slip-editor input, .slip-editor select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 35px;
+  padding: 3px 7px;
+  background: white;
+  border: 1px solid #95bdd4;
+  color: inherit;
+  font: inherit;
+}
+.slip-editor input:not(:read-only) { text-align: right; }
+.slip-editor input:read-only { background: #e0eff6; }
+.slip-editor :focus-visible { outline: 2px solid #0086c1; }
+.slip-editor [role=alert] { color: #a62117; margin: 0 18px 10px; }
+.slip-editor footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 11px 16px;
+  border-top: 1px solid #b8d9e9;
+}
+.slip-editor footer button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid #91bdd6;
+  background: linear-gradient(#fff, #d2ebf8);
+  border-radius: 3px;
+}
+.slip-editor footer button:hover { background: #bcdef7; }
+.slip-editor footer svg { color: #b23535; }
+.slip-editor footer button:first-child svg { color: #10669c; }
+.slip-delete-confirm { width: 360px; }
+.slip-delete-confirm p { margin: 20px; line-height: 2; text-align: center; }
+.slip-delete-confirm footer { justify-content: center; gap: 14px; }
+.slip-delete-confirm footer button { min-width: 84px; justify-content: center; }
+.slip-delete-confirm footer button:first-child { color: #a62117; }

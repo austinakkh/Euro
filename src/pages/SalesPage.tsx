@@ -1,6 +1,7 @@
 ﻿import { salesService } from "../services/salesService";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useSalesSound } from "../hooks/useSalesSound";
 import { TriangleAlert, X } from "lucide-react";
 import { useSchedule } from "../context/ScheduleContext";
 import SalesForm from "../components/sales/SalesForm";
@@ -25,6 +26,7 @@ export default function SalesPage() {
 }
 
 function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; unitPrice: string }) {
+  const playSound = useSalesSound();
   const navigate = useNavigate();
   const [options, setOptions] = useState(getSalesOptions);
   const [now, setNow] = useState(() => Date.now());
@@ -90,6 +92,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
       setManualPayment(undefined);
       setError("");
       requestOddsFocus(previous => previous + 1);
+      playSound("select");
     } catch (err) { setError(err instanceof Error ? err.message : "Unable to select match."); }
   }
   function advanceToUnits() {
@@ -126,6 +129,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
       const item = createTemporarySaleItem(current, units, amount, teamName, odds, accountId, Number(commission), Number(rates.discount || "0"));
       if (paymentOverride === undefined) item.unitPrice = Number(unitPrice);
       setItems(previous => [...previous, item]);
+      playSound("added");
       setSelectedItemId(item.id);
       resetEntry();
       unitRef.current?.blur();

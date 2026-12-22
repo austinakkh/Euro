@@ -1,10 +1,11 @@
-import SlipCell from "../components/sales/SlipCell";
-import type { SlipChange, SlipField } from "../services/slips";
+import SlipEditor, { DeleteSlipConfirmation } from "../components/sales/SlipEditor";
+import SaveConfirmation from "../components/SaveConfirmation";
+import type { SlipChange } from "../services/slips";
 import type { KeyboardEvent } from "react";
 
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowBigDown, ArrowBigUp, ChevronLeft, ChevronRight, Mail, Smartphone, Printer, X } from "lucide-react";
+import { ArrowBigDown, ArrowBigUp, Mail, Smartphone, Printer, X } from "lucide-react";
 import { useSchedule } from "../context/ScheduleContext";
 import { getDiscountAccounts } from "../services/discountService";
 import { salesService } from "../services/salesService";
@@ -13,7 +14,7 @@ import { slipTotals, summarizeSlips } from "../services/slips";
 import { shouldDeleteRow } from "../utils/rowDelete";
 import "../styles/slips.css";
 
-const size = 100;
+import Pager, { size } from "../components/sales/SlipPager";
 const money = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const unitsFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 });
 const time = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit" });
@@ -71,15 +72,6 @@ function Amounts({ values }: { values: ReturnType<typeof slipTotals> }) {
   </>;
 }
 
-function Pager({ count, page, change }: { count: number; page: number; change: (page: number) => void }) {
-  if (count <= size) return null;
-  return <span className="slip-pager">
-    <button aria-label="Previous page" disabled={!page} onClick={() => change(page - 1)}><ChevronLeft size={15} /></button>
-    {page + 1} / {Math.ceil(count / size)}
-    <button aria-label="Next page" disabled={(page + 1) * size >= count} onClick={() => change(page + 1)}><ChevronRight size={15} /></button>
-  </span>;
-}
-
 export default function SlipsPage() {
   const { scheduleDate } = useSchedule();
   const [date, setDate] = useState(scheduleDate);
@@ -115,6 +107,11 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
   const [account, setAccount] = useState("");
   const [index, setIndex] = useState(0);
   const [activeItem, setActiveItem] = useState<string | null>(null);
+  const [editor, setEditor] = useState<"master" | { itemId: string } | null>(null);
+  const [deleted, setDeleted] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<{
+    slip: typeof data.slips[number]; itemId?: string; error?: string;
+  } | null>(null);
   const [warning, setWarning] = useState("");
   const [detailPage, setDetailPage] = useState(0);
   const accounts = useMemo(() => [...new Set(data.slips.flatMap(s => s.accounts))], [data]);
@@ -143,8 +140,15 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
         if (change.kind === "deleteItem") setActiveItem(null);
       }
     } catch (error) {
+      if (pendingDelete) {
+        setPendingDelete({ ...pendingDelete, error: error instanceof Error ? error.message : "ဖျက်၍ မရပါ။" });
+        return false;
+      }
+      if (editor) throw error;
       setWarning(error instanceof Error ? error.message : "စလစ် သိမ်းဆည်း၍ မရပါ။");
+      return false;
     }
+    return true;
   }
   function handleDelete(event: KeyboardEvent<HTMLTableRowElement>, remove: () => void) {
     if (!shouldDeleteRow(event)) return;
@@ -153,6 +157,26 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
     remove();
   }
   return <>
+    {editor && selected && <SlipEditor slip={selected} names={names}
+      item={editor === "master" ? undefined : selected.items.find(item => item.id === editor.itemId)}
+      requestDelete={() => setPendingDelete({ slip: selected, itemId: editor === "master" ? undefined : editor.itemId })}
+      save={change => revise(selected.id, change)} close={() => setEditor(null)} />}
+    {deleted && <SaveConfirmation message="ဖျက်ပြီးပါပြီ။" onDismiss={() => setDeleted(false)} />}
+    {pendingDelete && <DeleteSlipConfirmation
+      error={pendingDelete.error}
+      message={!pendingDelete.itemId
+        ? `စလစ်အမှတ် ${pendingDelete.slip.number} တစ်ခုလုံးကို ဖျက်ရန် သေချာပါသလား။`
+        : pendingDelete.slip.items.length === 1
+          ? "ဤနောက်ဆုံးစာရင်းကို ဖျက်ပါက စလစ်တစ်ခုလုံး ပျက်သွားပါမည်။ ဖျက်ရန် သေချာပါသလား။"
+          : "ရွေးထားသော စာရင်းတစ်ကြောင်းကို ဖျက်ရန် သေချာပါသလား။"}
+      cancel={() => setPendingDelete(null)}
+      confirm={() => {
+        const { slip, itemId } = pendingDelete;
+        if (!revise(slip.id, itemId ? { kind: "deleteItem", itemId } : { kind: "deleteSlip" })) return;
+        setPendingDelete(null);
+        setEditor(null);
+        setDeleted(true);
+      }} />}
     <div className="slip-tools">
       <label>အပတ်စဉ်<select value={date} onChange={e => setDate(e.target.value)}>
         {dates.map(d => <option key={d.date} value={d.date}>{dateLabel(d.date)}</option>)}
@@ -179,8 +203,9 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
           <tbody>{slips.slice(page * size, (page + 1) * size).map((slip, i) =>
             <tr key={slip.id} className={selected === slip ? "active" : ""} tabIndex={0}
               onClick={event => { event.currentTarget.focus(); select(page * size + i); }}
+              title="Double-click to modify slip" onDoubleClick={() => setEditor("master")}
               onFocus={() => select(page * size + i)}
-              onKeyDown={event => handleDelete(event, () => revise(slip.id, { kind: "deleteSlip" }))}>
+              onKeyDown={event => handleDelete(event, () => setPendingDelete({ slip }))}>
               <td>{dateLabel(date)}</td><td>{time.format(new Date(slip.savedAt))}</td>
               <td>{slip.accounts.map(name).join(", ")}</td><td><button aria-label={"Select slip " + slip.number}>{slip.number}</button></td>
               <Amounts values={slip} /><td>{slip.items.length}</td><td>—</td><td>—</td><td><input type="checkbox" checked disabled aria-label={`Money User: slip ${slip.number}`} /></td>
@@ -200,21 +225,17 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
           <thead><tr>{["ပွဲစဉ်", "အသင်း", "အမျိုးအစား", "↑↓", "ယူနစ်", "ဂိုးကြော", "(+ / −)", "Odd", "လက်ရှိဂိုးရလဒ်", "ကော် (%)"].map(h => <th key={h}>{h}</th>)}</tr></thead>
           <tbody>{selected?.items.slice(detailPage * size, (detailPage + 1) * size).map(item => {
             const [line, adjustment] = item.hdp.split(/[()]/);
-            const remove = () => revise(selected.id, { kind: "deleteItem", itemId: item.id });
-            const save = (field: SlipField, value: string) =>
-              revise(selected.id, { kind: "edit", itemId: item.id, field, value });
+            const remove = () => setPendingDelete({ slip: selected, itemId: item.id });
+
             return <tr key={item.id} tabIndex={0} className={activeItem === item.id ? "active" : ""}
+              title="Double-click to edit detail" onDoubleClick={() => setEditor({ itemId: item.id })}
               onFocus={() => setActiveItem(item.id)}
-              onClick={event => {
-                if (event.target instanceof Element && !event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) event.currentTarget.focus();
-              }}
+              onClick={event => event.currentTarget.focus()}
               onKeyDown={event => handleDelete(event, remove)}>
               <td>{item.matchName}</td><td>{item.teamName}</td><td>{item.type === "Body" ? "ဘော်ဒီ" : "ဂိုးပေါင်း"}</td>
               <td>{item.direction === "up" ? <ArrowBigUp color="#bc2323" fill="#ff6258" size={18} /> : <ArrowBigDown color="#087036" fill="#30d475" size={18} />}</td>
-              <SlipCell field="units" value={String(item.units)} display={unitsFormat.format(item.units)} save={save} />
-              <SlipCell field="line" value={line} save={save} />
-              <SlipCell field="adjustment" value={adjustment} save={save} />
-              <td>{item.odd.toFixed(2)}</td><td>{item.score}</td><SlipCell field="commission" value={String(item.commission)} display={item.commission.toFixed(2)} save={save} />
+              <td>{unitsFormat.format(item.units)}</td><td>{line}</td><td>{adjustment}</td>
+              <td>{item.odd.toFixed(2)}</td><td>{item.score}</td><td>{item.commission.toFixed(2)}</td>
             </tr>;
           })}</tbody>
         </table>
