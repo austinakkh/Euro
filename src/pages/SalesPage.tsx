@@ -99,7 +99,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
       if (!current) throw new Error("အသင်း ရွေးချယ်ပါ။");
       validateSaleOdds(odds);
       const amount = paymentOverride ?? calculateSalePayment(units, unitPrice, commission);
-      const item = createTemporarySaleItem(current, units, amount, teamName, odds, accountId, Number(commission));
+      const item = createTemporarySaleItem(current, units, amount, teamName, odds, accountId, Number(commission), Number(rates.discount || "0"));
       if (paymentOverride === undefined) item.unitPrice = Number(unitPrice);
       setItems(previous => [...previous, item]);
       setSelectedItemId(item.id);
@@ -126,7 +126,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
     if (savingRef.current || !items.length || savedState.error) return;
     savingRef.current = true;
     try {
-      const savedBalances = salesService.save(scheduleDate, items, payment);
+      const savedBalances = salesService.save(scheduleDate, items, selection ? String(Math.round(totalPayment)) : payment);
       setBalances(savedBalances);
       setItems([]); setSelectedItemId(null);
       resetEntry();
@@ -136,7 +136,13 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
     } finally { savingRef.current = false; }
   }
   const totalPayment = items.reduce((sum, item) => sum + Math.round(item.payment * 100), 0) / 100;
-  const payment = manualPayment ?? String(Math.round(totalPayment));
+  let entryAmount = "0.00";
+  if (selection && units.trim() !== "" && Number(units) !== 0) {
+    try { entryAmount = calculateSalePayment(units, unitPrice, commission); }
+    catch { entryAmount = ""; }
+  }
+  const displayedAmount = selection ? entryAmount : totalPayment.toFixed(2);
+  const payment = manualPayment ?? (displayedAmount === "" ? "" : String(Math.round(Number(displayedAmount))));
   const warning = error || ratesError || savedState.error;
   return <section className="sales-page">
     <header className="sales-title-bar">
@@ -151,10 +157,11 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
     </header>
     <SalesForm selection={selection} matches={matches} teamName={teamName} onSelectTeam={selectTeam}
       odds={odds} onOddsChange={value => { setOdds(value); setError(""); }} oddsRef={oddsRef} onOddsEnter={advanceToUnits}
-      units={units} payment={payment} totalUnits={items.reduce((sum, item) => sum + item.units, 0)} totalPayment={totalPayment.toFixed(2)}
+      units={units} payment={payment} totalUnits={items.reduce((sum, item) => sum + item.units, 0)} totalPayment={displayedAmount}
       onUnitsChange={value => { setUnits(value); setManualPayment(undefined); setError(""); }} onPaymentChange={value => { setManualPayment(value); setError(""); }}
       unitRef={unitRef} paymentRef={paymentRef} onUnitsEnter={() => addItem()} onAddItem={() => addItem(manualPayment)}
-      accounts={initial.accounts} accountId={accountId} onAccountChange={changeAccount} bodyCommission={rates.bodyCommission || "0"} goalCommission={rates.goalCommission || "0"} />
+      accounts={initial.accounts} accountId={accountId} onAccountChange={changeAccount} bodyCommission={rates.bodyCommission || "0"} goalCommission={rates.goalCommission || "0"}
+      commission={Number(selection ? commission : items.find(item => item.id === selectedItemId)?.commission ?? 0).toFixed(2)} />
     <div className="sales-workspace">
       <div className="sales-left-panel"><SalesItemsTable items={items} selectedId={selectedItemId} onSelect={setSelectedItemId} onRemove={id => { setItems(previous => previous.filter(item => item.id !== id)); setSelectedItemId(null); }} /><SalesActions onSave={requestSave} canSave={items.length > 0 && !savedState.error} teamCount={new Set(items.filter(item => item.type === "Body").map(item => item.teamId)).size} /></div>
       <div className="sales-right-panel"><SalesMatchTable selectedId={selectedMatchId} onSelectRow={setSelectedMatchId} balances={balances} balancesUnavailable={!!savedState.error} scheduleDate={scheduleDate} onSelectTeam={selectTeam} onFavoriteChanged={match => {

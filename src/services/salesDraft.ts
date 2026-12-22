@@ -26,9 +26,10 @@ export function validateSaleUnits(value: string): number {
   return Number(value);
 }
 
-export function createTemporarySaleItem(selection: SaleSelection | null, unitsText: string, paymentText: string, teamName: (id: number) => string, odds?: SaleOddsDraft, accountId = "$CASH", commission = 0): TemporarySaleItem {
+export function createTemporarySaleItem(selection: SaleSelection | null, unitsText: string, paymentText: string, teamName: (id: number) => string, odds?: SaleOddsDraft, accountId = "$CASH", commission = 0, winningFeePercent = 0): TemporarySaleItem {
   if (!selection) throw new Error("အသင်း ရွေးချယ်ပါ။");
   const { match, teamId, kind } = selection;
+  if (!Number.isFinite(winningFeePercent) || winningFeePercent < 0 || winningFeePercent > 100) throw new Error("အကောက်ကို 0 မှ 100 အတွင်း ထည့်သွင်းပါ။");
   if (kind !== "Body" && kind !== "Over" && kind !== "Under") throw new Error("Invalid entry type.");
   if (kind === "Body" && teamId !== match.homeTeamId && teamId !== match.awayTeamId) throw new Error("အသင်း ရွေးချယ်မှု မမှန်ကန်ပါ။");
   const payment = Number(paymentText);
@@ -38,7 +39,7 @@ export function createTemporarySaleItem(selection: SaleSelection | null, unitsTe
   const hdp = validateSaleOdds(entryOdds);
   const favoriteId = match.homeFavorite !== false ? match.homeTeamId : match.awayTeamId;
   const direction = kind === "Over" || (kind === "Body" && teamId === favoriteId) ? "up" : "down";
-  return { id: crypto.randomUUID(), accountId, matchId: match.id, teamId, matchName: `${teamName(match.homeTeamId)} -vs- ${teamName(match.awayTeamId)}`, teamName: kind === "Body" ? teamName(teamId as number) : kind, type: kind, direction, units, odd: Number(entryOdds.odd), payment, hdp, score: match.homeGoals === undefined && match.awayGoals === undefined ? "—" : `${match.homeGoals ?? 0}-${match.awayGoals ?? 0}`, commission };
+  return { id: crypto.randomUUID(), accountId, matchId: match.id, teamId, matchName: `${teamName(match.homeTeamId)} -vs- ${teamName(match.awayTeamId)}`, teamName: kind === "Body" ? teamName(teamId as number) : kind, type: kind, direction, units, odd: Number(entryOdds.odd), payment, hdp, score: match.homeGoals === undefined && match.awayGoals === undefined ? "—" : `${match.homeGoals ?? 0}-${match.awayGoals ?? 0}`, commission, winningFeePercent };
 }
 
 export function calculateSalePayment(unitsText: string, unitPriceText: string, commissionText: string): string {

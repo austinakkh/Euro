@@ -24,6 +24,9 @@ function validateItem(value: unknown): asserts value is TemporarySaleItem {
   if ((value.type === "Over" && value.direction !== "up") || (value.type === "Under" && value.direction !== "down")) {
     throw new Error("Sale direction is invalid.");
   }
+  if (value.winningFeePercent !== undefined && (typeof value.winningFeePercent !== "number" || !Number.isFinite(value.winningFeePercent) || value.winningFeePercent < 0 || value.winningFeePercent > 100)) {
+    throw new Error("Invalid saved winning fee percentage. No records were changed.");
+  }
 }
 
 // Pre-slip batches never stored the received payment. Remove only that format.

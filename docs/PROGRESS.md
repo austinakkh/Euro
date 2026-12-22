@@ -427,3 +427,11 @@ Status: Completed
 - Prepared a standard Ubuntu GitHub Actions build/deploy workflow for free GitHub Pages hosting, with relative Vite asset paths. Publishing remains blocked until a GitHub account with write access to austinakkh/Euro is connected; the current AungKoKoHein identity received a 403 on push.
 
 - User confirmed all three team/league CSVs are public and approved publishing them for a live demo. Added narrow Git ignore exceptions for those files and automatic JSON generation before development/build. Kept other exports and generated JSON ignored; documented the static build and per-browser demo storage in docs/DEMO.md.
+## Live commission amounts and winning fee rules
+
+- Made Sale ပေးငွေ accept non-negative whole numbers only and rounded its default to the nearest whole amount. Calculated Amount retains cents; saved received payment uses the displayed whole-number value.
+
+- Confirmed Body/Goal commission as an immediate entry percentage reduction: 1,000 units × 100 at 2% displays 98,000 in Amount and default Payment. Live fields follow the selected market and account, and selected draft rows retain their saved commission display. Draft totals return after entry. Saving existing drafts excludes a pending unsaved entry's preview amount.
+- Capture the account's အကောက် rate on each new line as winningFeePercent without reducing entry payment. Saved rates survive later account changes; old slips without the snapshot remain readable and are not assigned a historical rate.
+- Added a separately tested payout calculation for an explicitly supplied result and profit: fee applies to winning profit only; ties return the supplied stake and losses return zero. The confirmed 20% and 100% wins at 5% fee yield 19% and 95% net profit. Automatic score/odds settlement is not connected: negative-line adjustments and Goal outcome examples remain unconfirmed.
+- Isolated settings, entry deduction, persistence, fee, tie/loss and legacy compatibility checks passed via node scripts/check-commissions.mjs. Lint and production build passed.

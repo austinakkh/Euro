@@ -6,14 +6,18 @@ import { formatSaleBalance } from "../../services/salesDraft";
 import { handleSaleEnter } from "../../utils/entryKeyboard";
 
 type NumberFieldProps = {
-  value?: string; label: string; readOnly?: boolean;
+  value?: string; label: string; readOnly?: boolean; integer?: boolean;
   onChange?: (value: string) => void; onEnter?: () => void; inputRef?: Ref<HTMLInputElement>;
 };
-function NumberField({ value = "0", label, readOnly = false, onChange, onEnter, inputRef }: NumberFieldProps) {
+function NumberField({ value = "0", label, readOnly = false, integer = false, onChange, onEnter, inputRef }: NumberFieldProps) {
   const [localValue, setLocalValue] = useState(value);
-  return <input type="text" inputMode="decimal" aria-label={label} ref={inputRef}
+  return <input type="text" inputMode={integer ? "numeric" : "decimal"} pattern={integer ? "[0-9]*" : undefined} aria-label={label} ref={inputRef}
     value={onChange || readOnly ? value : localValue}
-    onChange={event => onChange ? onChange(event.target.value) : setLocalValue(event.target.value)}
+    onChange={event => {
+      if (integer && !/^\d*$/.test(event.target.value)) return;
+      if (onChange) onChange(event.target.value);
+      else setLocalValue(event.target.value);
+    }}
     onKeyDown={event => { if (onEnter) handleSaleEnter(event, onEnter); }}
     onFocus={event => event.currentTarget.select()} readOnly={readOnly} tabIndex={readOnly ? -1 : undefined} className="sales-number" />;
 }
@@ -26,10 +30,10 @@ type SalesFormProps = {
   paymentRef: Ref<HTMLInputElement>; unitRef: Ref<HTMLInputElement>; oddsRef: Ref<HTMLInputElement>;
   odds: SaleOddsDraft; onOddsChange: (value: SaleOddsDraft) => void; onOddsEnter: () => void; onUnitsEnter: () => void; onAddItem: () => void;
   accounts: { id: string; name: string }[]; accountId: string; onAccountChange: (id: string) => void;
-  bodyCommission: string; goalCommission: string;
+  bodyCommission: string; goalCommission: string; commission: string;
 };
 export default function SalesForm(props: SalesFormProps) {
-  const { selection, matches, teamName, onSelectTeam, units, payment, totalUnits, totalPayment, onUnitsChange, onPaymentChange, paymentRef, unitRef, oddsRef, odds, onOddsChange, onOddsEnter, onUnitsEnter, onAddItem, accounts, accountId, onAccountChange, bodyCommission, goalCommission } = props;
+  const { selection, matches, teamName, onSelectTeam, units, payment, totalUnits, totalPayment, onUnitsChange, onPaymentChange, paymentRef, unitRef, oddsRef, odds, onOddsChange, onOddsEnter, onUnitsEnter, onAddItem, accounts, accountId, onAccountChange, bodyCommission, goalCommission, commission } = props;
   return <div className="sales-form-scroll"><div className="sales-form">
     <div className="sales-form-group sales-customer-group">
       <div className="sales-field"><label htmlFor="sales-customer">ထိုးသား/ဒိုင်</label><div className="sales-inline"><select id="sales-customer" value={accountId} onChange={event => onAccountChange(event.target.value)}>{accounts.map(account => <option key={account.id} value={account.id}>{account.name}</option>)}</select><button type="button" className="sales-more-button" disabled>...</button></div></div>
@@ -48,11 +52,11 @@ export default function SalesForm(props: SalesFormProps) {
     <div className="sales-form-group sales-total-group">
       <div className="sales-field"><span>ယူနစ်ပေါင်း:</span><NumberField label="Total units" value={String(totalUnits)} readOnly /></div>
       <div className="sales-field"><span>ပမာဏ</span><NumberField label="Amount" value={totalPayment} readOnly /></div>
-      <div className="sales-field"><span>ပေးငွေ</span><NumberField label="Payment" value={payment} onChange={onPaymentChange} inputRef={paymentRef} onEnter={onAddItem} /></div>
+      <div className="sales-field"><span>ပေးငွေ</span><NumberField label="Payment" integer value={payment} onChange={onPaymentChange} inputRef={paymentRef} onEnter={onAddItem} /></div>
     </div>
     <div className="sales-form-group sales-balance-group">
       <div className="sales-field"><span>ကျန်ငွေ</span><NumberField label="Balance" value={formatSaleBalance(totalPayment, payment)} readOnly /></div>
-      <div className="sales-field"><span>ကော်</span><NumberField label="Commission" value={selection?.kind === "Body" ? bodyCommission : goalCommission} readOnly /></div>
+      <div className="sales-field"><span>ကော်</span><NumberField label="Commission" value={commission} readOnly /></div>
       <div className="sales-body-goal"><span>Body :</span><NumberField label="Body" value={bodyCommission} readOnly /><span>Goal :</span><NumberField label="Goal" value={goalCommission} readOnly /></div>
     </div>
     <div className="sales-checkbox-group"><label><input type="checkbox" /><span>အဆင့်</span></label></div>

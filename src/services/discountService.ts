@@ -2,7 +2,7 @@
 export interface DiscountSettings {
   bodyCommission: string;
   goalCommission: string;
-  /** Separate account discount; sales calculation rules are not yet confirmed. */
+  /** အကောက်: percentage deducted from winning profit only, never entry payment. */
   discount: string;
 }
 

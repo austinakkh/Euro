@@ -26,6 +26,8 @@ export interface TemporarySaleItem {
   hdp: string;
   score: string;
   commission: number;
+  /** အကောက် percentage captured at entry; applies to winning profit only. */
+  winningFeePercent?: number;
 }
 
 export interface SavedSaleBatch {
