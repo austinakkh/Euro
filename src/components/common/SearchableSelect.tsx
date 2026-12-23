@@ -20,6 +20,7 @@ type Props = {
   inputId?: string;
   autoFocus?: boolean;
   portal?: boolean;
+  onEnterConfirm?: () => void;
 };
 
 export default function SearchableSelect({
@@ -32,6 +33,7 @@ export default function SearchableSelect({
   inputId,
   autoFocus = false,
   portal = false,
+  onEnterConfirm,
 }: Props) {
   const listId = useId();
 
@@ -211,12 +213,18 @@ export default function SearchableSelect({
               );
             }
 
-            if (event.key === "Enter" && open) {
+            if (event.key === "Enter" && (open || onEnterConfirm)) {
               event.preventDefault();
-
-              const option = filteredOptions[activeIndex];
-
-              if (option) selectOption(option);
+              if (event.repeat) return;
+              if (open) {
+                const option = filteredOptions[activeIndex];
+                if (option) {
+                  selectOption(option);
+                  onEnterConfirm?.();
+                }
+              } else if (selected) {
+                onEnterConfirm?.();
+              }
             }
 
             if (event.key === "Escape" && open) {

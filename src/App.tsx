@@ -19,6 +19,7 @@ const SalesPage = lazy(() => import("./pages/SalesPage"));
 const ResultsPage = lazy(() => import("./pages/ResultsPage"));
 const MatchPage = lazy(() => import("./pages/MatchPage"));
 const ReportsPage = lazy(() => import("./pages/ReportsPage"));
+const IdentitySetupPage = lazy(() => import("./pages/IdentitySetupPage"));
 
 const placeholderRoutes = [
   {
@@ -40,14 +41,6 @@ const placeholderRoutes = [
     title: "ကော်မရှင်",
   },
   {
-    path: "operators",
-    title: "စက်ကိုင်များ",
-  },
-  {
-    path: "computers",
-    title: "စက်များ",
-  },
-  {
     path: "messages",
     title: "စာတိုရန်",
   },
@@ -62,10 +55,6 @@ const placeholderRoutes = [
   {
     path: "settings",
     title: "General Settings",
-  },
-  {
-    path: "users",
-    title: "Users",
   },
   {
     path: "database",
@@ -140,6 +129,9 @@ export default function App() {
             <Route index element={<HomePage />} />
 
             <Route path="teams" element={<TeamPage />} />
+            <Route path="operators" element={<IdentitySetupPage key="operators" kind="operators" />} />
+            <Route path="users" element={<IdentitySetupPage key="operators" kind="operators" />} />
+            <Route path="computers" element={<IdentitySetupPage key="machines" kind="machines" />} />
             <Route path="reports/summary" element={<ReportsPage />} />
 
             <Route path="leagues" element={<LeaguePage />} />

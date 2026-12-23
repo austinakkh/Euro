@@ -258,7 +258,7 @@ function MatchWorkspace({ scheduleDate }: { scheduleDate: string }) {
                         onBlur={() => setEditingCell(null)}
                       />
                     ) : (
-                      match[field]
+                      formatMatchOdds(match[field])
                     )}
                   </td>
                 ))}
@@ -413,6 +413,7 @@ function MatchWorkspace({ scheduleDate }: { scheduleDate: string }) {
             role="alertdialog"
             aria-modal="true"
             aria-label="ဖျက်ရန် အတည်ပြုချက်"
+            data-tone="danger"
           >
             <header>ဖျက်ရန် အတည်ပြုချက်</header>
 

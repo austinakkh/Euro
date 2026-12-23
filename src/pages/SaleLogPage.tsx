@@ -6,6 +6,9 @@ import { getDiscountAccounts } from "../services/discountService";
 import { scheduleService } from "../services/scheduleService";
 import { salesService, type SlipRevision } from "../services/salesService";
 import type { SavedSaleBatch } from "../types/sales";
+import SessionBadge from "../components/SessionBadge";
+import IdentityFilters from "../components/IdentityFilters";
+import { matchesIdentity, type IdentityFilter } from "../types/identity";
 import "../styles/slips.css";
 import "../styles/sale-log.css";
 
@@ -37,7 +40,7 @@ function reason({ change, before, after }: SlipRevision) {
   return "စာရင်းတစ်ကြောင်း ဖျက်သည်";
 }
 
-function loadReport(filters?: { date: string; account: string }) {
+function loadReport(filters?: { date: string; account: string } & IdentityFilter) {
   try {
     const history = filters ? salesService.getHistory() : [];
     const dates = new Set(scheduleService.getAll().map(schedule => schedule.date));
@@ -48,7 +51,7 @@ function loadReport(filters?: { date: string; account: string }) {
         if (!names.has(accountId)) names.set(accountId, accountId);
       }
     }
-    const rows = filters ? history.filter(({ before, after }) =>
+    const rows = filters ? history.filter(row => matchesIdentity(row, filters)).filter(({ before, after }) =>
       (!filters.date || before.scheduleDate === filters.date) &&
       (!filters.account || before.items.some(item => item.accountId === filters.account) || after?.items.some(item => item.accountId === filters.account))) : null;
     return { rows, names, dates: [...dates].sort().reverse(), error: "" };
@@ -93,6 +96,7 @@ export default function SaleLogPage() {
   const [report, setReport] = useState(() => loadReport());
   const [date, setDate] = useState("");
   const [account, setAccount] = useState("");
+  const [identity, setIdentity] = useState<IdentityFilter>({});
   const [index, select] = useState(0);
   const { names, error, dates } = report;
   const rows = report.rows ?? [];
@@ -105,16 +109,16 @@ export default function SaleLogPage() {
   const changedId = selected && "itemId" in selected.change ? selected.change.itemId : undefined;
   const exit = () => navigate("/");
   return <main className="slips-page sale-log">
-    <header>Sale Log<button aria-label="Close Sale Log" onClick={exit}><X size={16} /></button></header>
+    <header>Sale Log<SessionBadge /><button aria-label="Close Sale Log" onClick={exit}><X size={16} /></button></header>
     <div className="slip-tools">
       <label>အပတ်စဉ်<select value={date} onChange={e => { setDate(e.target.value); clearResults(); }}>
         <option value="">— All —</option>{dates.map(d => <option key={d} value={d}>{dateLabel(d)}</option>)}
       </select></label>
-      {["စက်များ", "စက်ကိုင်များ"].map(name => <label key={name}>{name}<select disabled><option>— All —</option></select></label>)}
+      <IdentityFilters value={identity} onChange={value => { setIdentity(value); clearResults(); }} />
       <label>ထိုးသား/ဒိုင်များ<select value={account} onChange={e => { setAccount(e.target.value); clearResults(); }}>
         <option value="">— All —</option>{[...names].map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select></label>
-      <button onClick={() => { setReport(loadReport({ date, account })); select(0); }}><FileSearch size={20} />ကြည့်ရန်</button>
+      <button onClick={() => { setReport(loadReport({ date, account, ...identity })); select(0); }}><FileSearch size={20} />ကြည့်ရန်</button>
       <button onClick={exit}><X size={20} color="#a21e27" />ထွက်ရန်</button>
     </div>
     <section className="slip-panel">
@@ -126,7 +130,7 @@ export default function SaleLogPage() {
             <tr key={i} tabIndex={0} className={selected === row ? "active" : ""}
               onFocus={() => select(page * size + i)} onClick={() => select(page * size + i)}>
               <td>{dateLabel(row.before.scheduleDate)}</td><td>{timestamp.format(new Date(row.changedAt))}</td>
-              <td>{row.before.slipNumber}</td><td>—</td><td>—</td><td>{accounts(row.before, names)}</td><td>{reason(row)}</td>
+              <td>{row.before.slipNumber}</td><td>{row.operatorName ?? "—"}</td><td>{row.machineName ?? "—"}</td><td>{accounts(row.before, names)}</td><td>{reason(row)}</td>
             </tr>)}
             {report.rows !== null && !selected && <tr><td colSpan={7}>{error || "မှတ်တမ်း မရှိပါ။"}</td></tr>}
           </tbody>

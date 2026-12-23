@@ -27,6 +27,12 @@ function saveAll(matches: Match[]): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(matches));
 }
 
+function assertTeamsAvailable(matches: Match[], candidate: Omit<Match, "id">, excludeId?: number): void {
+  const conflict = matches.some(match => match.id !== excludeId && match.scheduleDate === candidate.scheduleDate &&
+    [match.homeTeamId, match.awayTeamId].some(id => id === candidate.homeTeamId || id === candidate.awayTeamId));
+  if (conflict) throw new Error("ရွေးချယ်ထားသော အသင်းသည် ဤအပတ်စဉ်ရှိ အခြားပွဲစဉ်တွင် ပါဝင်ပြီးဖြစ်ပါသည်။ ထပ်မံထည့်သွင်း၍ မရပါ။");
+}
+
 function create(data: Omit<Match, "id">): Match {
   if (!data.scheduleDate) {
     throw new Error("အပတ်စဉ် ရွေးချယ်ပါ။");
@@ -42,19 +48,7 @@ function create(data: Omit<Match, "id">): Match {
 
   const matches = getAll();
 
-  const duplicate = matches.some(
-    (match) =>
-      match.scheduleDate === data.scheduleDate &&
-      (match.matchDate ?? match.scheduleDate) ===
-        (data.matchDate ?? data.scheduleDate) &&
-      match.time === data.time &&
-      match.homeTeamId === data.homeTeamId &&
-      match.awayTeamId === data.awayTeamId,
-  );
-
-  if (duplicate) {
-    throw new Error("ဤပွဲစဉ် ရှိပြီးသားဖြစ်ပါသည်။");
-  }
+  assertTeamsAvailable(matches, data);
 
   const nextId =
     Math.max(
@@ -93,20 +87,7 @@ function update(updatedMatch: Match): Match {
     throw new Error("အသင်းနှစ်သင်း တူညီ၍မရပါ။");
   }
 
-  const duplicate = matches.some(
-    (match) =>
-      match.id !== updatedMatch.id &&
-      match.scheduleDate === updatedMatch.scheduleDate &&
-      (match.matchDate ?? match.scheduleDate) ===
-        (updatedMatch.matchDate ?? updatedMatch.scheduleDate) &&
-      match.time.padEnd(8, ":00") === updatedMatch.time.padEnd(8, ":00") &&
-      match.homeTeamId === updatedMatch.homeTeamId &&
-      match.awayTeamId === updatedMatch.awayTeamId,
-  );
-
-  if (duplicate) {
-    throw new Error("ဤပွဲစဉ် ရှိပြီးသားဖြစ်ပါသည်။");
-  }
+  assertTeamsAvailable(matches, updatedMatch, updatedMatch.id);
 
   saveAll(
     matches.map((match) =>

@@ -1,5 +1,8 @@
 import SlipEditor, { DeleteSlipConfirmation } from "../components/sales/SlipEditor";
 import SaveConfirmation from "../components/SaveConfirmation";
+import SessionBadge from "../components/SessionBadge";
+import IdentityFilters from "../components/IdentityFilters";
+import { matchesIdentity, type IdentityFilter } from "../types/identity";
 import type { SlipChange } from "../services/slips";
 import type { KeyboardEvent } from "react";
 
@@ -15,7 +18,7 @@ import { shouldDeleteRow } from "../utils/rowDelete";
 import "../styles/slips.css";
 
 import Pager, { size } from "../components/sales/SlipPager";
-const money = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const unitsFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 });
 const time = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit" });
 const dateLabel = (date: string) => date.split("-").reverse().join("/");
@@ -85,7 +88,7 @@ export default function SlipsPage() {
   });
   const navigate = useNavigate();
   return <section className="slips-page" style={{ gridTemplateRows: `25px auto minmax(90px, ${split}fr) 8px minmax(90px, ${100 - split}fr)` }}>
-    <header>Slips — {dateLabel(date)}<button aria-label="Close Slips" onClick={() => navigate("/")}><X size={16} /></button></header>
+    <header>Slips — {dateLabel(date)}<SessionBadge /><button aria-label="Close Slips" onClick={() => navigate("/")}><X size={16} /></button></header>
     <SlipList key={date} date={date} dates={dates} setDate={setDate} split={split} setSplit={setSplit} />
   </section>;
 }
@@ -105,6 +108,7 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
   });
   const name = (id: string) => names.get(id) ?? id;
   const [account, setAccount] = useState("");
+  const [identity, setIdentity] = useState<IdentityFilter>({});
   const [index, setIndex] = useState(0);
   const [activeItem, setActiveItem] = useState<string | null>(null);
   const [editor, setEditor] = useState<"master" | { itemId: string } | null>(null);
@@ -115,7 +119,7 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
   const [warning, setWarning] = useState("");
   const [detailPage, setDetailPage] = useState(0);
   const accounts = useMemo(() => [...new Set(data.slips.flatMap(s => s.accounts))], [data]);
-  const slips = useMemo(() => account ? data.slips.filter(s => s.accounts.includes(account)) : data.slips, [account, data]);
+  const slips = useMemo(() => data.slips.filter(s => (!account || s.accounts.includes(account)) && matchesIdentity(s, identity)), [account, data, identity]);
   const totals = useMemo(() => slipTotals(slips), [slips]);
   const selected = slips[index];
   const page = Math.floor(index / size);
@@ -131,7 +135,7 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
       setWarning("");
       const keepFilter = account && updated.some(s => s.accounts.includes(account));
       if (!keepFilter) setAccount("");
-      const visible = keepFilter ? updated.filter(s => s.accounts.includes(account)) : updated;
+      const visible = updated.filter(s => (!keepFilter || s.accounts.includes(account)) && matchesIdentity(s, identity));
       const current = visible.findIndex(s => s.id === selected?.id);
       if (current < 0) select(Math.max(0, Math.min(index, visible.length - 1)));
       else {
@@ -181,8 +185,7 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
       <label>အပတ်စဉ်<select value={date} onChange={e => setDate(e.target.value)}>
         {dates.map(d => <option key={d.date} value={d.date}>{dateLabel(d.date)}</option>)}
       </select></label>
-      <label>စက်များ<select defaultValue="all"><option value="all">အားလုံး</option></select></label>
-      <label>စက်ကိုင်များ<select defaultValue="all"><option value="all">အားလုံး</option></select></label>
+      <IdentityFilters value={identity} onChange={value => { setIdentity(value); select(0); }} />
       <label>ထိုးသား / ဒိုင်<select value={account} onChange={e => { setAccount(e.target.value); select(0); }}>
         <option value="">အားလုံး</option>
         {accounts.map(id => <option key={id} value={id}>{name(id)}</option>)}
@@ -208,7 +211,7 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
               onKeyDown={event => handleDelete(event, () => setPendingDelete({ slip }))}>
               <td>{dateLabel(date)}</td><td>{time.format(new Date(slip.savedAt))}</td>
               <td>{slip.accounts.map(name).join(", ")}</td><td><button aria-label={"Select slip " + slip.number}>{slip.number}</button></td>
-              <Amounts values={slip} /><td>{slip.items.length}</td><td>—</td><td>—</td><td><input type="checkbox" checked disabled aria-label={`Money User: slip ${slip.number}`} /></td>
+              <Amounts values={slip} /><td>{slip.items.length}</td><td>{slip.operatorName ?? "—"}</td><td>{slip.machineName ?? "—"}</td><td><input type="checkbox" checked disabled aria-label={`Money User: slip ${slip.number}`} /></td>
             </tr>)}
             {!selected && <tr><td colSpan={12}>{data.error || "စလစ် မရှိပါ။"}</td></tr>}
             <tr className="slip-summary-spacer" aria-hidden="true"><td colSpan={12} /></tr>

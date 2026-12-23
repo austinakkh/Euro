@@ -76,7 +76,7 @@ function editDetail(date: string, item: TemporarySaleItem, values: DetailValues)
   return {
     ...next, type: choice.type, teamId: choice.teamId, teamName: choice.name, direction: choice.direction,
     hdp: validateSaleOdds(values), odd: Number(values.odd),
-    winningFeePercent: fee === (item.winningFeePercent ?? 0) ? item.winningFeePercent : fee,
+    winningFeePercent: fee,
   };
 }
 

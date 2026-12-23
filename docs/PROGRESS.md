@@ -472,6 +472,8 @@ Status: Completed
 
 ## Slip editing dialogs
 
+- Slips summary ကျသင့်ငွေ, ပေးငွေ and ကျန်ငွေ now display whole numbers with comma separators, including their totals. Underlying cent values and calculations are unchanged.
+
 - Double-click a summary row to reassign the whole slip or a detail row to edit the selection and rates. Single click selects. Enter does not open either editor. Reset Goal is disabled pending its definition.
 - The existing Sale Log displays customer and detail change descriptions and supports both original and new account filters. Service tests, lint and build passed.
 - Restored Burmese Unicode reasons for saved Sale Log changes and arranged Edit Slip Detail in two columns of five fields.
@@ -480,6 +482,61 @@ Status: Completed
 
 ## Report PDF preview
 
+- Recalculate now captures each used account's currently configured winning fee and all three results reports consume that calculation snapshot. This fixes recalculation continuing to show -202,000 from an older 2% fee when the account is now configured for 5% with saved 3% commission: the result becomes -196,000. Original slips/history and their saved per-bet commission remain intact. Legacy calculation snapshots stay readable; unconfigured fees fall back to the slip's captured fee.
+
+- Confirmed the 2,000-unit × 100 example: 100% gambler win, 5% winning fee and 3% commission produces house result -196,000 across all three result reports. Added a regression distinguishing the -202,000 result produced by a saved 2% winning fee. Existing slips retain their captured fee; correcting one uses Edit Slip Detail's fee field.
+
+- Corrected အလျှော် စာရင်း's amount column to show signed house win/loss instead of the gambler's returned payout. A 50,000 bet fully lost by the gambler now shows 100% and 50,000 house winnings, rather than zero. Detail, slip and customer reports share per-line house settlement, including captured winning fees and commission, and their totals agree. This supersedes the earlier detail-report payout display.
+
+- Removed the positive plus sign from အလျှော် စာရင်း percentages: 100% and 20% display directly; negative percentages retain their minus sign in inline and printed reports.
+
+- Implemented ငွေစာရင်းရှင်းတမ်း grouped by customer over the selected schedules/slips. နိုင် sums positive individual house results; ရှုံး sums negative house results, including each saved line's commission under the confirmed rules. ရပေး sums original received slip payments. နိုင်/ရှုံး ပမာဏ = နိုင် + ရှုံး − ရပေး. Opposing wins/losses remain separate before netting.
+- Matched the customer statement print/PDF to the reference with six proportioned columns, pale purple headers/footer, neutral rows, original-payment and final-balance totals plus Report Footer on the final page. All statement amounts display whole numbers while calculations retain cents. Mixed-account payments and incomplete historical results remain unavailable rather than duplicated or inferred.
+- Verified separate wins/losses, cross-schedule grouping, commissions, cash allocation, filters and footer totals in service tests. Checked a synthetic 21-customer preview in headless Edge; lint and build passed.
+
+- နိုင်/ရှုံး ပမာဏ and ရ/ပေး now display rounded whole numbers with comma separators across inline reports, preview, PDF/print and their footer totals. Underlying cents, calculations and total aggregation retain their precision; other columns keep their existing formats. Unavailable values remain a dash and rounded zero has no minus sign.
+
+- Fixed Calculate enabling reports while untouched goal inputs still had undefined stored scores: confirming now persists the displayed zero goals for that schedule before recording readiness. Existing entered goals and other schedules remain intact. Also fixed Edit Slip Detail failing to save an explicitly confirmed zero winning fee on a legacy line.
+
+- Implemented the confirmed လက်ငင်းအလျှော်စာရင်း amounts: house win/loss after winning-fee and per-line commission, with ရ/ပေး equal to that amount minus the slip's actual received payment. A 100,000 full win at 5% winning fee shows -95,000 without commission; at 2% commission it shows -97,000. Received payments of 0 / 30,000 give balances -97,000 / -127,000. Totals consume these calculated rows.
+- Commission applies to each line on win, loss or tie using its saved rate and original gross stake. Received payment does not change the settlement stake. Mixed-account filtered slips retain an unavailable received-payment allocation. Missing scores or legacy fee/stake data retain unavailable results.
+- Confirmed full/partial/zero payments, commission on wins/losses/ties, mixed Body/Goal rates, account filtering and footer totals in isolated service tests. Existing commission tests, lint and build passed.
+
+- Renamed the second report's visible title to လက်ငင်းအလျှော်စာရင်း, removing the English prefix. Its print/PDF footer now follows the reference: a blue-gray totals row aligned beneath the three amount columns, then a centered Report Footer band on the final page. Totals sum existing filtered row amounts; unavailable values remain unavailable.
+
+- All four Reports now share an A4 paginated preview with wrapping side-by-side pages at reduced zoom (25–150%). Measure actual row heights after fonts load, repeat column headers and show the title on the first page. Totals/footer appear only on the last page. Each sheet displays its page number and the status displays total pages.
+- Print / Save PDF uses the same page ranges at full A4 size, independently of preview zoom. Daily Sales View now uses this common preview instead of the embedded PDF viewer; first-three-report View remains inline. The measurement copy is removed once pagination completes.
+- Verified 110-row detail and Daily Sales previews in headless Edge at 50% zoom: three sheets appear side by side. Detail with wrapped names uses four pages; Daily Sales uses three. The generated Daily Sales PDF has three A4 pages. Pagination tests, lint and build passed.
+
+- Revised zero-line odds display per the latest request: -70 remains accepted in inline entry, but canonical storage/display is 0(-70). Compact parenthesized input remains readable for compatibility.
+
+- Match inline odds now accept -70 and (-70), normalized to (-70) rather than 0(-70). Existing zero-line odds display compactly in Matches; New/Edit Match saves the compact form. Shared parsing supports both old and compact representations in sale entry and settlement, preserving the zero goal line.
+
+- New and Edit Match now reject a team already used by another fixture in the same schedule, regardless of Home/Away position, opponent, kickoff time or match date. Rejections preserve existing records and IDs. Different schedules can reuse teams; existing duplicate records are retained for manual correction.
+
+- Updated New Match entry per the revised request: initial focus is now the native time input's hour segment, with seconds retained through step=1. Enter on a valid time advances to Home Team, followed by Away Team and the existing four odds fields. Input Enter never saves.
+
+- New Match opens with Home Team focused for immediate keyboard entry instead of League.
+- Corrected initial focus timing: explicitly focus and select Home Team after showModal(), since React autofocus runs while the dialog is still closed.
+- Match odds Enter navigation follows Body line → Body adjustment → Goal line → Goal adjustment, selecting each next value. Enter in inputs never implicitly saves; Enter on the final odds field stays there. Explicit Save button activation remains available.
+- Extended the Match entry sequence: Enter confirms a highlighted Home Team and advances to Away Team, then confirms Away Team and advances to Body handicap. Already-selected teams advance on Enter too; empty/unmatched searches stay in place. Mouse selection keeps focus until Enter is pressed.
+
+- Matched the first report's print layout to the supplied reference: fixed eleven-column proportions, cyan/tan alternating rows, blue-gray headers, amount total and Report Footer. Print copies format unit/amount separators and two-decimal multipliers without changing saved or on-screen values. Incomplete amounts produce an unavailable total. Repeated print headers and unsplit rows support multiple pages.
+
+- Implemented confirmed Body and Goal Over/Under settlement in the first detail report. House percentages invert gambler results; the amount is the customer's returned stake plus/minus the result, with the saved winning fee deducted only from winning profit. At 1+20 and 1–0, a 10,000 upper bet shows -20% and 11,900 after a 5% fee; lower shows +20% and 8,000. At 0–0 lower shows -100%; at 2–0 upper shows -100%. At 1(0), 2–1 returns the original payment to either side.
+- Negative adjustments reverse the exact-line result and Goal uses total goals under the same confirmed rules. The အဆ column does not affect this calculation. Existing per-entry commission deductions remain applied once. Missing goals or a missing captured fee on a winning legacy entry leave unavailable amounts as a dash. Other report settlement summary columns remain unavailable.
+- Verified settlement cases, report integration/filtering, existing commission tests, lint and production build.
+
+- Refreshed application modal surfaces with consistent spacing, borders, shadows and focus states. Shared messages use icons and Burmese headings: blue confirmation, amber warning, red destructive actions and green success. Slip deletion reuses the shared dialog. Repeat-calculation warnings are now Burmese.
+
+- Translated the initial Calculate confirmation message into Burmese.
+
+- Calculate warns when the selected schedule was calculated before, including after goal edits. Yes recalculates using current saved goals; No/Escape cancels.
+
+- Results Calculate now asks for Yes/No confirmation. Yes records the current saved goals for report access; No or Escape cancels. Goal entries still save on blur or Enter.
+
+- Updated the pending results message for the three inline sales reports to “အတွက် ဂိုးရလဒ်များ မတွက်ရသေးပါ”, retaining the schedule date.
+
 - The summary workspace keeps the area below its controls blank. View opens a separate PDF dialog. The existing print preview uses the same filtered saved sales. Unavailable settlement amounts show a dash.
 - Verified generation and modal dismissal for all four empty reports in headless Edge, plus lint and build.
 - Results > Calculate now enables the first three summary reports for the selected schedule. View and print check every requested schedule. Daily Sales is independent. Settlement figures remain unavailable.
@@ -487,3 +544,13 @@ Status: Completed
 - View now displays a paginated, resizable bottom table for the three results reports after Calculate. Daily Sales retains the standalone PDF dialog. Changing filters clears the table.
 
 - Matched the Daily Sales PDF to the seven-column portrait reference with customer totals, payments and a red balance. Checked a 27-row sample layout in Edge and tested account, date and mixed-slip totals.
+
+## Local operator accounts and machines
+
+- Implemented စက်ကိုင်များ and စက်များ lists with search, pagination, selection and New/Edit/Delete dialogs matching the references. User Name and Password accept a single character or digit; repeated passwords must match. Editing can retain the existing password without revealing it.
+- Added first-run account/machine setup, login, remembered machine selection and Logout / Switch account from main and standalone screens. Operators and machines have independent stable IDs: any active operator can use any active machine. No predefined accounts or passwords are installed.
+- Passwords are stored as salted PBKDF2 verifiers, not plaintext; tab sessions contain only identity IDs and a credential version. Password changes invalidate older sessions. Current operator/machine deletion is blocked; other deletions deactivate identities so historical IDs remain usable.
+- Saving a sale stamps the logged-in operator and selected machine. Editing/deleting logs the acting operator/machine separately while preserving the original creator on the slip. Old unassigned records remain unassigned. Account switches discard unsaved drafts only after logout confirmation.
+- Slips and Sale Log display and filter operators/machines. All four Reports support the same filters; printed report subtitles include selected identity scope and the second report shows saved machine names. Receipts include saved Host and Operator names.
+- Server/API work and actual shared-PC synchronization are deferred at the user's request. This phase runs against browser-local storage through isolated identity services.
+- Verified one-character credentials, CRUD, all nine combinations of three operators and three machines, saved attribution, audit actors, identity filters, historical names and revoked sessions with scripts/check-identities.mjs. Existing report, commission and receipt checks passed. Checked machine list, operator dialog and login screen in isolated headless Edge profiles. Lint and build passed.

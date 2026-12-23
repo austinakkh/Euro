@@ -1,0 +1,26 @@
+/* Shared finish with enough specificity for lazy route styles. */
+dialog:is(.customer-dialog, .discount-dialog, .match-dialog, .team-dialog, .schedule-dialog, .slip-editor, .report-preview, .sales-goal-warning, .sales-favorite-dialog) { border: 1px solid #c6d4df; border-radius: 10px; box-shadow: 0 18px 48px #142d4133; color: #243447; }
+dialog:is(.customer-dialog, .discount-dialog, .match-dialog, .team-dialog, .schedule-dialog, .slip-editor, .report-preview, .sales-goal-warning)::backdrop { background: rgb(20 35 50 / 42%); }
+dialog :is(.customer-title, .discount-title, .match-dialog-title, .team-dialog-header, .schedule-dialog-header, .report-preview-title), dialog.slip-editor > header { background: #edf5fc; color: #17516f; border-bottom: 1px solid #d9e5ef; padding: 14px 18px; }
+dialog :is(.team-dialog-actions, .schedule-dialog-actions, .match-dialog-actions), dialog.slip-editor footer { background: #f7f9fc; border-top: 1px solid #e0e8ef; padding: 14px 18px; gap: 10px; }
+dialog button { cursor: pointer; }
+dialog button:disabled { cursor: default; }
+dialog :focus-visible { outline: 2px solid #1769aa; outline-offset: 3px; }
+dialog.sales-goal-warning { border-top: 4px solid #945500; padding: 24px; background: #fffdf8; }
+dialog.sales-goal-warning h2 { color: #945500; padding-bottom: 14px; border-bottom: 1px solid #efdfbf; }
+dialog.sales-goal-warning .sales-goal-warning-actions { padding-top: 16px; border-top: 1px solid #efdfbf; }
+dialog.sales-goal-warning button { border-radius: 6px; min-height: 38px; background: #fff; border-color: #c5cdd5; }
+dialog.sales-goal-warning button:last-child { background: #945500; border-color: #945500; color: #fff; }
+dialog.sales-favorite-dialog { background: #fff; border-left: 4px solid #1769aa; padding: 12px; }
+.match-success-box.match-success-box { width: 380px; border: 1px solid #cbd7e0; border-top: 4px solid #187349; border-radius: 10px; box-shadow: 0 18px 48px #142d4133; }
+.match-success-box[data-tone="danger"] { border-top-color: #bd3030; }
+.match-success-box.match-success-box header { padding: 16px 20px; background: #eaf7f0; color: #187349; }
+.match-success-box.match-success-box[data-tone="danger"] header { background: #fff0ef; color: #bd3030; }
+.match-success-box.match-success-box .match-success-content { padding: 24px 20px; line-height: 1.9; }
+.match-success-content svg { flex-shrink: 0; }
+.match-success-box.match-success-box footer { padding: 14px 20px; background: #f8fafc; border-top: 1px solid #e5ebf0; }
+.match-success-box.match-success-box button { height: 38px; border-radius: 6px; background: #187349; border-color: #187349; }
+.match-success-box.match-success-box[data-tone="danger"] button { background: #bd3030; border-color: #bd3030; }
+.match-success-box.match-success-box button.match-delete-cancel { background: #fff; border-color: #c3cfd9; color: #35475a; }
+dialog.team-dialog[data-tone="danger"] { border-top: 4px solid #bd3030; }
+dialog.team-dialog[data-tone="danger"] .team-dialog-header { background: #fff0ef; color: #bd3030; }

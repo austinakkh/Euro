@@ -1,5 +1,6 @@
 ﻿import ResizableTableHeader from "../components/common/ResizableTableHeader";
 import { useResizableColumns } from "../hooks/useResizableColumns";
+import ConfirmDialog from "../components/ConfirmDialog";
 import { useEffect, useRef, useState } from "react";
 import type { Ref } from "react";
 import { useNavigate } from "react-router-dom";
@@ -7,7 +8,7 @@ import { Printer, RefreshCw, LogOut, LockKeyhole, Calculator } from "lucide-reac
 import { useSchedule } from "../context/ScheduleContext";
 import { useScheduleMatches } from "../hooks/useScheduleMatches";
 import { matchService } from "../services/matchService";
-import { enableResultReports } from "../services/resultReports";
+import { enableResultReports, hasCalculatedResults } from "../services/resultReports";
 import "../styles/results.css";
 
 export default function ResultsPage() {
@@ -25,6 +26,7 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
   const [error, setError] = useState("");
   const [scoreError, setScoreError] = useState("");
   const [scoreStatus, setScoreStatus] = useState("");
+  const [confirmCalculation, setConfirmCalculation] = useState(false);
   const homeInputs = useRef(new Map<number, HTMLInputElement>());
   const awayInputs = useRef(new Map<number, HTMLInputElement>());
   const pendingFocus = useRef<number | null>(null);
@@ -58,8 +60,10 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
     setScoreError(""); setScoreStatus("ဂိုးရလဒ် သိမ်းဆည်းပြီးပါပြီ။");
   }
   function prepareReports() {
+    setConfirmCalculation(false);
     try {
       enableResultReports(scheduleDate);
+      refreshMatches();
       setScoreError("");
       setScoreStatus("ဤအပတ်စဉ်အတွက် စာရင်းများ ကြည့်ရှုနိုင်ပါပြီ။");
     } catch {
@@ -103,7 +107,7 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
           <div className="results-action-buttons">
             <button type="button" onClick={() => window.print()}><Printer size={21} />ပရင့်ထုတ်ရန်</button>
             <button type="button" disabled><LockKeyhole size={21} />ဂိုးရလဒ်ပေါင်း</button>
-            <button type="button" disabled={!scheduleDate} onClick={prepareReports}><Calculator size={21} />တွက်ရန်</button>
+            <button type="button" disabled={!scheduleDate} onClick={() => setConfirmCalculation(true)}><Calculator size={21} />တွက်ရန်</button>
             <button type="button" onClick={() => navigate("/")}><LogOut size={21} />ထွက်ရန်</button>
           </div>
         </footer>
@@ -116,6 +120,14 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
         {error && <p role="alert">{error}</p>}
         {sourceUrl ? <><a href={sourceUrl} target="_blank" rel="noreferrer">Open results website in browser</a><iframe key={sourceUrl} title="Results website" src={sourceUrl} sandbox="allow-scripts allow-forms" referrerPolicy="no-referrer" /></> : <p className="results-source-empty">Enter a results website address to view it here. Some websites require opening in a browser.</p>}
       </div>
+      {confirmCalculation && <ConfirmDialog
+        tone={hasCalculatedResults(scheduleDate) ? "warning" : "confirmation"}
+        message={hasCalculatedResults(scheduleDate)
+          ? "ဤအပတ်စဉ်ကို တွက်ချက်ပြီးပါပြီ။ လက်ရှိဂိုးရလဒ်များဖြင့် ထပ်မံတွက်ချက်လိုပါသလား။"
+          : "ထည့်သွင်းထားသော ဂိုးရလဒ်များဖြင့် တွက်ချက်ရန် သေချာပါသလား။"}
+        onConfirm={prepareReports}
+        onCancel={() => setConfirmCalculation(false)}
+      />}
     </section>
   );
 }

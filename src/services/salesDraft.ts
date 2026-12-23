@@ -1,5 +1,5 @@
 ﻿import type { SaleOddsDraft, SaleSelection, TemporarySaleItem } from "../types/sales";
-import { formatMatchOdds } from "../utils/matchOdds";
+import { formatMatchOdds, parseMatchOdds } from "../utils/matchOdds";
 
 export function formatSaleBalance(amount: string, payment: string): string {
   const paid = payment.trim() || "0";
@@ -10,9 +10,8 @@ export function formatSaleBalance(amount: string, payment: string): string {
 }
 
 export function getSaleOdds(selection: SaleSelection): SaleOddsDraft {
-  const formatted = formatMatchOdds(selection.kind === "Body" ? selection.match.hdp : selection.match.overUnder);
-  const parts = formatted.match(/^(\d+)\((-?\d+)\)$/)!;
-  return { line: parts[1], adjustment: parts[2], odd: "1" };
+  const { line, adjustment } = parseMatchOdds(selection.kind === "Body" ? selection.match.hdp : selection.match.overUnder);
+  return { line: String(line), adjustment: String(adjustment), odd: "1" };
 }
 
 export function validateSaleOdds(odds: SaleOddsDraft) {

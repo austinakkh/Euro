@@ -1,5 +1,6 @@
 
 import { Goal } from "lucide-react";
+import SessionBadge from "./SessionBadge";
 
 export default function TitleBar() {
   return (
@@ -15,6 +16,7 @@ export default function TitleBar() {
       <span className="app-title">
         Soccer Management [CLIENT]
       </span>
+      <SessionBadge />
     </header>
   );
 }

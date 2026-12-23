@@ -6,11 +6,18 @@ import { scheduleService } from "../services/scheduleService";
 import { getDiscountAccounts } from "../services/discountService";
 import { dateLabel, reportRows } from "../services/reportRows";
 import { dailySales } from "../services/dailySales";
+import { detailReportPrint } from "../services/detailReportPrint";
+import { reportWithTotals, winLoseReportPrint } from "../services/winLoseReportPrint";
 import { firstPendingSchedule } from "../services/resultReports";
 import ResizableTableHeader from "../components/common/ResizableTableHeader";
 import Pager, { size } from "../components/sales/SlipPager";
 import { useResizableColumns } from "../hooks/useResizableColumns";
-import { reportPdf, type ReportDocument } from "../services/reportPdf";
+import type { ReportDocument } from "../services/reportPdf";
+import ReportPages from "../components/reports/ReportPages";
+import { formatReportCell } from "../utils/reportAmounts";
+import IdentityFilters from "../components/IdentityFilters";
+import type { IdentityFilter } from "../types/identity";
+import { identityService } from "../services/identityService";
 import "../styles/reports.css";
 
 const reports = [
@@ -35,7 +42,7 @@ function ReportTable({ index, report }: { index: number; report: ReportDocument 
         <colgroup>{columnWidths.map((width, i) => <col key={i} style={{ width }} />)}</colgroup>
         <ResizableTableHeader columns={columns.map(label => ({ label }))} resize={header} />
         <tbody>{rows.slice(page * size, (page + 1) * size).map((row, i) =>
-          <tr key={i}>{row.map((value, j) => <td key={j}>{value}</td>)}</tr>)}
+          <tr key={i}>{row.map((value, j) => <td key={j}>{formatReportCell(columns[j], value)}</td>)}</tr>)}
           {!rows.length && <tr><td colSpan={columns.length}>စာရင်းမရှိပါ။</td></tr>}
         </tbody>
       </table>
@@ -47,34 +54,10 @@ function ReportTable({ index, report }: { index: number; report: ReportDocument 
   </>;
 }
 
-function PdfView({ report }: { report: ReportDocument }) {
-  const [url, setUrl] = useState("");
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    const controller = new AbortController();
-    let src = "";
-    reportPdf(report, controller.signal).then(blob => {
-      if (controller.signal.aborted) return;
-      src = URL.createObjectURL(blob);
-      setUrl(src);
-    }).catch(() => {
-      if (!controller.signal.aborted) setFailed(true);
-    });
-    return () => {
-      controller.abort();
-      if (src) URL.revokeObjectURL(src);
-    };
-  }, [report]);
-  if (failed) return <p className="report-error" role="alert">Unable to generate PDF.</p>;
-  if (!url) return <p role="status">Preparing PDF...</p>;
-  return <object className="report-pdf" type="application/pdf" data={url + "#view=FitH"} aria-label={report.title}>
-    <a href={url} download="report.pdf">Download PDF</a>
-  </object>;
-}
-
-function ReportPreview({ report, print, onClose }: { report: ReportDocument; print: boolean; onClose: () => void }) {
+function ReportPreview({ report, onClose }: { report: ReportDocument; print: boolean; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState(100);
+  const [pageCount, setPageCount] = useState(0);
   useEffect(() => {
     const dialog = dialogRef.current;
     dialog?.showModal();
@@ -82,29 +65,20 @@ function ReportPreview({ report, print, onClose }: { report: ReportDocument; pri
   }, []);
   return <dialog ref={dialogRef} className="report-preview" aria-labelledby="report-preview-title" onCancel={event => { event.preventDefault(); onClose(); }}>
     <header className="report-preview-title"><span id="report-preview-title">{report.title}</span><button type="button" aria-label="Close preview" onClick={onClose}><X size={16} /></button></header>
-    {!print ? <PdfView report={report} /> : <>
+    
     <div className="report-preview-toolbar">
-      <button type="button" onClick={() => window.print()}><Printer size={17} /> Print</button>
+      <button type="button" disabled={!pageCount} onClick={() => window.print()}><Printer size={17} /> Print / Save PDF</button>
       <span className="report-toolbar-separator" />
-      <button type="button" aria-label="Zoom out" disabled={zoom <= 50} onClick={() => setZoom(value => value - 25)}><ZoomOut size={17} /></button>
-      <select aria-label="Preview zoom" value={zoom} onChange={event => setZoom(Number(event.target.value))}>{[50, 75, 100, 125, 150].map(value => <option key={value} value={value}>{value}%</option>)}</select>
+      <button type="button" aria-label="Zoom out" disabled={zoom <= 25} onClick={() => setZoom(value => value - 25)}><ZoomOut size={17} /></button>
+      <select aria-label="Preview zoom" value={zoom} onChange={event => setZoom(Number(event.target.value))}>{[25, 50, 75, 100, 125, 150].map(value => <option key={value} value={value}>{value}%</option>)}</select>
       <button type="button" aria-label="Zoom in" disabled={zoom >= 150} onClick={() => setZoom(value => value + 25)}><ZoomIn size={17} /></button>
       <button type="button" onClick={onClose}><X size={17} /> Close</button>
     </div>
-    <div className="report-preview-canvas"><article className={report.summary ? "report-paper daily-paper" : "report-paper"} style={{ zoom: zoom / 100 }}>
-      <h1>{report.title}</h1><p>{report.subtitle}</p>
-      <table className="report-table report-paper-table">
-        <thead><tr>{report.columns.map(column => <th key={column}>{column}</th>)}</tr></thead>
-        <tbody>{report.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody>
-        {report.summary && <tbody>
-          <tr>{report.summary.totals.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
-          <tr><td colSpan={6}>ပေးငွေ</td><td>{report.summary.paid}</td></tr>
-          <tr><td colSpan={6}>ကျန်ငွေ</td><td className="daily-balance">{report.summary.balance}</td></tr>
-        </tbody>}
-      </table>{!report.summary && <footer>{report.rows.length} records</footer>}
-    </article></div>
-    <div className="report-preview-status"><span>{report.rows.length} records</span><span>{zoom}%</span></div>
-    </>}
+    <div className="report-preview-canvas">
+      <ReportPages report={report} zoom={zoom} onPageCount={setPageCount} />
+    </div>
+    <div className="report-preview-status"><span>{report.rows.length} records / {pageCount} pages</span><span>{zoom}%</span></div>
+
   </dialog>;
 }
 
@@ -120,6 +94,7 @@ export default function ReportsPage() {
   const to = selectedTo || defaultSchedule;
   const [names] = useState(() => new Map(getDiscountAccounts().map(a => [a.id, a.name])));
   const [account, setAccount] = useState("");
+  const [identity, setIdentity] = useState<IdentityFilter>({});
   const [first, setFirst] = useState("");
   const [last, setLast] = useState("");
   const bySlip = index === 1;
@@ -139,20 +114,25 @@ export default function ReportsPage() {
       const dates = schedules.map(s => s.date).filter(d => d >= from && d <= to).sort();
       if (index !== 3) {
         const pending = firstPendingSchedule(dates);
-        if (pending) return setError(`${dateLabel(pending)} အတွက် ဂိုးရလဒ်များတွင် “တွက်ရန်” ကို အရင်နှိပ်ပါ။`);
+        if (pending) return setError(`${dateLabel(pending)} အတွက် ဂိုးရလဒ်များ မတွက်ရသေးပါ`);
       }
       const { title, label, columns } = reports[index];
+      const scope = [
+        identity.operatorId ? `စက်ကိုင်: ${identityService.operators(true).find(item => item.id === identity.operatorId)?.name ?? "—"}` : "",
+        identity.machineId ? `စက်: ${identityService.machines(true).find(item => item.id === identity.machineId)?.name ?? "—"}` : "",
+      ].filter(Boolean).join(" / ");
       setError("");
       if (index === 3) {
-        const subtitle = `Term:    ${dateLabel(from)} ~ ${dateLabel(to)}`;
-        setResult({ report: { title: label, subtitle, columns, ...dailySales(dates, names, account) }, print });
+        const subtitle = `Term:    ${dateLabel(from)} ~ ${dateLabel(to)}` + (scope ? ` / ${scope}` : "");
+        setResult({ report: { title: label, subtitle, columns, ...dailySales(dates, names, account, identity) }, print });
         return;
       }
-      const rows = reportRows(index, dates, names, account, min, max);
-      const subtitle = [dateLabel(from), dateLabel(to), names.get(account) ?? "All"].join("   /   ");
-      const report = { title: title + "   " + label, subtitle, columns, rows };
+      const rows = reportRows(index, dates, names, account, min, max, identity);
+      const subtitle = [dateLabel(from), dateLabel(to), names.get(account) ?? "All", scope].filter(Boolean).join("   /   ");
+      const report = { title: index === 1 || index === 2 ? label : title + "   " + label, subtitle, columns, rows };
       if (!print && index !== 3) setTable(report);
-      else setResult({ report, print });
+      else setResult({ report: index === 0 ? detailReportPrint(columns, rows, subtitle)
+        : index === 1 ? winLoseReportPrint(report) : index === 2 ? reportWithTotals(report, [4, 5]) : report, print });
     } catch {
       setError("Unable to load saved sales.");
     }
@@ -177,6 +157,7 @@ export default function ReportsPage() {
           <label className="report-filter"><span>စလစ် (အထိ)</span><input type="number" min="1" placeholder="All" value={last} onChange={e => setLast(e.target.value)} /></label>
         </div>}
       </div>
+      <div className="report-identity-filters"><IdentityFilters value={identity} onChange={setIdentity} /></div>
       <div className="report-actions">
         <button type="button" onClick={() => show(false)}><ClipboardList /><span>ကြည့်ရန်</span></button>
         <button type="button" onClick={() => show(true)}><FileSearch /><span>ပရင့်</span></button>

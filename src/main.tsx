@@ -4,9 +4,11 @@ import { createRoot } from "react-dom/client";
 
 import { salesService } from "./services/salesService";
 import App from "./App";
+import IdentityGate from "./components/IdentityGate";
 
 import "./styles/global.css";
 import "./styles/layout.css";
+import "./styles/modals.css";
 
 try {
   salesService.clearLegacySales();
@@ -16,6 +18,6 @@ try {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <IdentityGate><App /></IdentityGate>
   </StrictMode>,
 );

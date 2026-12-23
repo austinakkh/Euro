@@ -1,8 +1,16 @@
 import { changeSlip, type SlipChange } from "./slips";
 import type { SaleBalance, SavedSaleBatch, TemporarySaleItem } from "../types/sales";
 import { matchService } from "./matchService";
+import { identityService } from "./identityService";
+import type { RecordIdentity } from "../types/identity";
 
 const STORAGE_PREFIX = "euro_mock_saved_sales:";
+
+function validateIdentity(value: RecordIdentity) {
+  for (const field of ["operatorId", "operatorName", "machineId", "machineName"] as const) {
+    if (value[field] !== undefined && typeof value[field] !== "string") throw new Error("Invalid saved record identity.");
+  }
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === "object" && !Array.isArray(value);
@@ -55,7 +63,7 @@ function highestDeletedNumber(date: string) {
   return number;
 }
 
-interface Revision {
+interface Revision extends RecordIdentity {
   before: SavedSaleBatch;
   changedAt: string;
   change: SlipChange;
@@ -87,6 +95,8 @@ function readSchedule(scheduleDate: string): { batches: SavedSaleBatch[]; histor
   const batches = (data as SavedSaleBatch[]).map((batch, index) => ({
     ...batch, slipNumber: batch.slipNumber ?? index + 1,
   }));
+  batches.forEach(validateIdentity);
+  (history as Revision[]).forEach(validateIdentity);
   return { batches, history };
 }
 
@@ -135,6 +145,7 @@ function getBalances(batches: SavedSaleBatch[]): Map<number, SaleBalance> {
 }
 
 function save(scheduleDate: string, items: TemporarySaleItem[], payment: string): Map<number, SaleBalance> {
+  const actor = identityService.getActor();
   if (!scheduleDate || items.length === 0) throw new Error("သိမ်းဆည်းရန် အရောင်းစာရင်း မရှိပါ။");
   const paidCents = Math.round(Number(payment) * 100);
   if (!/^\d+(\.\d{1,2})?$/.test(payment.trim()) || !Number.isSafeInteger(paidCents)) {
@@ -159,7 +170,7 @@ function save(scheduleDate: string, items: TemporarySaleItem[], payment: string)
   const highest = existing.reduce((max, batch) => Math.max(max, batch.slipNumber ?? 0), highestDeletedNumber(scheduleDate));
   const slipNumber = highest + 1;
   if (!Number.isSafeInteger(slipNumber)) throw new Error("Slip number limit reached.");
-  const batches = [...existing, { slipNumber, id: crypto.randomUUID(), scheduleDate, savedAt: new Date().toISOString(), paidCents, items: fresh }];
+  const batches = [...existing, { slipNumber, id: crypto.randomUUID(), scheduleDate, savedAt: new Date().toISOString(), paidCents, items: fresh, ...actor }];
   const balances = getBalances(batches);
   // One storage write commits the batch; UI clears drafts only after it succeeds.
   writeSchedule(scheduleDate, batches, history);
@@ -167,6 +178,7 @@ function save(scheduleDate: string, items: TemporarySaleItem[], payment: string)
 }
 
 function revise(date: string, slipId: string, change: SlipChange) {
+  const actor = identityService.getActor();
   const { batches, history } = readSchedule(date);
   const index = batches.findIndex(batch => batch.id === slipId);
   if (index < 0) throw new Error("စလစ် ရှာမတွေ့ပါ။");
@@ -184,7 +196,7 @@ function revise(date: string, slipId: string, change: SlipChange) {
     batches.splice(index, 1);
   }
   getBalances(batches);
-  history.push({ before, change, changedAt: new Date().toISOString() });
+  history.push({ before, change, changedAt: new Date().toISOString(), ...actor });
   writeSchedule(date, batches, history);
   return batches;
 }

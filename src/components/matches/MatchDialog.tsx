@@ -9,6 +9,7 @@ import { teamAndLeagueService } from "../../services/teamAndLeagueService";
 import { matchService } from "../../services/matchService";
 import { scheduleService } from "../../services/scheduleService";
 import type { Match } from "../../types/match";
+import { formatMatchOdds, parseMatchOdds } from "../../utils/matchOdds";
 
 import "../../styles/match-dialog.css";
 
@@ -27,6 +28,12 @@ export default function MatchDialog({
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const isEdit = editingMatch !== undefined;
+
+  function focusEntry(label: string) {
+    const input = dialogRef.current?.querySelector<HTMLInputElement>(`input[aria-label="${label}"]`);
+    input?.focus();
+    input?.select();
+  }
 
   const [teams] = useState(() => teamService.getAll());
   const [leagues] = useState(() => leagueService.getAll());
@@ -66,17 +73,17 @@ export default function MatchDialog({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
-  const initialHdp = editingMatch?.hdp.match(/^(\d+)\(([+-]?\d+)\)$/);
+  const initialHdp = editingMatch ? parseMatchOdds(editingMatch.hdp) : undefined;
 
-  const initialOu = editingMatch?.overUnder.match(/^(\d+)\(([+-]?\d+)\)$/);
+  const initialOu = editingMatch ? parseMatchOdds(editingMatch.overUnder) : undefined;
 
-  const [hdpFirst, setHdpFirst] = useState(initialHdp?.[1] ?? "0");
+  const [hdpFirst, setHdpFirst] = useState(String(initialHdp?.line ?? 0));
 
-  const [hdpSecond, setHdpSecond] = useState(initialHdp?.[2] ?? "0");
+  const [hdpSecond, setHdpSecond] = useState(String(initialHdp?.adjustment ?? 0));
 
-  const [ouFirst, setOuFirst] = useState(initialOu?.[1] ?? "0");
+  const [ouFirst, setOuFirst] = useState(String(initialOu?.line ?? 0));
 
-  const [ouSecond, setOuSecond] = useState(initialOu?.[2] ?? "0");
+  const [ouSecond, setOuSecond] = useState(String(initialOu?.adjustment ?? 0));
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -84,7 +91,11 @@ export default function MatchDialog({
     if (dialog && !dialog.open) {
       dialog.showModal();
     }
-  }, []);
+    if (dialog && !isEdit) {
+      // A newly opened native time input starts at its hour segment.
+      dialog.querySelector<HTMLInputElement>('input[aria-label="Match time"]')?.focus();
+    }
+  }, [isEdit]);
 
   const leagueOptions = useMemo(
     () => [
@@ -187,8 +198,8 @@ export default function MatchDialog({
         homeTeamId: Number(homeTeamId),
         awayTeamId: Number(awayTeamId),
         homeFavorite,
-        hdp: `${Number(hdpFirst)}(${Number(hdpSecond)})`,
-        overUnder: `${Number(ouFirst)}(${Number(ouSecond)})`,
+        hdp: formatMatchOdds(`${hdpFirst}(${hdpSecond})`),
+        overUnder: formatMatchOdds(`${ouFirst}(${ouSecond})`),
         end: editingMatch?.end ?? false,
         close: closed,
       };
@@ -246,6 +257,23 @@ export default function MatchDialog({
 
       <form
         noValidate
+        onKeyDown={event => {
+          if (event.key !== "Enter" || event.defaultPrevented || event.nativeEvent.isComposing) return;
+          // Buttons retain explicit keyboard activation; inputs never implicitly save.
+          if (!(event.target instanceof HTMLInputElement)) return;
+          event.preventDefault();
+          if (event.repeat) return;
+          if (event.target.type === "time") {
+            if (event.target.validity.valid && event.target.value) focusEntry("Home Team");
+            return;
+          }
+          const inputs = Array.from(event.currentTarget.querySelectorAll<HTMLInputElement>("input[data-match-odds]"));
+          const index = inputs.indexOf(event.target);
+          if (index >= 0) {
+            inputs[index + 1]?.focus();
+            inputs[index + 1]?.select();
+          }
+        }}
         onSubmit={(event) => {
           event.preventDefault();
 
@@ -289,6 +317,7 @@ export default function MatchDialog({
 
               <input
                 type="time"
+                autoFocus={!isEdit}
                 step={1}
                 aria-label="Match time"
                 value={time}
@@ -304,6 +333,7 @@ export default function MatchDialog({
 
               <SearchableSelect
                 ariaLabel="Home Team"
+                onEnterConfirm={() => focusEntry("Away Team")}
                 options={teamOptions.filter(
                   (option) => option.value !== awayTeamId,
                 )}
@@ -319,6 +349,7 @@ export default function MatchDialog({
 
               <SearchableSelect
                 ariaLabel="Away Team"
+                onEnterConfirm={() => focusEntry("Body handicap")}
                 options={teamOptions.filter(
                   (option) => option.value !== homeTeamId,
                 )}
@@ -337,6 +368,8 @@ export default function MatchDialog({
               <input
                 type="number"
                 value={hdpFirst}
+                data-match-odds
+                aria-label="Body handicap"
                 onFocus={(event) => event.currentTarget.select()}
                 onClick={(event) => event.currentTarget.select()}
                 onChange={(e) => setHdpFirst(e.target.value)}
@@ -345,6 +378,8 @@ export default function MatchDialog({
               <input
                 type="number"
                 value={hdpSecond}
+                data-match-odds
+                aria-label="Body adjustment"
                 onFocus={(event) => event.currentTarget.select()}
                 onClick={(event) => event.currentTarget.select()}
                 onChange={(e) => setHdpSecond(e.target.value)}
@@ -357,6 +392,8 @@ export default function MatchDialog({
               <input
                 type="number"
                 value={ouFirst}
+                data-match-odds
+                aria-label="Goal total"
                 onFocus={(event) => event.currentTarget.select()}
                 onClick={(event) => event.currentTarget.select()}
                 onChange={(e) => setOuFirst(e.target.value)}
@@ -365,6 +402,8 @@ export default function MatchDialog({
               <input
                 type="number"
                 value={ouSecond}
+                data-match-odds
+                aria-label="Goal adjustment"
                 onFocus={(event) => event.currentTarget.select()}
                 onClick={(event) => event.currentTarget.select()}
                 onChange={(e) => setOuSecond(e.target.value)}
@@ -421,6 +460,7 @@ export default function MatchDialog({
             className="match-success-box"
             role="alertdialog"
             aria-label="သတိပေးချက်"
+            data-tone="danger"
           >
             <header>သတိပေးချက်</header>
 
@@ -444,6 +484,7 @@ export default function MatchDialog({
             className="match-success-box"
             role="alertdialog"
             aria-label="Save Successful"
+            data-tone="success"
           >
             <header>အောင်မြင်ပါသည်</header>
 

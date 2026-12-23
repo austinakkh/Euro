@@ -1,5 +1,7 @@
 import { salesService } from "./salesService";
 
+import { matchesIdentity, type IdentityFilter } from "../types/identity";
+
 const units = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 });
 const amount = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 const commission = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -18,12 +20,13 @@ function cells(t: ReturnType<typeof emptyTotals>) {
   ];
 }
 
-export function dailySales(dates: string[], names: Map<string, string>, account: string) {
+export function dailySales(dates: string[], names: Map<string, string>, account: string, identity: IdentityFilter = {}) {
   const accounts = new Map<string, ReturnType<typeof emptyTotals>>();
   const total = emptyTotals();
   let paid: number | undefined = 0;
   for (const date of dates) {
     for (const slip of salesService.getBySchedule(date)) {
+      if (!matchesIdentity(slip, identity)) continue;
       const items = account ? slip.items.filter(item => item.accountId === account) : slip.items;
       if (!items.length) continue;
       // A mixed slip has no per-customer payment allocation.

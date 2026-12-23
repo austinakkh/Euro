@@ -69,3 +69,342 @@ store(dates[1], [goal, { ...body, accountId: "b" }], 20000);
 assert.equal(dailySales(dates, names, "").summary.paid, "300");
 assert.equal(dailySales(dates, names, "a").summary.paid, "—");
 console.log("Daily Sales totals and account filters passed.");
+
+const { settleResult } = load("src/services/resultSettlement.ts");
+const { reportRows } = load("src/services/reportRows.ts");
+const bet = { ...body, units: 100, payment: 10000, hdp: "1(20)", winningFeePercent: 5 };
+const fixture = { ...match, homeGoals: 1, awayGoals: 0 };
+const lower = { ...bet, id: "lower", direction: "down", teamId: 2 };
+function check(item, goals, percent, payout, fee = 0) {
+  const result = settleResult(item, { ...fixture, ...goals });
+  assert.equal(result.housePercent, percent);
+  assert.equal(result.payoutCents, payout * 100);
+  assert.equal(result.feeCents, fee * 100);
+}
+check(bet, {}, -20, 11900, 100);
+check({ ...bet, odd: 2 }, {}, -20, 11900, 100);
+check(lower, {}, 20, 8000);
+check(bet, { homeGoals: 0 }, 100, 0);
+check(lower, { homeGoals: 0 }, -100, 19500, 500);
+check(bet, { homeGoals: 2 }, -100, 19500, 500);
+check(lower, { homeGoals: 2 }, 100, 0);
+check({ ...bet, hdp: "1(-20)" }, {}, 20, 8000);
+check({ ...lower, hdp: "1(-20)" }, {}, -20, 11900, 100);
+check({ ...bet, hdp: "1(0)" }, { homeGoals: 2, awayGoals: 1 }, 0, 10000);
+check({ ...lower, hdp: "1(0)" }, { homeGoals: 2, awayGoals: 1 }, 0, 10000);
+check({ ...bet, type: "Over", teamId: null }, {}, -20, 11900, 100);
+check({ ...lower, type: "Under", teamId: null }, {}, 20, 8000);
+check({ ...bet, type: "Over", teamId: null, hdp: "1(-20)" }, {}, 20, 8000);
+check({ ...lower, type: "Under", teamId: null, hdp: "1(-20)" }, {}, -20, 11900, 100);
+check({ ...bet, commission: 50 }, {}, -20, 11900, 100);
+check({ ...bet, winningFeePercent: 0 }, {}, -20, 12000);
+check({ ...bet, teamId: 2 }, { homeGoals: 0, awayGoals: 1, homeFavorite: false }, -20, 11900, 100);
+assert.equal(settleResult(bet), undefined);
+assert.equal(settleResult(bet, { ...fixture, homeGoals: undefined }), undefined);
+assert.equal(settleResult({ ...bet, winningFeePercent: undefined }, fixture).payoutCents, undefined);
+localStorage.setItem("euro_mock_matches", JSON.stringify([fixture]));
+store(dates[0], [bet, lower], 2000000);
+const detailRows = reportRows(0, [dates[0]], names, "", 1, 100);
+assert.equal(detailRows[0][5], "-20%");
+assert.equal(detailRows[0][7], "-2100.00");
+assert.equal(detailRows[1][5], "20%");
+assert.equal(detailRows[1][7], "1800.00");
+assert.equal(reportRows(0, [dates[0]], names, "other", 1, 100).length, 0);
+assert.equal(reportRows(0, [dates[0]], names, "", 2, 100).length, 0);
+console.log("House percentages, customer payouts, saved fees and report rows passed.");
+
+const { detailReportPrint, detailPrintWidths } = load("src/services/detailReportPrint.ts");
+const printed = detailReportPrint(Array(11).fill("Column"), detailRows, "Term");
+assert.equal(printed.rows[0][7], "-2,100");
+assert.equal(printed.rows[0][9], "1.00");
+assert.equal(printed.detailPrint.total, "-300");
+assert.equal(detailRows[0][7], "-2100.00");
+assert.equal(detailPrintWidths.reduce((sum, width) => sum + width, 0), 100);
+assert.equal(detailReportPrint([], [], "").detailPrint.total, "0");
+assert.equal(detailReportPrint([], [["", "", "", "", "", "", "1", "—"]], "").detailPrint.total, "—");
+console.log("Detail print formatting, totals and original-row preservation passed.");
+
+const { matchService } = load("src/services/matchService.ts");
+storage.clear();
+const input = { scheduleDate: dates[0], matchDate: dates[0], time: "12:00:00", homeTeamId: 1, awayTeamId: 2,
+  hdp: "1(20)", overUnder: "2(0)", end: false, close: false };
+const original = matchService.create(input);
+const beforeConflict = JSON.stringify([...storage]);
+for (const [homeTeamId, awayTeamId] of [[1, 3], [3, 1], [2, 3], [3, 2], [2, 1]]) {
+  assert.throws(() => matchService.create({ ...input, homeTeamId, awayTeamId, time: "18:00:00", matchDate: dates[1] }));
+  assert.equal(JSON.stringify([...storage]), beforeConflict);
+}
+assert.equal(matchService.update({ ...original, time: "13:00:00" }).id, original.id);
+const other = matchService.create({ ...input, homeTeamId: 3, awayTeamId: 4 });
+const beforeEdit = JSON.stringify([...storage]);
+assert.throws(() => matchService.update({ ...other, homeTeamId: 2 }));
+assert.equal(JSON.stringify([...storage]), beforeEdit);
+const nextSchedule = matchService.create({ ...input, scheduleDate: dates[1], matchDate: dates[1] });
+assert.notEqual(nextSchedule.id, original.id);
+assert.throws(() => matchService.update({ ...nextSchedule, scheduleDate: dates[0] }));
+assert.equal(matchService.getAll().length, 3);
+matchService.remove(original.id);
+assert.doesNotThrow(() => matchService.create(input));
+console.log("Schedule team uniqueness, rejected-write safety, editing and team reuse passed.");
+
+const { formatMatchOdds, parseMatchOdds } = load("src/utils/matchOdds.ts");
+for (const input of ["-70", "(-70)", "0(-70)", " 0 ( -70 ) "]) {
+  assert.equal(formatMatchOdds(input), "0(-70)");
+  assert.equal(parseMatchOdds(input).line, 0);
+  assert.equal(parseMatchOdds(input).adjustment, -70);
+}
+assert.equal(formatMatchOdds("+20"), "0(20)");
+assert.equal(formatMatchOdds("1-70"), "1(-70)");
+assert.equal(formatMatchOdds("0(0)"), "0(0)");
+for (const bad of ["", "--70", "(-)", "1.5(-70)", "1(-70", "abc"]) assert.throws(() => formatMatchOdds(bad));
+const editable = matchService.getAll()[0];
+matchService.updateField(editable.id, "hdp", "-70");
+matchService.updateField(editable.id, "overUnder", "(-70)");
+assert.equal(matchService.getAll()[0].hdp, "0(-70)");
+assert.equal(matchService.getAll()[0].overUnder, "0(-70)");
+const { getSaleOdds } = load("src/services/salesDraft.ts");
+const odds = getSaleOdds({ match: { ...fixture, hdp: "(-70)" }, kind: "Body", teamId: 1 });
+assert.equal(odds.line, "0");
+assert.equal(odds.adjustment, "-70");
+check({ ...bet, hdp: "(-70)" }, { homeGoals: 0 }, 70, 3000);
+check({ ...lower, hdp: "(-70)" }, { homeGoals: 0 }, -70, 16650, 350);
+console.log("Signed odds input, explicit zero-line formatting, inline saves and settlement passed.");
+
+const { paginateReportRows } = load("src/services/reportPagination.ts");
+assert.equal(paginateReportRows([], 100, 150, 20).length, 1);
+const reportPages = paginateReportRows(Array(100).fill(25), 900, 1000, 50);
+assert.equal(reportPages.length, 3);
+assert.equal(reportPages[0].start, 0);
+assert.equal(reportPages.at(-1).end, 100);
+assert.equal(reportPages.filter(page => page.footer).length, 1);
+assert.equal(reportPages.at(-1).footer, true);
+const wrapped = [20, 60, 30, 80, 25, 100, 15, 10, 55, 20];
+for (const heights of [wrapped, Array(39).fill(25), Array(80).fill(25)]) {
+  const pages = paginateReportRows(heights, 900, 1000, 80);
+  let nextStart = 0;
+  for (const [index, page] of pages.entries()) {
+    assert.equal(page.start, nextStart);
+    assert.ok(heights.slice(page.start, page.end).reduce((sum, height) => sum + height, 0) + (page.footer ? 80 : 0) <= (index ? 1000 : 900));
+    nextStart = page.end;
+  }
+  assert.equal(nextStart, heights.length);
+}
+console.log("Multi-page ranges, wrapped row heights, footer capacity and row preservation passed.");
+
+const { winLoseReportPrint } = load("src/services/winLoseReportPrint.ts");
+const winLoseSource = { title: "လက်ငင်းအလျှော်စာရင်း", subtitle: "Term", columns: Array(8).fill("Column"),
+  rows: [["1", "date", "42", "name", "-5320.00", "2000.00", "-7320.00", "—"],
+    ["2", "date", "43", "name", "12000.25", "0.00", "12000.25", "—"]] };
+const footerReport = winLoseReportPrint(winLoseSource);
+assert.equal(footerReport.title, winLoseSource.title);
+assert.equal(footerReport.tableFooter.totals[4], "6,680.25");
+assert.equal(footerReport.tableFooter.totals[5], "2,000");
+assert.equal(footerReport.tableFooter.totals[6], "4,680.25");
+assert.equal(footerReport.tableFooter.totals[7], "");
+assert.equal(footerReport.tableFooter.label, "Report Footer");
+assert.equal(footerReport.rows, winLoseSource.rows);
+assert.equal(winLoseReportPrint({ ...winLoseSource, rows: [] }).tableFooter.totals[4], "0");
+assert.equal(winLoseReportPrint({ ...winLoseSource, rows: [["", "", "", "", "—", "1.00", "—", ""]] }).tableFooter.totals[4], "—");
+console.log("Win Lose footer totals, unavailable values and original-row preservation passed.");
+
+const { settleSlip } = load("src/services/slipSettlement.ts");
+const fullWinMatch = { ...fixture, homeGoals: 2, awayGoals: 0 };
+const matchMap = new Map([[1, fullWinMatch]]);
+const cashBet = { ...bet, payment: 100000, units: 1000, unitPrice: 100, commission: 0 };
+const commissionBet = { ...cashBet, payment: 98000, commission: 2 };
+function checkSlip(item, paid, net, balance, fixtures = matchMap) {
+  const result = settleSlip([item], fixtures, dates[0], paid * 100);
+  assert.equal(result.winLoseCents, net * 100);
+  assert.equal(result.balanceCents, balance * 100);
+}
+checkSlip(cashBet, 100000, -95000, -195000);
+checkSlip(commissionBet, 0, -97000, -97000);
+checkSlip(commissionBet, 30000, -97000, -127000);
+checkSlip(commissionBet, 100000, -97000, -197000);
+checkSlip({ ...commissionBet, unitPrice: undefined }, 0, -97000, -97000);
+checkSlip(commissionBet, 30000, 98000, 68000, new Map([[1, { ...fixture, homeGoals: 0, awayGoals: 0 }]]));
+checkSlip({ ...commissionBet, hdp: "1(0)" }, 30000, -2000, -32000, new Map([[1, fixture]]));
+assert.equal(settleSlip([commissionBet], matchMap, dates[0]).balanceCents, undefined);
+assert.equal(settleSlip([commissionBet], new Map(), dates[0], 0), undefined);
+assert.equal(settleSlip([{ ...commissionBet, winningFeePercent: undefined }], matchMap, dates[0], 0), undefined);
+const goalCommissionBet = { ...commissionBet, id: "goal-commission", type: "Over", teamId: null, direction: "up", hdp: "1(0)", commission: 5, payment: 95000 };
+assert.equal(settleSlip([commissionBet, goalCommissionBet], matchMap, dates[0], 0).winLoseCents, -19700000);
+storage.clear();
+localStorage.setItem("euro_mock_matches", JSON.stringify([fullWinMatch]));
+store(dates[0], [commissionBet], 3000000);
+const slipRows = reportRows(1, [dates[0]], names, "", 1, 100);
+assert.equal(slipRows[0][4], "-97000.00");
+assert.equal(slipRows[0][5], "30000.00");
+assert.equal(slipRows[0][6], "-127000.00");
+assert.equal(winLoseReportPrint({ ...winLoseSource, rows: slipRows }).tableFooter.totals[6], "-127,000");
+store(dates[0], [commissionBet, { ...cashBet, id: "other-customer", accountId: "other" }], 3000000);
+const filteredSlip = reportRows(1, [dates[0]], names, "a", 1, 100)[0];
+assert.equal(filteredSlip[4], "-97000.00");
+assert.equal(filteredSlip[5], "—");
+assert.equal(filteredSlip[6], "—");
+console.log("Slip win/loss, per-line commission, received cash, filters and footer integration passed.");
+
+storage.clear();
+localStorage.setItem("euro_mock_matches", JSON.stringify([
+  { ...fixture, homeGoals: 2, awayGoals: undefined },
+  { ...fixture, id: 2, homeGoals: undefined, awayGoals: undefined },
+  { ...fixture, id: 3, scheduleDate: dates[1], homeGoals: undefined, awayGoals: undefined },
+]));
+store(dates[0], [commissionBet], 3000000);
+assert.equal(reportRows(1, [dates[0]], names, "", 1, 100)[0][4], "—");
+enableResultReports(dates[0]);
+assert.equal(firstPendingSchedule([dates[0]]), undefined);
+assert.equal(matchService.getAll()[0].homeGoals, 2);
+assert.equal(matchService.getAll()[0].awayGoals, 0);
+assert.equal(matchService.getAll()[1].homeGoals, 0);
+assert.equal(matchService.getAll()[1].awayGoals, 0);
+assert.equal(matchService.getAll()[2].homeGoals, undefined);
+assert.equal(reportRows(1, [dates[0]], names, "", 1, 100)[0][4], "-97000.00");
+assert.equal(reportRows(1, [dates[0]], names, "", 1, 100)[0][6], "-127000.00");
+matchService.saveAll([{ ...fixture, homeGoals: -1 }]);
+const beforeInvalidCalculation = JSON.stringify([...storage]);
+assert.throws(() => enableResultReports(dates[0]));
+assert.equal(JSON.stringify([...storage]), beforeInvalidCalculation);
+matchService.saveAll([fullWinMatch]);
+const { changeSlip } = load("src/services/slips.ts");
+const legacySlip = { id: "legacy-fee", scheduleDate: dates[0], savedAt: dates[0], paidCents: 0,
+  items: [{ ...cashBet, winningFeePercent: undefined }] };
+const confirmedFee = changeSlip(legacySlip, { kind: "detail", itemId: cashBet.id,
+  values: { team: "1", units: "1000", commission: "0", fee: "0", line: "1", adjustment: "20", odd: "1" } });
+assert.equal(confirmedFee.items[0].winningFeePercent, 0);
+assert.equal(settleSlip(confirmedFee.items, matchMap, dates[0], 0).winLoseCents, -10000000);
+console.log("Calculate commits displayed zero goals, preserves other schedules and saves explicit legacy fees.");
+
+const { formatReportCell, formatIntegerReportAmount } = load("src/utils/reportAmounts.ts");
+for (const column of ["နိုင်/ရှုံး ပမာဏ", "ရ/ပေး"]) {
+  assert.equal(formatReportCell(column, "-97000.00"), "-97,000");
+  assert.equal(formatReportCell(column, "6680.25"), "6,680");
+  assert.equal(formatReportCell(column, "6,680.75"), "6,681");
+  assert.equal(formatReportCell(column, "-6,680.50"), "-6,681");
+  assert.equal(formatReportCell(column, "—"), "—");
+  assert.equal(formatReportCell(column, "-0.25"), "0");
+}
+assert.equal(formatReportCell("ပေးငွေ", "30000.25"), "30000.25");
+assert.equal(formatReportCell("နိုင်/ရှုံး ရာခိုင်နှုန်း", "-20%"), "-20%");
+assert.equal(formatReportCell("အဆ", "1.00"), "1.00");
+assert.equal(formatIntegerReportAmount(""), "");
+assert.equal(formatIntegerReportAmount("4,680.25"), "4,680");
+assert.equal(footerReport.tableFooter.totals[4], "6,680.25");
+console.log("Integer report display, signed rounding, unchanged columns and precise source totals passed.");
+
+const { addCustomerSlip, customerBalance } = load("src/services/customerSettlement.ts");
+const customerGroups = new Map();
+const lostBet = { ...commissionBet, id: "house-win", matchId: 2 };
+const statementMatches = new Map([[1, fullWinMatch], [2, { ...fixture, id: 2, homeGoals: 0, awayGoals: 0 }]]);
+addCustomerSlip(customerGroups, [commissionBet], statementMatches, dates[0], 3000000);
+addCustomerSlip(customerGroups, [lostBet], statementMatches, dates[0], 0);
+assert.equal(customerGroups.get("a").winCents, 9800000);
+assert.equal(customerGroups.get("a").loseCents, -9700000);
+assert.equal(customerGroups.get("a").paidCents, 3000000);
+assert.equal(customerBalance(customerGroups.get("a")), -2900000);
+// The user's example uses an already-net 45,000 loss plus 50,000 cash received.
+assert.equal(customerBalance({ winCents: 0, loseCents: -4500000, paidCents: 5000000, known: true }), -9500000);
+storage.clear();
+const secondDateLoss = { ...fixture, id: 2, scheduleDate: dates[1], homeGoals: 0, awayGoals: 0 };
+localStorage.setItem("euro_mock_matches", JSON.stringify([fullWinMatch, secondDateLoss]));
+store(dates[0], [cashBet], 10000000);
+let statement = reportRows(2, [dates[0]], names, "", 1, 100);
+assert.deepEqual(Array.from(statement[0]), ["1", "A", "0.00", "-95000.00", "100000.00", "-195000.00"]);
+store(dates[1], [{ ...cashBet, id: "second-date", matchId: 2 }], 0);
+statement = reportRows(2, dates, names, "a", 1, 100);
+assert.equal(statement.length, 1);
+assert.equal(statement[0][2], "100000.00");
+assert.equal(statement[0][3], "-95000.00");
+assert.equal(statement[0][4], "100000.00");
+assert.equal(statement[0][5], "-95000.00");
+const { reportWithTotals } = load("src/services/winLoseReportPrint.ts");
+const statementFooter = reportWithTotals({ title: "Customer", subtitle: "", columns: ["စဉ်", "ထိုးသား", "နိုင်", "ရှုံး", "ရပေး", "နိုင်/ရှုံး ပမာဏ"], rows: statement }, [4, 5]);
+assert.equal(statementFooter.tableFooter.totals[4], "100,000");
+assert.equal(statementFooter.tableFooter.totals[5], "-95,000");
+assert.equal(formatReportCell("ရှုံး", statement[0][3]), "-95,000");
+assert.equal(formatReportCell("ရပေး", statement[0][4]), "100,000");
+store(dates[0], [cashBet, { ...cashBet, id: "customer-b", accountId: "b" }], 10000000);
+const mixedCustomers = reportRows(2, [dates[0]], names, "", 1, 100);
+assert.equal(mixedCustomers.length, 2);
+for (const row of mixedCustomers) {
+  assert.equal(row[3], "-95000.00");
+  assert.equal(row[4], "—");
+  assert.equal(row[5], "—");
+}
+const filteredCustomer = reportRows(2, [dates[0]], names, "a", 1, 100)[0];
+assert.equal(filteredCustomer[4], "—");
+assert.equal(reportRows(2, [dates[0]], names, "a", 2, 100).length, 0);
+assert.equal(reportRows(2, [dates[0]], names, "absent", 1, 100).length, 0);
+console.log("Customer statement house wins/losses, cash, cross-schedule grouping, filters and footer passed.");
+
+storage.clear();
+const fiftyThousand = { ...cashBet, units: 500, payment: 50000, hdp: "0(-60)" };
+const houseLossFixture = { ...fixture, homeGoals: 1, awayGoals: 0 };
+const houseWinFixture = { ...fixture, homeGoals: 0, awayGoals: 1 };
+for (const [item, fixtureForCase, percent, amount] of [
+  [fiftyThousand, houseWinFixture, "100%", 50000],
+  [fiftyThousand, houseLossFixture, "-100%", -47500],
+  [{ ...fiftyThousand, hdp: "0(20)" }, { ...fixture, homeGoals: 0, awayGoals: 0 }, "-20%", -9500],
+  [{ ...fiftyThousand, hdp: "0(0)" }, { ...fixture, homeGoals: 0, awayGoals: 0 }, "0%", 0],
+  [{ ...fiftyThousand, commission: 2, payment: 49000 }, houseWinFixture, "100%", 49000],
+]) {
+  localStorage.setItem("euro_mock_matches", JSON.stringify([fixtureForCase]));
+  store(dates[0], [item], 5000000);
+  const detail = reportRows(0, [dates[0]], names, "", 1, 100)[0];
+  const slip = reportRows(1, [dates[0]], names, "", 1, 100)[0];
+  const customer = reportRows(2, [dates[0]], names, "", 1, 100)[0];
+  assert.equal(detail[5], percent);
+  assert.equal(detail[7], amount.toFixed(2));
+  assert.equal(slip[4], detail[7]);
+  assert.equal(Number(customer[2]) + Number(customer[3]), amount);
+  assert.equal(detailReportPrint(Array(11).fill("Column"), [detail], "").detailPrint.total,
+    new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(amount));
+}
+console.log("50,000 house win regression, signed detail results and cross-report totals passed.");
+
+const { settleHouseLine } = load("src/services/slipSettlement.ts");
+const twoThousandUnits = { ...cashBet, units: 2000, unitPrice: 100, payment: 194000,
+  hdp: "0(-60)", commission: 3, winningFeePercent: 5 };
+assert.equal(settleHouseLine(twoThousandUnits, houseLossFixture).winLoseCents, -19600000);
+assert.equal(settleHouseLine({ ...twoThousandUnits, winningFeePercent: 2 }, houseLossFixture).winLoseCents, -20200000);
+localStorage.setItem("euro_mock_matches", JSON.stringify([houseLossFixture]));
+store(dates[0], [twoThousandUnits], 0);
+assert.equal(reportRows(0, [dates[0]], names, "", 1, 100)[0][7], "-196000.00");
+assert.equal(reportRows(1, [dates[0]], names, "", 1, 100)[0][4], "-196000.00");
+assert.equal(reportRows(2, [dates[0]], names, "", 1, 100)[0][3], "-196000.00");
+console.log("200,000 stake with 5% winning fee plus 3% commission is -196,000 across reports.");
+
+storage.clear();
+const oldFeeBet = { ...twoThousandUnits, winningFeePercent: 2 };
+localStorage.setItem("euro_mock_matches", JSON.stringify([houseLossFixture]));
+store(dates[0], [oldFeeBet], 0);
+localStorage.setItem("euro_mock_discounts", JSON.stringify({ a: { bodyCommission: "9", goalCommission: "7", discount: "5" } }));
+const originalSales = localStorage.getItem("euro_mock_saved_sales:" + dates[0]);
+assert.equal(reportRows(0, [dates[0]], names, "", 1, 100)[0][7], "-202000.00");
+enableResultReports(dates[0]);
+assert.equal(firstPendingSchedule([dates[0]]), undefined);
+assert.equal(reportRows(0, [dates[0]], names, "", 1, 100)[0][7], "-196000.00");
+assert.equal(reportRows(1, [dates[0]], names, "", 1, 100)[0][4], "-196000.00");
+assert.equal(reportRows(2, [dates[0]], names, "", 1, 100)[0][3], "-196000.00");
+assert.equal(localStorage.getItem("euro_mock_saved_sales:" + dates[0]), originalSales);
+localStorage.setItem("euro_mock_discounts", JSON.stringify({ a: { bodyCommission: "9", goalCommission: "7", discount: "6" } }));
+assert.equal(reportRows(0, [dates[0]], names, "", 1, 100)[0][7], "-196000.00");
+const calculationBeforeFailure = localStorage.getItem("euro_result_reports:" + dates[0]);
+const originalSetItem = localStorage.setItem;
+localStorage.setItem = (key, value) => {
+  if (key.startsWith("euro_result_reports:")) throw new Error("Storage full");
+  originalSetItem(key, value);
+};
+assert.throws(() => enableResultReports(dates[0]));
+assert.equal(localStorage.getItem("euro_result_reports:" + dates[0]), calculationBeforeFailure);
+localStorage.setItem = originalSetItem;
+enableResultReports(dates[0]);
+assert.equal(reportRows(0, [dates[0]], names, "", 1, 100)[0][7], "-194000.00");
+// Legacy score-only snapshots still work and use the original captured fee.
+localStorage.setItem("euro_result_reports:" + dates[0], JSON.stringify([[1, 1, 2, 1, 0]]));
+assert.equal(firstPendingSchedule([dates[0]]), undefined);
+assert.equal(reportRows(0, [dates[0]], names, "", 1, 100)[0][7], "-202000.00");
+localStorage.setItem("euro_mock_discounts", JSON.stringify({ a: { bodyCommission: "3", goalCommission: "3", discount: "" } }));
+enableResultReports(dates[0]);
+assert.equal(reportRows(0, [dates[0]], names, "", 1, 100)[0][7], "-202000.00");
+console.log("Recalculate refreshes current winning fees, preserves saved commission/history and retains legacy compatibility.");

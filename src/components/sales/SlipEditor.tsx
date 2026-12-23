@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Trash2, CircleX, Save, X } from "lucide-react";
+import ConfirmDialog from "../ConfirmDialog";
 import { teamChoices, type DetailValues, type SlipChange, type summarizeSlips } from "../../services/slips";
 import type { TemporarySaleItem } from "../../types/sales";
 
@@ -46,7 +47,7 @@ function MasterFields({ slip, names }: { slip: Slip; names: Map<string, string> 
         {[...names].map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select></label>
       <label>ယူနစ်ပေါင်း<input readOnly value={slip.units} /></label>
-      <label>စက်<input readOnly value="—" /></label>
+      <label>စက်<input readOnly value={slip.machineName ?? "—"} /></label>
       <button type="button" disabled>Reset Goal</button>
     </div>
   </div>;
@@ -55,21 +56,7 @@ function MasterFields({ slip, names }: { slip: Slip; names: Map<string, string> 
 export function DeleteSlipConfirmation({ message, error, confirm, cancel }: {
   message: string; error?: string; confirm: () => void; cancel: () => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    dialog?.showModal();
-    return () => dialog?.close();
-  }, []);
-  return <dialog ref={ref} className="slip-editor slip-delete-confirm" role="alertdialog"
-    aria-labelledby="delete-slip-question" onCancel={cancel}>
-    <p id="delete-slip-question">{message}</p>
-    {error && <p role="alert">{error}</p>}
-    <footer>
-      <button type="button" onClick={confirm}>Yes</button>
-      <button type="button" autoFocus onClick={cancel}>No</button>
-    </footer>
-  </dialog>;
+  return <ConfirmDialog tone="danger" message={message} error={error} onConfirm={confirm} onCancel={cancel} />;
 }
 
 export default function SlipEditor({ slip, item, names, save, close, requestDelete }: {

@@ -367,6 +367,7 @@ export default function TeamPage() {
       <dialog
         ref={dialogRef}
         className="team-dialog"
+        data-tone={dialogMode === "delete" ? "danger" : "confirmation"}
         aria-labelledby="team-dialog-title"
         onCancel={(event) => {
           event.preventDefault();

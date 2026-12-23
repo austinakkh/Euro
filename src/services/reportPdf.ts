@@ -4,6 +4,8 @@ export interface ReportDocument {
   columns: readonly string[];
   rows: string[][];
   summary?: { totals: string[]; paid: string; balance: string };
+  detailPrint?: { total: string };
+  tableFooter?: { totals: string[]; label: string };
 }
 
 // Keep browser-shaped Myanmar glyphs intact without embedding a font.

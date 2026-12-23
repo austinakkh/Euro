@@ -1,0 +1,43 @@
+.identity-login { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: #e9f2f8; color: #243447; font: 14px/1.7 "Segoe UI", "Myanmar Text", sans-serif; }
+.identity-login-card { width: 390px; max-width: 100%; padding: 28px; border: 1px solid #c2d3e0; border-radius: 12px; background: #fff; box-shadow: 0 12px 32px #25465d16; }
+.identity-login-brand { display: flex; align-items: center; gap: 10px; color: #09668f; font-weight: 600; }
+.identity-login-card h1 { margin: 24px 0 6px; font-size: 20px; }
+.identity-login-card > p { color: #64778a; margin: 0 0 20px; }
+.identity-login fieldset, .identity-dialog fieldset { display: flex; flex-direction: column; gap: 15px; padding: 0; margin: 0; border: 0; min-width: 0; }
+.identity-login label, .identity-dialog label { display: flex; flex-direction: column; gap: 5px; font-weight: 500; }
+.identity-login label span { display: flex; align-items: center; gap: 6px; }
+.identity-login input, .identity-login select, .identity-dialog input { width: 100%; height: 38px; padding: 5px 9px; border: 1px solid #b7ccd9; border-radius: 5px; font: inherit; background: #fff; color: #243447; }
+.identity-login button, .identity-dialog button, .identity-setup-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 6px 15px; border: 1px solid #adc9da; border-radius: 5px; background: #fff; color: #24506b; font: inherit; cursor: pointer; }
+.identity-login button.identity-primary, .identity-dialog button.identity-primary { background: #087cab; color: #fff; border-color: #087cab; }
+.identity-login button:disabled, .identity-dialog button:disabled, .identity-setup-actions button:disabled { opacity: .5; cursor: default; }
+.identity-error { color: #b42318; padding: 8px 12px; margin: 0; border: 1px solid #f1c6bf; border-radius: 4px; background: #fff2ef; font: 13px/1.8 "Myanmar Text", sans-serif; }
+.identity-login :focus-visible, .identity-dialog :focus-visible, .identity-setup-page :focus-visible { outline: 2px solid #087cab; outline-offset: 2px; }
+.identity-dialog { width: 380px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid #b6cbd9; border-radius: 10px; background: #fff; color: #243447; box-shadow: 0 18px 48px #142d4133; font: 14px/1.7 "Segoe UI", "Myanmar Text", sans-serif; }
+.identity-dialog::backdrop { background: #14233266; }
+.identity-dialog > header { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: #edf6fc; color: #17516f; border-bottom: 1px solid #d5e5ef; }
+.identity-dialog header span { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.identity-dialog header button { min-height: 25px; padding: 3px; background: transparent; border: 0; }
+.identity-dialog form { padding: 20px; }
+.identity-dialog footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 5px; }
+.identity-setup-page { height: 100%; display: flex; flex-direction: column; min-height: 0; background: #f3f8fb; font: 14px "Segoe UI", "Myanmar Text", sans-serif; }
+.identity-setup-search { padding: 12px; border-bottom: 1px solid #abc9db; }
+.identity-setup-search label { display: flex; align-items: center; gap: 12px; }
+.identity-setup-search input { height: 32px; width: 250px; border: 1px solid #9ebdd0; background: #fff; padding: 4px 8px; font: inherit; }
+.identity-setup-grid { flex: 1; min-height: 0; overflow: auto; }
+.identity-setup-grid table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.identity-setup-grid th { position: sticky; top: 0; height: 31px; background: linear-gradient(#edfaff, #b7dfef); border: 1px solid #9cbfd3; font-weight: 500; }
+.identity-setup-grid th:first-child { width: 20%; }
+.identity-setup-grid td { padding: 6px 10px; border: 1px solid #d4e3ed; overflow-wrap: anywhere; }
+.identity-setup-grid tbody tr:nth-child(even) { background: #fff; }
+.identity-setup-grid tr.active { background: #067eb7 !important; color: #fff; }
+.identity-setup-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 10px; border-top: 1px solid #adc9da; background: #edf6fb; }
+.identity-setup-actions > span { margin-right: auto; }
+.identity-setup-actions .slip-pager { position: static; display: flex; align-items: center; gap: 5px; }
+.identity-setup-actions .identity-delete { color: #bd3030; }
+.session-badge { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; padding: 0 10px; font: 12px "Segoe UI", "Myanmar Text", sans-serif; white-space: nowrap; }
+.session-badge > span { display: inline-flex; align-items: center; gap: 5px; }
+.session-badge > button { display: grid; place-items: center; width: 28px; height: 25px; background: transparent; border: 1px solid #a8c3d6; border-radius: 4px; color: inherit; cursor: pointer; }
+.report-identity-filters { display: flex; flex-direction: column; gap: 10px; min-width: 150px; }
+.report-identity-filters label { display: flex; flex-direction: column; gap: 5px; }
+.report-identity-filters select { min-height: 30px; border: 1px solid #a6c6dc; background: #fff; font: inherit; padding: 2px 5px; }
+@media print { .session-badge { display: none; } }

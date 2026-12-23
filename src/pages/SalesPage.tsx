@@ -8,6 +8,7 @@ import SalesForm from "../components/sales/SalesForm";
 import SalesItemsTable from "../components/sales/SalesItemsTable";
 import SalesMatchTable from "../components/sales/SalesMatchTable";
 import SalesActions from "../components/sales/SalesActions";
+import SessionBadge from "../components/SessionBadge";
 import PrintSaleReceipt from "../components/sales/SaleReceipt";
 import { getSalesOptions, saveSalesOptions } from "../services/salesOptions";
 import { hasMatchStarted, matchStartTime } from "../utils/matchStart";
@@ -177,6 +178,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
   return <section className="sales-page">
     <header className="sales-title-bar">
       <span>Sale — {scheduleDate || "No schedule selected"}</span>
+      <SessionBadge />
       {warning ? (
         <div className="sales-entry-error" role="alert" title={warning}>
           <TriangleAlert size={14} aria-hidden="true" />

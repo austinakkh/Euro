@@ -1,5 +1,7 @@
 ﻿import type { Match } from "./match";
 
+import type { RecordIdentity } from "./identity";
+
 export type SaleSelection =
   | { match: Match; kind: "Body"; teamId: number }
   | { match: Match; kind: "Over" | "Under"; teamId: null };
@@ -30,7 +32,7 @@ export interface TemporarySaleItem {
   winningFeePercent?: number;
 }
 
-export interface SavedSaleBatch {
+export interface SavedSaleBatch extends RecordIdentity {
   id: string;
   scheduleDate: string;
   savedAt: string;
