@@ -4,7 +4,7 @@ import { matchesIdentity, type IdentityFilter } from "../types/identity";
 
 const units = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 });
 const amount = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
-const commission = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const commission = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const money = (cents?: number) => cents === undefined ? "—" : amount.format(cents / 100);
 
 function emptyTotals() {

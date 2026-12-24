@@ -78,7 +78,7 @@ assert.equal(reportRows(0, [date], names, "", 1, 100, { operatorId: user1.id }).
 assert.equal(reportRows(1, [date], names, "", 1, 100, { machineId: machineB.id }).length, 3);
 assert.equal(reportRows(1, [date], names, "", 1, 100, { machineId: machineB.id })[0][7], "B");
 assert.equal(reportRows(0, [date], names, "", 1, 100, { operatorId: user2.id, machineId: machineB.id }).length, 1);
-assert.equal(reportRows(2, [date], names, "", 1, 100, { operatorId: user2.id })[0][3], "-28500.00");
+assert.equal(reportRows(2, [date], names, "", 1, 100, { operatorId: user2.id })[0][3], "0.00");
 assert.equal(dailySales([date], names, "", { operatorId: user2.id }).summary.paid, "30,000");
 assert.equal(reportRows(0, [date], names, "", 1, 100, { operatorId: "missing" }).length, 0);
 

@@ -10,6 +10,6 @@ export function formatIntegerReportAmount(value: string): string {
 
 export function formatReportCell(column: string, value: string): string {
   const label = column.replace(/\s+/g, "");
-  return ["နိုင်/ရှုံးပမာဏ", "ရ/ပေး", "နိုင်", "ရှုံး", "ရပေး"].includes(label)
+  return ["နိုင်/ရှုံးပမာဏ", "ပေးငွေ", "ရ/ပေး", "နိုင်", "ရှုံး", "ရပေး"].includes(label)
     ? formatIntegerReportAmount(value) : value;
 }

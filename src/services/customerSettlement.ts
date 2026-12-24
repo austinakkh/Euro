@@ -1,6 +1,6 @@
 import type { Match } from "../types/match";
 import type { TemporarySaleItem } from "../types/sales";
-import { settleSlip } from "./slipSettlement";
+import { settleHouseLine } from "./slipSettlement";
 
 export interface CustomerTotals {
   winCents: number;
@@ -9,16 +9,17 @@ export interface CustomerTotals {
   known: boolean;
 }
 
-/** Split individual house results before netting them across a customer's slips. */
+/** Group actual amounts by the line's house outcome, including the original stake. */
 export function addCustomerSlip(totals: Map<string, CustomerTotals>, items: TemporarySaleItem[],
   matches: Map<number, Match>, date: string, paidCents?: number) {
   const ids = new Set(items.map(item => item.accountId));
   for (const item of items) {
     const group = totals.get(item.accountId) ?? { winCents: 0, loseCents: 0, paidCents: 0, known: true };
     totals.set(item.accountId, group);
-    const result = settleSlip([item], matches, date);
-    if (!result) group.known = false;
-    else if (result.winLoseCents > 0) group.winCents += result.winLoseCents;
+    const match = matches.get(item.matchId);
+    const result = settleHouseLine(item, match?.scheduleDate === date ? match : undefined);
+    if (result?.winLoseCents === undefined) group.known = false;
+    else if (result.housePercent >= 0) group.winCents += result.winLoseCents;
     else group.loseCents += result.winLoseCents;
     if (!Number.isSafeInteger(group.winCents) || !Number.isSafeInteger(group.loseCents)) group.known = false;
   }

@@ -554,3 +554,15 @@ Status: Completed
 - Slips and Sale Log display and filter operators/machines. All four Reports support the same filters; printed report subtitles include selected identity scope and the second report shows saved machine names. Receipts include saved Host and Operator names.
 - Server/API work and actual shared-PC synchronization are deferred at the user's request. This phase runs against browser-local storage through isolated identity services.
 - Verified one-character credentials, CRUD, all nine combinations of three operators and three machines, saved attribution, audit actors, identity filters, historical names and revoked sessions with scripts/check-identities.mjs. Existing report, commission and receipt checks passed. Checked machine list, operator dialog and login screen in isolated headless Edge profiles. Lint and build passed.
+
+## Actual settlement report amounts
+
+- Applied the confirmed formula across detail, slip and customer reports: gross stake + saved commission + house gain less the winning fee on that gain only; losses subtract the loss without a winning fee. Unit counts remain in their own column.
+- Verified 100 units at 1,000 with +10%, 2% commission and 5% winning fee gives 111,500; -10% gives 92,000. Customer win/loss buckets follow outcome percentages; printed totals use the same actual amounts.
+- Validation passed: report regressions, commission checks, identity/filter checks, lint and production build.
+
+- Win Lose report ?????? now displays as an integer in the table, print preview and footer totals. Underlying amounts retain their precision. Validation: report checks, lint and production build.
+
+- Win Lose print documents now explicitly format payment rows and the payment footer as integers during document preparation. Original cents are summed before display rounding; regression checks cover fractional payments and unchanged source data.
+
+- Daily Sales commission now displays as an integer in customer rows and grand totals, including preview, print and PDF output. Cent-based aggregation remains unchanged. Report checks, lint and build passed.

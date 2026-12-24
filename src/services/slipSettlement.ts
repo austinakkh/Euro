@@ -2,7 +2,7 @@ import type { Match } from "../types/match";
 import type { TemporarySaleItem } from "../types/sales";
 import { settleResult } from "./resultSettlement";
 
-/** One signed house result, shared by detail and slip/customer summaries. */
+/** Actual amount: stake + commission + house gain/loss, with a fee on gains only. */
 export function settleHouseLine(item: TemporarySaleItem, match?: Match) {
   const stakeCents = item.unitPrice !== undefined
     ? Math.round(item.units * item.unitPrice * 100)
@@ -10,13 +10,19 @@ export function settleHouseLine(item: TemporarySaleItem, match?: Match) {
   if (stakeCents === undefined || !Number.isSafeInteger(stakeCents) || stakeCents < 0) return undefined;
   const result = settleResult(item, match, stakeCents);
   if (!result) return undefined;
-  if (result.payoutCents === undefined) return { housePercent: result.housePercent, winLoseCents: undefined };
   const commissionCents = Math.round(stakeCents * item.commission / 100);
-  const winLoseCents = stakeCents - result.payoutCents - commissionCents;
+  const gainCents = Math.round(stakeCents * result.housePercent / 100);
+  if (gainCents > 0 && item.winningFeePercent === undefined) {
+    return { housePercent: result.housePercent, winLoseCents: undefined };
+  }
+  const fee = item.winningFeePercent;
+  if (gainCents > 0 && (fee === undefined || !Number.isFinite(fee) || fee < 0 || fee > 100)) return undefined;
+  const feeCents = gainCents > 0 ? Math.round(gainCents * (fee ?? 0) / 100) : 0;
+  const winLoseCents = stakeCents + commissionCents + gainCents - feeCents;
   return { housePercent: result.housePercent, winLoseCents: Number.isSafeInteger(winLoseCents) ? winLoseCents : undefined };
 }
 
-/** Net house result includes each line's commission; received cash is separate. */
+/** Sum actual line amounts; received cash is subtracted only from the balance. */
 export function settleSlip(items: TemporarySaleItem[], matches: Map<number, Match>, scheduleDate: string, paidCents?: number) {
   let winLoseCents = 0;
   for (const item of items) {

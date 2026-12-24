@@ -239,3 +239,13 @@ SavedSaleBatch optionally extends RecordIdentity, preserving compatibility with 
 matchesIdentity is a shared filter predicate for Slips, all four Reports and revision history. Report calculations filter whole slips before grouping/totaling, preserving cash allocation and settlement semantics. Old records without metadata appear under All, with a dash for unknown identity; they are not attributed to whoever next logs in.
 
 This phase intentionally remains browser-local, as requested. It does not implement or validate a shared database, backend API, cross-PC authentication or synchronization. A future backend must own authentication/session enforcement and stamp actor/device identity rather than trust client-supplied IDs; the UI and metadata boundary are prepared for that integration.
+
+## Actual report amount formula (supersedes net house results)
+
+settleHouseLine now returns the actual amount including gross stake: stake + commission + signed house gain - fee on positive house gain only. A 100,000 stake at +10%, 2% commission and 5% fee returns 111,500; at -10% it returns 92,000. Saved unit price (or existing legacy inverse-commission recovery) supplies the monetary stake. Missing fees prevent pricing positive gains only. Detail, slip and customer reports share this function; received cash is still subtracted separately for balances. Customer outcome buckets use housePercent rather than the sign of the actual amount, since a losing line can retain principal. Recalculated fees still use the confirmed Calculate snapshot without modifying sales records.
+
+The shared report cell formatter also treats ?????? as an integer display column, keeping inline rows, printed rows and totals consistent while preserving original values for calculations.
+
+winLoseReportPrint prepares integer payment cells and the payment total directly in the output document, in addition to shared rendering formatting. Totals aggregate original cents before any display rounding, and saved/source rows are preserved.
+
+Daily Sales formats commission with zero fraction digits in its shared cells builder, so rows and totals use integer display across all output paths. Commission is still calculated and aggregated in cents before rounding.
