@@ -1,5 +1,5 @@
 import { validateSaleUnits, validateSaleOdds } from "./salesDraft";
-import { getDiscountAccounts } from "./discountService";
+import { discountService, getDiscountAccounts } from "./discountService";
 import { matchService } from "./matchService";
 import type { TemporarySaleItem } from "../types/sales";
 import type { SavedSaleBatch } from "../types/sales";
@@ -114,7 +114,13 @@ export function changeSlip(batch: SavedSaleBatch, change: SlipChange): SavedSale
   if (change.kind === "deleteSlip") return null;
   if (change.kind === "customer") {
     if (!getDiscountAccounts().some(a => a.id === change.accountId)) throw new Error("ထိုးသား/ဒိုင် ရွေးချယ်ပါ။");
-    return { ...batch, items: batch.items.map(item => ({ ...item, accountId: change.accountId })) };
+    if (batch.items.every(item => item.accountId === change.accountId)) return batch;
+    const rates = discountService.get(change.accountId);
+    return { ...batch, items: batch.items.map(item => {
+      if (item.accountId === change.accountId) return item;
+      const commission = Number((item.type === "Body" ? rates.bodyCommission : rates.goalCommission) || "0");
+      return { ...reprice(item, item.units, commission), accountId: change.accountId };
+    }) };
   }
   if (!batch.items.some(item => item.id === change.itemId)) throw new Error("စလစ်စာရင်း ရှာမတွေ့ပါ။");
   const items = change.kind === "deleteItem"

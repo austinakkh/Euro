@@ -121,3 +121,43 @@ salesService.revise(date, next.id, detail);
 assert.throws(() => salesService.revise(date, next.id, { ...detail, values: { ...detail.values, fee: "101" } }));
 assert.equal(salesService.getHistory().length, 6);
 console.log("Customer and detail revisions passed.");
+
+// Customer reassignment reprices saved lines and feeds Daily Sales directly.
+const { dailySales } = load("src/services/dailySales.ts");
+discountService.save(customer.id, { bodyCommission: "3", goalCommission: "7", discount: "9" });
+const transferBody = { ...item, id: randomUUID(), commission: 0, payment: 100000 };
+const transferGoal = { ...transferBody, id: randomUUID(), type: "Under", direction: "down", teamId: null };
+salesService.save(date, [transferBody, transferGoal], "200000");
+const transfer = salesService.getBySchedule(date).at(-1);
+salesService.revise(date, transfer.id, { kind: "customer", accountId: customer.id });
+const transferred = salesService.getBySchedule(date).find(slip => slip.id === transfer.id);
+assert.equal(transferred.items[0].commission, 3);
+assert.equal(transferred.items[0].payment, 97000);
+assert.equal(transferred.items[1].commission, 7);
+assert.equal(transferred.items[1].payment, 93000);
+assert.equal(transferred.items[0].unitPrice, 100);
+assert.equal(transferred.items[0].winningFeePercent, transferBody.winningFeePercent);
+assert.equal(transferred.paidCents, 20000000);
+const history = salesService.getHistory()[0];
+assert.equal(history.before.items[0].payment, 100000);
+assert.equal(history.after.items[0].payment, 97000);
+const onlyTransfer = { operatorId: "transfer-test" };
+// Isolate this slip in the report without changing the original received cash.
+localStorage.setItem(`euro_mock_saved_sales:${date}`, JSON.stringify([{ ...transferred, ...onlyTransfer }]));
+const dailyTransfer = dailySales([date], new Map([[customer.id, "Test"]]), customer.id, onlyTransfer);
+assert.equal(dailyTransfer.rows[0][5], "10,000");
+assert.equal(dailyTransfer.rows[0][6], "190,000");
+assert.equal(dailyTransfer.summary.totals[5], "10,000");
+assert.equal(dailyTransfer.summary.paid, "200,000");
+const { changeSlip } = load("src/services/slips.ts");
+const legacyTransfer = changeSlip({ ...transfer, items: [{ ...transferBody, unitPrice: undefined }] },
+  { kind: "customer", accountId: customer.id });
+assert.equal(legacyTransfer.items[0].payment, 97000);
+discountService.save(customer.id, { bodyCommission: "8", goalCommission: "8", discount: "9" });
+assert.equal(changeSlip(transferred, { kind: "customer", accountId: customer.id }), transferred);
+const beforeFailedTransfer = JSON.stringify([...storage]);
+assert.throws(() => salesService.revise(date, transfer.id, { kind: "customer", accountId: "missing" }));
+assert.equal(JSON.stringify([...storage]), beforeFailedTransfer);
+assert.throws(() => changeSlip({ ...transfer, items: [{ ...transferBody, commission: 100, unitPrice: undefined, payment: 0 }] },
+  { kind: "customer", accountId: customer.id }));
+console.log("Customer transfer applies Body/Goal rates, updates Daily Sales, preserves cash/history and rejects unknown prices safely.");

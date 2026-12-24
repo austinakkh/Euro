@@ -9,6 +9,7 @@ import SalesItemsTable from "../components/sales/SalesItemsTable";
 import SalesMatchTable from "../components/sales/SalesMatchTable";
 import SalesActions from "../components/sales/SalesActions";
 import SessionBadge from "../components/SessionBadge";
+import ConfirmDialog from "../components/ConfirmDialog";
 import PrintSaleReceipt from "../components/sales/SaleReceipt";
 import { getSalesOptions, saveSalesOptions } from "../services/salesOptions";
 import { hasMatchStarted, matchStartTime } from "../utils/matchStart";
@@ -70,6 +71,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
   const [manualPayment, setManualPayment] = useState<string | undefined>(undefined);
   const [items, setItems] = useState<TemporarySaleItem[]>([]);
   const [goalWarning, setGoalWarning] = useState<string[] | null>(null);
+  const [paymentWarning, setPaymentWarning] = useState(false);
   const [error, setError] = useState("");
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const oddsRef = useRef<HTMLInputElement>(null);
@@ -138,7 +140,14 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
     } catch (err) { setError(err instanceof Error ? err.message : "Unable to add temporary row."); }
   }
   function requestSave() {
-    if (savingRef.current || !items.length || savedState.error || goalWarning || receipt) return;
+    if (savingRef.current || !items.length || savedState.error || goalWarning || paymentWarning || receipt) return;
+    if (accountId === "$CASH" && Math.round(Number(payment) * 100) !== Math.round(totalPayment * 100)) {
+      setPaymentWarning(true);
+      return;
+    }
+    continueSave();
+  }
+  function continueSave() {
     try {
       const draftMatches = new Set(items.map(item => item.matchId));
       const scoredMatches = matchService.getBySchedule(scheduleDate).filter(match =>
@@ -207,6 +216,10 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
         }
       }} /></div>
     </div>
+    {paymentWarning && <ConfirmDialog tone="warning"
+      message="$CASH အတွက် ပေးငွေနှင့် ပမာဏ မတူညီပါ။ ဆက်လက်သိမ်းဆည်းလိုပါသလား။"
+      onConfirm={() => { setPaymentWarning(false); continueSave(); }}
+      onCancel={() => setPaymentWarning(false)} />}
     {goalWarning && <GoalSaveWarning matches={goalWarning} onCancel={() => setGoalWarning(null)} onConfirm={() => { setGoalWarning(null); saveSales(); }} />}
     {receipt && <PrintSaleReceipt batch={receipt} accounts={initial.accounts} onDone={finishReceipt} />}
   </section>;

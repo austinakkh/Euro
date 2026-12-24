@@ -566,3 +566,10 @@ Status: Completed
 - Win Lose print documents now explicitly format payment rows and the payment footer as integers during document preparation. Original cents are summed before display rounding; regression checks cover fractional payments and unchanged source data.
 
 - Daily Sales commission now displays as an integer in customer rows and grand totals, including preview, print and PDF output. Cent-based aggregation remains unchanged. Report checks, lint and build passed.
+
+- Sales now prompts in Myanmar with Yes/No before saving when the selected account is $CASH and payment differs from the total amount. Yes resumes the existing goal-warning/save flow; No or Escape closes only the prompt and preserves the current draft and inputs. Matching payments and other accounts retain the existing flow.
+- Validation: lint and production build passed for the cash payment confirmation.
+
+- Changing a slip customer now applies the destination account's configured Body/Goal commission to transferred lines and reprices their net amounts from the original gross stake. Daily Sales therefore reflects the new commission and amount. Actual received cash, winning-fee snapshots and original IDs are preserved; revision history records before/after values. Same-account saves preserve existing rates.
+- Regression checks cover Body/Goal transfers, Daily Sales rows/totals, legacy price recovery, preserved cash/history, unchanged-account saves and rejected transfers.
+- Validation passed: commission/transfer regressions, result reports, identity/filter checks, lint and production build.

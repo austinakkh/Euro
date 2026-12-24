@@ -249,3 +249,7 @@ The shared report cell formatter also treats ?????? as an integer display column
 winLoseReportPrint prepares integer payment cells and the payment total directly in the output document, in addition to shared rendering formatting. Totals aggregate original cents before any display rounding, and saved/source rows are preserved.
 
 Daily Sales formats commission with zero fraction digits in its shared cells builder, so rows and totals use integer display across all output paths. Commission is still calculated and aggregated in cents before rounding.
+
+SalesWorkspace gates Save with the existing ConfirmDialog for a selected $CASH account whose displayed payment and amount differ in integer cents. Confirmation resumes the normal scored-match checks; cancellation only dismisses the modal. This is a UI confirmation and does not change persisted payment semantics or the data service.
+
+Customer reassignment in changeSlip reads destination discount settings once and reprices each transferred line using its market-specific commission (blank means zero, consistent with Sales). The existing reprice helper uses saved gross unit prices or legacy inverse-commission recovery; an unavailable original price rejects the edit before storage mutation. Lines already assigned to the destination retain their captured rates. Reassignment preserves paidCents as actual cash and the existing winning fee; Calculate continues to own configured fee refresh. Daily Sales consumes the revised persisted amounts, and existing revision logging captures the transfer atomically.
