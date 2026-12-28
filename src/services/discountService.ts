@@ -6,11 +6,16 @@ export interface DiscountSettings {
   discount: string;
 }
 
+export const DEFAULT_WINNING_FEE_PERCENT = 5;
 const STORAGE_KEY = "euro_mock_discounts";
 export function getDiscountAccounts() {
   return [{ id: "$CASH", name: "$CASH" }, ...customerService.getAll().map(({ id, name }) => ({ id, name }))];
 }
-const EMPTY: DiscountSettings = { bodyCommission: "", goalCommission: "", discount: "" };
+const EMPTY: DiscountSettings = { bodyCommission: "0", goalCommission: "0", discount: "" };
+
+function commissionRate(value: string) {
+  return Number(value) === 0 ? "0" : Number(value).toFixed(2);
+}
 
 function validate(settings: DiscountSettings) {
   for (const value of [settings.bodyCommission, settings.goalCommission]) {
@@ -24,7 +29,7 @@ function validate(settings: DiscountSettings) {
   }
 }
 
-function get(accountId: string): DiscountSettings {
+function getStored(accountId: string): DiscountSettings {
   const raw = localStorage.getItem(STORAGE_KEY);
   if (!raw) return { ...EMPTY };
   const records: unknown = JSON.parse(raw);
@@ -34,6 +39,16 @@ function get(accountId: string): DiscountSettings {
   if (!value || typeof value !== "object" || !("bodyCommission" in value) || !("goalCommission" in value) || !("discount" in value) || typeof value.bodyCommission !== "string" || typeof value.goalCommission !== "string" || typeof value.discount !== "string") throw new Error("Unable to read saved discounts.");
   const settings = { bodyCommission: value.bodyCommission, goalCommission: value.goalCommission, discount: value.discount };
   validate(settings);
+  if (Number(settings.bodyCommission) === 0) settings.bodyCommission = "0";
+  if (Number(settings.goalCommission) === 0) settings.goalCommission = "0";
+  return settings;
+}
+
+function get(accountId: string): DiscountSettings {
+  const settings = getStored(accountId);
+  if (accountId === "$CASH" && !settings.discount.trim()) {
+    settings.discount = String(DEFAULT_WINNING_FEE_PERCENT);
+  }
   return settings;
 }
 
@@ -44,13 +59,13 @@ function save(accountId: string, settings: DiscountSettings) {
   const records: unknown = raw ? JSON.parse(raw) : {};
   if (!records || typeof records !== "object" || Array.isArray(records)) throw new Error("Unable to read saved discounts.");
   const normalized: DiscountSettings = {
-    bodyCommission: settings.bodyCommission.trim() ? Number(settings.bodyCommission).toFixed(2) : "",
-    goalCommission: settings.goalCommission.trim() ? Number(settings.goalCommission).toFixed(2) : "",
-    discount: Number(settings.discount).toFixed(2),
+    bodyCommission: commissionRate(settings.bodyCommission),
+    goalCommission: commissionRate(settings.goalCommission),
+    discount: settings.discount.trim() ? Number(settings.discount).toFixed(2) : "",
   };
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...records, [accountId]: normalized }));
 }
 
-export const discountService = { get, save };
+export const discountService = { get, getStored, save };
 
 

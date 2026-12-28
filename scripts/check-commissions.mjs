@@ -34,12 +34,19 @@ const { discountService } = load("src/services/discountService.ts");
 const { calculateSalePayment, createTemporarySaleItem } = load("src/services/salesDraft.ts");
 const { calculateSalePayout } = load("src/services/salePayout.ts");
 const { salesService } = load("src/services/salesService.ts");
+assert.equal(discountService.get("$CASH").bodyCommission, "0");
+localStorage.setItem("euro_mock_discounts", JSON.stringify({
+  "$CASH": { bodyCommission: "", goalCommission: " ", discount: "5" },
+}));
+assert.equal(discountService.get("$CASH").bodyCommission, "0");
+assert.equal(discountService.get("$CASH").goalCommission, "0");
 for (const discount of ["7.5", "0"]) {
   discountService.save("$CASH", { bodyCommission: "", goalCommission: "", discount });
   const saved = discountService.get("$CASH");
   assert.equal(saved.discount, Number(discount).toFixed(2));
-  assert.equal(saved.bodyCommission, "");
-  assert.equal(saved.goalCommission, "");
+  assert.equal(saved.bodyCommission, "0");
+  assert.equal(saved.goalCommission, "0");
+  assert.equal(calculateSalePayment("1000", "100", saved.bodyCommission), "100000.00");
 }
 discountService.save("$CASH", { bodyCommission: "2", goalCommission: "5", discount: "5" });
 const settings = discountService.get("$CASH");
@@ -150,6 +157,17 @@ assert.equal(dailyTransfer.rows[0][6], "190,000");
 assert.equal(dailyTransfer.summary.totals[5], "10,000");
 assert.equal(dailyTransfer.summary.paid, "200,000");
 const { changeSlip } = load("src/services/slips.ts");
+discountService.save("$CASH", { bodyCommission: "", goalCommission: "0", discount: "5" });
+const zeroSlip = changeSlip(transferred, { kind: "customer", accountId: "$CASH" });
+for (const line of zeroSlip.items) {
+  assert.equal(line.commission, 0);
+  assert.equal(line.payment, 100000);
+}
+localStorage.setItem(`euro_mock_saved_sales:${date}`, JSON.stringify([zeroSlip]));
+const zeroReport = dailySales([date], new Map(), "$CASH");
+assert.equal(zeroReport.rows[0][5], "0");
+assert.equal(zeroReport.rows[0][6], "200,000");
+localStorage.setItem(`euro_mock_saved_sales:${date}`, JSON.stringify([{ ...transferred, ...onlyTransfer }]));
 const legacyTransfer = changeSlip({ ...transfer, items: [{ ...transferBody, unitPrice: undefined }] },
   { kind: "customer", accountId: customer.id });
 assert.equal(legacyTransfer.items[0].payment, 97000);

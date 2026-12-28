@@ -253,3 +253,17 @@ Daily Sales formats commission with zero fraction digits in its shared cells bui
 SalesWorkspace gates Save with the existing ConfirmDialog for a selected $CASH account whose displayed payment and amount differ in integer cents. Confirmation resumes the normal scored-match checks; cancellation only dismisses the modal. This is a UI confirmation and does not change persisted payment semantics or the data service.
 
 Customer reassignment in changeSlip reads destination discount settings once and reprices each transferred line using its market-specific commission (blank means zero, consistent with Sales). The existing reprice helper uses saved gross unit prices or legacy inverse-commission recovery; an unavailable original price rejects the edit before storage mutation. Lines already assigned to the destination retain their captured rates. Reassignment preserves paidCents as actual cash and the existing winning fee; Calculate continues to own configured fee refresh. Daily Sales consumes the revised persisted amounts, and existing revision logging captures the transfer atomically.
+
+### Bettor wins in result reports
+
+For negative house percentages, settleHouseLine uses settleResult's payout less principal to obtain winnings after the fee. Commission applies to those net winnings for a full win and to gross stake for a partial win. The report records the negative sum of net winnings and commission. This supersedes the previous negative-line formula. Positive and zero outcomes retain their existing calculation.
+
+- Report Details uses settleDetailLine with the shared gross stake and match outcome. Positive results deduct saved commission on the gain. Negative results deduct the winning fee minus saved commission from the loss magnitude before restoring the negative sign. Neither includes principal. Slip and customer reports retain settleHouseLine and may differ from the detail total.
+
+- Report Details always uses zero commission for $CASH. Historical commission still recovers the gross stake when a legacy sale lacks a unit price. Only negative cash results use the winning fee.
+
+- Sales reads the effective $CASH fee from discountService. Missing or blank means 5%, while explicit zero remains zero. Calculate stores explicit fees for all reports and snapshots the default separately for cash detail rows. Older object snapshots lacking a cash fee use the same detail default. Score-only snapshots retain captured rates. No existing sale is rewritten.
+
+- The discount service represents blank and zero Body/Goal commission settings as the string 0. Sales and slip transfers convert these settings to numeric rates. Existing slip snapshots and winning fee settings remain independent.
+
+- Win Lose sorts filtered rows across dates by displayed account name with $CASH first. Stable sorting preserves within-account order. Row numbers are assigned before pagination and printing, independently of saved slip numbers.

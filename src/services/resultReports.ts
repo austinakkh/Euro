@@ -1,11 +1,11 @@
 import { matchService } from "./matchService";
 import type { Match } from "../types/match";
 import { salesService } from "./salesService";
-import { discountService } from "./discountService";
+import { DEFAULT_WINNING_FEE_PERCENT, discountService } from "./discountService";
 
 const prefix = "euro_result_reports:";
 
-function readCalculation(date: string): { matches: string; winningFees: Map<string, number> } | undefined {
+function readCalculation(date: string, detail = false): { matches: string; winningFees: Map<string, number> } | undefined {
   const raw = localStorage.getItem(prefix + date);
   if (!raw) return undefined;
   try {
@@ -19,12 +19,17 @@ function readCalculation(date: string): { matches: string; winningFees: Map<stri
       if (typeof fee !== "number" || !Number.isFinite(fee) || fee < 0 || fee > 100) return undefined;
       winningFees.set(id, fee);
     }
+    if (detail && !winningFees.has("$CASH")) {
+      const fee = "cashDetailFee" in stored ? stored.cashDetailFee : DEFAULT_WINNING_FEE_PERCENT;
+      if (typeof fee !== "number" || !Number.isFinite(fee) || fee < 0 || fee > 100) return undefined;
+      winningFees.set("$CASH", fee);
+    }
     return { matches: stored.matches, winningFees };
   } catch { return undefined; }
 }
 
-export function getCalculatedWinningFees(date: string): ReadonlyMap<string, number> {
-  return readCalculation(date)?.winningFees ?? new Map();
+export function getCalculatedWinningFees(date: string, detail = false): ReadonlyMap<string, number> {
+  return readCalculation(date, detail)?.winningFees ?? new Map();
 }
 
 // A change to a fixture or score requires another Calculate click.
@@ -51,14 +56,16 @@ export function enableResultReports(date: string) {
   });
   const accounts = new Set(salesService.getBySchedule(date).flatMap(slip => slip.items.map(item => item.accountId)));
   const winningFees: Record<string, number> = {};
+  let cashDetailFee: number | undefined;
   for (const account of accounts) {
-    const fee = discountService.get(account).discount;
+    const fee = discountService.getStored(account).discount;
     if (fee.trim() !== "") winningFees[account] = Number(fee);
+    else if (account === "$CASH") cashDetailFee = DEFAULT_WINNING_FEE_PERCENT;
   }
   // Calculate confirms displayed scores and the account's currently configured fee.
   if (changed) matchService.saveAll(prepared);
   localStorage.setItem(prefix + date, JSON.stringify({
-    matches: snapshot(prepared.filter(match => match.scheduleDate === date)), winningFees,
+    matches: snapshot(prepared.filter(match => match.scheduleDate === date)), winningFees, cashDetailFee,
   }));
 }
 

@@ -1,9 +1,9 @@
 import type { ReportDocument } from "./reportPdf";
 
-export const detailPrintWidths = [5, 8, 18, 12, 7, 10, 7, 12, 8, 5, 8];
+export const detailPrintWidths = [5, 10, 17, 11, 8, 9, 7, 11, 9, 5, 8];
 const numbers = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
-/** Format a print copy; keep report values and on-screen rows unchanged. */
+/** Format a copy for the grid and print preview, preserving raw report rows. */
 export function detailReportPrint(columns: readonly string[], rows: string[][], subtitle: string): ReportDocument {
   let totalCents = 0;
   let complete = true;
@@ -18,7 +18,7 @@ export function detailReportPrint(columns: readonly string[], rows: string[][], 
     return index === 9 ? value.toFixed(2) : numbers.format(value);
   }));
   return {
-    title: "အလျှော် စာရင်း", subtitle, columns, rows: formatted,
+    title: "Report Details", subtitle, columns, rows: formatted,
     detailPrint: { total: complete ? numbers.format(totalCents / 100) : "—" },
   };
 }

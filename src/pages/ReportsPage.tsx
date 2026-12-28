@@ -37,7 +37,7 @@ function ReportTable({ index, report }: { index: number; report: ReportDocument 
     `euro_ui_report_columns_v1_${index}`, defaults, columns.map((_, i) => i === 0 ? 36 : 60),
   );
   return <>
-    <div className="report-grid" key={page}>
+    <div className={report.detailPrint ? "report-grid detail-grid" : "report-grid"} key={page}>
       <table ref={tableRef} className="report-table resizable-table" data-resizing={dragging} aria-label={report.title}>
         <colgroup>{columnWidths.map((width, i) => <col key={i} style={{ width }} />)}</colgroup>
         <ResizableTableHeader columns={columns.map(label => ({ label }))} resize={header} />
@@ -128,9 +128,11 @@ export default function ReportsPage() {
         return;
       }
       const rows = reportRows(index, dates, names, account, min, max, identity);
-      const subtitle = [dateLabel(from), dateLabel(to), names.get(account) ?? "All", scope].filter(Boolean).join("   /   ");
+      const subtitle = index === 0
+        ? [`From ${dateLabel(from)} To ${dateLabel(to)}`, names.get(account), scope].filter(Boolean).join("   /   ")
+        : [dateLabel(from), dateLabel(to), names.get(account) ?? "All", scope].filter(Boolean).join("   /   ");
       const report = { title: index === 1 || index === 2 ? label : title + "   " + label, subtitle, columns, rows };
-      if (!print && index !== 3) setTable(report);
+      if (!print && index !== 3) setTable(index === 0 ? detailReportPrint(columns, rows, subtitle) : report);
       else setResult({ report: index === 0 ? detailReportPrint(columns, rows, subtitle)
         : index === 1 ? winLoseReportPrint(report) : index === 2 ? reportWithTotals(report, [4, 5]) : report, print });
     } catch {

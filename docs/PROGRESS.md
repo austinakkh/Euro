@@ -573,3 +573,19 @@ Status: Completed
 - Changing a slip customer now applies the destination account's configured Body/Goal commission to transferred lines and reprices their net amounts from the original gross stake. Daily Sales therefore reflects the new commission and amount. Actual received cash, winning-fee snapshots and original IDs are preserved; revision history records before/after values. Same-account saves preserve existing rates.
 - Regression checks cover Body/Goal transfers, Daily Sales rows/totals, legacy price recovery, preserved cash/history, unchanged-account saves and rejected transfers.
 - Validation passed: commission/transfer regressions, result reports, identity/filter checks, lint and production build.
+
+- Corrected signed bettor wins across detail, slip and customer reports. Result report regressions passed for a 100,000 stake with 5% fee and 2% commission at both -100% (-96,900) and -20% (-21,000), including checks for totals and missing fees.
+
+- Updated Report Details grid and print formatting and isolated its net result calculation. Verified full, partial and zero outcomes, report totals and unchanged slip/customer calculations. Result and identity tests, lint and production build passed.
+
+- Corrected negative Report Details rows to deduct winning fee minus commission on the full or partial result. Verified a 5% fee and 2% commission give -48,500 at -100% and -29,100 at -60% on 50,000.
+
+- Updated $CASH detail settlement to ignore commission. Verified positive and negative full and partial results, calculated fee precedence, legacy stake recovery and printed totals.
+
+- Reproduced the six-row report total of -28,400 with blank $CASH settings. Verified the shared 5% default gives -25,400 and explicit zero still gives the original cash amounts. Report tests, lint and production build passed.
+
+- Applied the cash fee default to new sales and repeated calculations. Verified fee changes, repeated calculation, snapshot stability, blank and explicit zero settings. Report and commission checks, lint and build passed.
+
+- Commission inputs display 0 for missing or cleared rates. Verified legacy blanks, saved zero rates, full sale amounts, Body and Goal slip transfers and Daily Sales totals. Commission and report checks, lint and production build passed.
+
+- Win Lose now lists $CASH first and other accounts alphabetically. Verified numbering across dates, slip range filters and preserved slip numbers. Report checks, lint and production build passed.

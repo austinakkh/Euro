@@ -9,7 +9,7 @@ export interface CustomerTotals {
   known: boolean;
 }
 
-/** Group actual amounts by the line's house outcome, including the original stake. */
+/** Group signed amounts by the line's house outcome. */
 export function addCustomerSlip(totals: Map<string, CustomerTotals>, items: TemporarySaleItem[],
   matches: Map<number, Match>, date: string, paidCents?: number) {
   const ids = new Set(items.map(item => item.accountId));

@@ -1,11 +1,11 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import SaveConfirmation from "../SaveConfirmation";
 import { BadgePercent, Save, RefreshCw, CircleX, X } from "lucide-react";
-import { getDiscountAccounts, discountService } from "../../services/discountService";
+import { DEFAULT_WINNING_FEE_PERCENT, getDiscountAccounts, discountService } from "../../services/discountService";
 import type { DiscountSettings } from "../../services/discountService";
 import "../../styles/discount.css";
 
-const DEFAULT_DISCOUNT_SETTINGS: DiscountSettings = { bodyCommission: "", goalCommission: "", discount: "5" };
+const DEFAULT_DISCOUNT_SETTINGS: DiscountSettings = { bodyCommission: "0", goalCommission: "0", discount: String(DEFAULT_WINNING_FEE_PERCENT) };
 
 function getFormSettings(id: string): DiscountSettings {
   const settings = discountService.get(id);
@@ -64,6 +64,10 @@ const dialog = dialogRef.current;
           if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
           event.preventDefault();
           if (!event.repeat) fieldRefs.current[(index + 1) % 3]?.focus();
+        }} onBlur={event => {
+          if (field !== "discount" && !event.currentTarget.value.trim()) {
+            setSettings(current => ({ ...current, [field]: "0" }));
+          }
         }} onChange={event => { setSettings({ ...settings, [field]: event.target.value }); setStatus(""); setError(""); }} /></label>)}</div>
         {error && <p className="discount-error" role="alert">{error}</p>}
         <div className="discount-buttons">
