@@ -46,16 +46,18 @@ function getSession(): IdentitySession | null {
   const raw = sessionStorage.getItem(sessionKey);
   if (!raw) return null;
   try {
-    const saved = JSON.parse(raw) as { operatorId: string; machineId: string; version: number };
+    const saved = JSON.parse(raw) as { operatorId: string; machineId: string; version: number; startedAt?: number };
     const data = read();
     const user = data.operators.find(item => item.active && item.id === saved.operatorId && item.version === saved.version);
     const machine = data.machines.find(item => item.active && item.id === saved.machineId);
-    return user && machine ? { operatorId: user.id, operatorName: user.name, machineId: machine.id, machineName: machine.name } : null;
+    const startedAt = typeof saved.startedAt === "number" && Number.isFinite(new Date(saved.startedAt).getTime())
+      ? saved.startedAt : undefined;
+    return user && machine ? { operatorId: user.id, operatorName: user.name, machineId: machine.id, machineName: machine.name, startedAt } : null;
   } catch { return null; }
 }
 function establish(user: Operator, machine: NamedIdentity) {
   localStorage.setItem(machineKey, machine.id);
-  sessionStorage.setItem(sessionKey, JSON.stringify({ operatorId: user.id, machineId: machine.id, version: user.version }));
+  sessionStorage.setItem(sessionKey, JSON.stringify({ operatorId: user.id, machineId: machine.id, version: user.version, startedAt: Date.now() }));
   notify();
   return getSession()!;
 }
@@ -75,7 +77,8 @@ function getActor(): RecordIdentity {
   if (!read().operators.length) return {};
   const session = getSession();
   if (!session) throw new Error("စာရင်းသိမ်းရန် စက်ကိုင် account ဖြင့် Login ဝင်ပါ။");
-  return session;
+  const { operatorId, operatorName, machineId, machineName } = session;
+  return { operatorId, operatorName, machineId, machineName };
 }
 async function bootstrap(username: string, password: string, machineName: string) {
   checkName(username, []); checkName(machineName, []);

@@ -2,6 +2,7 @@ export interface ReportDocument {
   title: string;
   subtitle: string;
   columns: readonly string[];
+  widths?: readonly number[];
   rows: string[][];
   summary?: { totals: string[]; paid: string; balance: string };
   detailPrint?: { total: string };

@@ -3,6 +3,7 @@ import type { ReportDocument } from "../../services/reportPdf";
 import { detailPrintWidths } from "../../services/detailReportPrint";
 import { paginateReportRows, type ReportPageRange } from "../../services/reportPagination";
 import { formatIntegerReportAmount, formatReportCell } from "../../utils/reportAmounts";
+import ReportCell from "./ReportCell";
 
 function Paper({ report, start, end, heading, footer, measure = false, page, count }: {
   report: ReportDocument; start: number; end: number; heading: boolean; footer: boolean;
@@ -12,11 +13,12 @@ function Paper({ report, start, end, heading, footer, measure = false, page, cou
   return <article className={`report-paper${report.summary ? " daily-paper" : report.detailPrint ? " detail-paper" : customer ? " customer-paper" : report.tableFooter ? " win-lose-paper" : ""}${measure ? " report-measure" : ""}`}>
     {heading && <div className="report-document-heading"><h1>{report.title}</h1><p>{report.subtitle}</p></div>}
     <table className="report-table report-paper-table">
+      {report.widths && <colgroup>{report.widths.map((width, i) => <col key={i} style={{ width: width + "%" }} />)}</colgroup>}
       {report.detailPrint && <colgroup>{detailPrintWidths.map((width, i) => <col key={i} style={{ width: `${width}%` }} />)}</colgroup>}
       {customer && <colgroup>{[5, 20, 18, 18, 18, 21].map((width, i) => <col key={i} style={{ width: `${width}%` }} />)}</colgroup>}
       <thead><tr>{report.columns.map(column => <th key={column}>{column}</th>)}</tr></thead>
       <tbody data-report-rows>{report.rows.slice(start, end).map((row, i) => <tr key={start + i}>
-        {row.map((cell, j) => <td key={j}>{formatReportCell(report.columns[j], cell)}</td>)}
+        {row.map((cell, j) => <td key={j}><ReportCell column={report.columns[j]} value={cell} /></td>)}
       </tr>)}</tbody>
       {footer && report.summary && <tbody data-report-footer>
         <tr>{report.summary.totals.map((cell, i) => <td key={i}>{cell}</td>)}</tr>

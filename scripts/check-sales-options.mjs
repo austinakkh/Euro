@@ -16,7 +16,8 @@ function load(filename) {
   const code = ts.transpileModule(fs.readFileSync(absolute, "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
   }).outputText;
-  vm.runInNewContext(code, { module, exports: module.exports, localStorage, require: name => name.endsWith(".css") ? {} : require(name) }, { filename: absolute });
+  vm.runInNewContext(code, { module, exports: module.exports, localStorage, require: name => name.endsWith(".css") ? {} :
+    name.startsWith(".") ? load(path.resolve(path.dirname(absolute), name + ".ts")) : require(name) }, { filename: absolute });
   return module.exports;
 }
 const { getSalesOptions, saveSalesOptions } = load("src/services/salesOptions.ts");
@@ -54,3 +55,17 @@ const batch = { id: "demo", slipNumber: 130, scheduleDate: "2026-12-22", savedAt
 const html = renderToStaticMarkup(createElement(SaleReceipt, { batch, accounts: [{ id: "customer", name: "kzh" }] }));
 for (const expected of ["EURO", "kzh", "22/12/2026", "Slip: ", "130", "Copy[1]", "Host[—]", "မြန်မာအသင်း", "[*]", "[O]", "0(-80)", "2(-50)", "Total Units", "300", "Thank You."]) assert.ok(html.includes(expected), expected);
 console.log("Sale option persistence, kickoff/invalid-date/midnight filtering and receipt content checks passed.");
+
+const { printerDefaults, savePrinterSettings, readPrinterSettings } = load("src/services/printerSettings.ts");
+const settings = printerDefaults();
+settings.company = "My Club";
+settings.slots[0].size = 22;
+settings.slots[4].field = "None";
+assert.equal(readPrinterSettings(), null);
+savePrinterSettings(settings);
+assert.equal(readPrinterSettings().company, "My Club");
+assert.throws(() => savePrinterSettings({ ...settings, width: 0 }));
+const configured = renderToStaticMarkup(createElement(SaleReceipt, { batch, accounts: [] }));
+for (const part of ["My Club", "font-size:22px", "width:50mm", "margin-left:10mm", "margin-top:10mm", "Total Units"]) assert.ok(configured.includes(part), part);
+assert.ok(!configured.includes("Copy[1]"));
+console.log("Printer settings and customized receipt passed.");

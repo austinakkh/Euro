@@ -1,0 +1,68 @@
+.sales-change {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 320px;
+  color: #193950;
+  background: #fff;
+  font: 13px "Myanmar Text", "Segoe UI", sans-serif;
+}
+.change-tools, .change-filters, .change-times, .change-actions, .sales-change label, .change-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.change-tools {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  padding: 10px;
+  gap: 5px 10px;
+  background: linear-gradient(#f9fcff, #e4f1fa);
+  border-bottom: 1px solid #95bdd8;
+}
+.change-tools fieldset { margin: 0; min-width: 0; padding: 6px; border: 1px solid #acc4d4; }
+.change-tools .change-filters { flex-basis: 100%; border: 0; padding: 0; flex-wrap: wrap; }
+.change-filters select { width: clamp(135px, 13vw, 190px); }
+.change-filters label:first-child select { width: clamp(210px, 22vw, 320px); }
+.sales-change :is(input:not([type=checkbox]), select) { height: 28px; border: 1px solid #9bbdd6; background: white; padding: 1px 4px; color: #193950; }
+.sales-change input:is(:disabled, :read-only):not([type=checkbox]) { background: #edf3f8; }
+.change-odds { display: grid; grid-template-columns: auto auto; gap: 4px 8px; }
+.change-odds > div { display: grid; grid-template-columns: 74px 48px 56px; align-items: center; gap: 4px; }
+.change-odds input[readonly] { width: 100%; text-align: right; }
+.change-odds label { grid-area: 1 / 2; }
+.change-times { min-height: 78px; flex-wrap: wrap; }
+.change-actions { flex-wrap: wrap; padding-bottom: 4px; }
+.change-actions button {
+  height: 42px;
+  padding: 3px 9px;
+  background: linear-gradient(#e8f8ff, #9ed5f3);
+  border: 1px solid #89b4d0;
+  border-radius: 3px;
+  color: inherit;
+  font-weight: 600;
+}
+.change-actions button:first-child { background: linear-gradient(#fff3e2, #ffbd74); }
+.change-actions button:nth-child(2) svg { color: #ad650d; }
+.change-actions button:last-child svg { color: #b12331; }
+.change-actions button:disabled { opacity: .55; cursor: default; }
+.change-actions button:enabled:hover { border-color: #2267a1; }
+.change-scroll { flex: 1; overflow: auto; }
+.change-scroll table { width: 100%; min-width: 940px; table-layout: fixed; border-spacing: 0; text-align: center; }
+.change-scroll :is(th, td) { border: solid #c3d9e7; border-width: 0 1px 1px 0; padding: 2px; height: 28px; overflow-wrap: anywhere; }
+.change-scroll th, .change-scroll td:first-child { background: linear-gradient(#dcf4ff, #86c7ec); color: #173c57; }
+.change-scroll th { position: sticky; top: 0; }
+.change-scroll th:first-child { width: 18px; }
+.change-scroll th:nth-child(2) { width: 21%; }
+.change-scroll th:nth-child(3) { width: 15%; }
+.change-scroll th:nth-child(5) { width: 5%; }
+.change-scroll th:nth-child(9), .change-scroll th:nth-child(10) { width: 11%; }
+.change-scroll tr[tabindex] { cursor: pointer; }
+.change-scroll .active { background: #175cb9; color: white; }
+.change-scroll :is(input:not([type=checkbox]), select) { width: 100%; text-align: center; }
+.sales-change [role=status] { padding: 4px 10px; background: #fff4d9; }
+.sales-change .slip-pager { position: static; display: flex; gap: 8px; align-items: center; justify-content: center; padding: 4px; }
+@media (max-width: 1120px) {
+  .change-tools { padding: 5px; gap: 4px; font-size: 12px; }
+  .change-actions button { padding: 2px 5px; gap: 3px; height: 35px; }
+  .change-actions svg { width: 18px; }
+}

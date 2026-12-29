@@ -31,6 +31,16 @@ function load(filename) {
 }
 
 const { firstPendingSchedule, enableResultReports } = load("src/services/resultReports.ts");
+{
+  const { extraMessage, smsDraft } = load("src/utils/extraUnits.ts");
+  const fixture = { time: "18:00:00", hdp: "0(-80)", overUnder: "3(60)" };
+  const preview = extraMessage(fixture, "Fiorentina -Vs- Bologna", { body: 39300, goal: -164700 });
+  assert.equal(preview, "[6:00 PM]\nFiorentina -Vs- Bologna\n[Body] = 39300(H)  [0(-80)H]\n[Goal] = 164700(U)  [3(60)]");
+  const other = extraMessage({ ...fixture, homeFavorite: false }, "A -Vs- B", { body: -1, goal: 2 });
+  assert.ok(other.includes("1(A)  [0(-80)A]") && other.includes("2(O)"));
+  assert.equal(smsDraft(" +95 9-123 ", preview), "sms:+959123?body=" + encodeURIComponent(preview));
+  assert.equal(smsDraft("123?body=other", preview), undefined);
+}
 const { dailySales } = load("src/services/dailySales.ts");
 const dates = ["2026-12-20", "2026-12-21"];
 const match = { id: 1, scheduleDate: dates[0], homeTeamId: 1, awayTeamId: 2, homeGoals: 1, awayGoals: 0 };
@@ -47,11 +57,44 @@ enableResultReports(dates[0]);
 assert.equal(firstPendingSchedule(dates), undefined);
 console.log("Report schedule checks passed.");
 
+{
+  const { matchService } = load("src/services/matchService.ts");
+  const blank = { ...match, end: false, homeGoals: undefined, awayGoals: undefined };
+  matchService.saveAll([match, { ...blank, id: 2 }, { ...blank, id: 3 },
+    { ...blank, id: 4, scheduleDate: dates[1], homeGoals: 2 }]);
+  matchService.updateScore(2, "homeGoals", 0);
+  for (let pass = 0; pass < 2; pass++) {
+    enableResultReports(dates[0]);
+    assert.deepEqual(Array.from(matchService.getAll(), row => row.end), [true, true, false, false]);
+  }
+  matchService.saveAll([{ ...match, awayGoals: 2 }]);
+  enableResultReports(dates[0]);
+}
+
 const body = { id: "b", accountId: "a", matchId: 1, matchName: "A -vs- B", teamName: "A",
   type: "Body", direction: "up", teamId: 1, units: 710000, unitPrice: 100, payment: 69580000,
   hdp: "1(0)", score: "0-0", odd: 1, commission: 2 };
 const goal = { ...body, id: "g", type: "Under", direction: "down", teamId: null, teamName: "Under",
   units: 840000, payment: 82320000 };
+{
+  const { matchReport } = load("src/services/matchReport.ts");
+  const home = { ...body, units: 135850 };
+  const away = { ...body, id: "away", teamId: 2, units: 96550, direction: "down" };
+  const batches = [
+    { scheduleDate: dates[0], items: [home, away, goal, { ...body, matchId: 2 }] },
+    { scheduleDate: dates[1], items: [body] },
+  ];
+  const teams = matchReport(match, false, batches);
+  assert.equal(teams.left.total, 135850);
+  assert.equal(teams.right.total, 96550);
+  assert.equal(teams.left.extra, 39300);
+  assert.equal(teams.right.extra, 0);
+  const goals = matchReport(match, true, batches);
+  assert.equal(goals.left.rows.length, 0);
+  assert.equal(goals.right.extra, goal.units);
+  const tied = matchReport(match, false, [{ scheduleDate: dates[0], items: [home, { ...away, units: home.units }] }]);
+  assert.equal(tied.left.extra + tied.right.extra, 0);
+}
 function store(date, items, paidCents) {
   localStorage.setItem("euro_mock_saved_sales:" + date, JSON.stringify([
     { id: date, scheduleDate: date, savedAt: date, items, paidCents },
@@ -73,6 +116,11 @@ console.log("Daily Sales totals and account filters passed.");
 
 const { settleResult } = load("src/services/resultSettlement.ts");
 const { reportRows } = load("src/services/reportRows.ts");
+const bettorRows = reportRows("bettor", dates, names, "a", 1, 100);
+assert.equal(bettorRows.length, 2);
+assert.deepEqual(Array.from(bettorRows[0].slice(2, 9)), ["A", "ဘော်ဒီ", "↑", "710000", "1(0)", "1.00", "2.00"]);
+assert.equal(bettorRows[1][4], "↓");
+assert.equal(reportRows("bettor", dates, names, "other", 1, 100).length, 0);
 const bet = { ...body, units: 100, payment: 10000, hdp: "1(20)", winningFeePercent: 5 };
 const fixture = { ...match, homeGoals: 1, awayGoals: 0 };
 const lower = { ...bet, id: "lower", direction: "down", teamId: 2 };
@@ -438,6 +486,7 @@ assert.equal(settleHouseLine({ ...twoThousandUnits, winningFeePercent: 2 }, hous
 localStorage.setItem("euro_mock_matches", JSON.stringify([houseLossFixture]));
 store(dates[0], [twoThousandUnits], 0);
 assert.equal(reportRows(0, [dates[0]], names, "", 1, 100)[0][7], "-196000.00");
+assert.equal(reportRows("bettor", [dates[0]], names, "", 1, 100)[0][10], "-196000.00");
 assert.equal(reportRows(1, [dates[0]], names, "", 1, 100)[0][4], "-195700.00");
 assert.equal(reportRows(2, [dates[0]], names, "", 1, 100)[0][3], "-195700.00");
 console.log("Full bettor win uses fee less commission in Report Details.");

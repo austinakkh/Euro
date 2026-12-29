@@ -26,7 +26,11 @@
 .results-source iframe { flex: 1; min-height: 0; border: 0; background: white; }
 .results-source > a { padding: 4px 10px; font-size: 11px; }
 .results-source-empty { padding: 20px; color: #61778a; }
-@media (max-width: 900px) { .results-page { grid-template-columns: minmax(0, 1fr); } .results-source { display: none; } }
+@media screen and (max-width: 900px) {
+  .results-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(270px, 1fr) auto; overflow: auto; }
+  .results-source iframe { flex: none; height: 45dvh; }
+  .results-source-empty { margin: 0; padding: 4px 10px; }
+}
 @media print { .ribbon, .title-bar, .results-source, .results-actions, .results-pagination { display: none; } .results-page { display: block; height: auto; } .results-table-scroll { overflow: visible; } }
 
 

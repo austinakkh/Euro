@@ -72,7 +72,7 @@ function editDetail(date: string, item: TemporarySaleItem, values: DetailValues)
   const choice = teamChoices(date, item).find(option => option.value === values.team);
   if (!choice) throw new Error("အသင်း ရွေးချယ်ပါ။");
   const next = reprice(item, validateSaleUnits(values.units), percent(values.commission));
-  const fee = percent(values.fee);
+  const fee = values.fee === "" && item.winningFeePercent === undefined ? undefined : percent(values.fee);
   return {
     ...next, type: choice.type, teamId: choice.teamId, teamName: choice.name, direction: choice.direction,
     hdp: validateSaleOdds(values), odd: Number(values.odd),

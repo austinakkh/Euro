@@ -9,6 +9,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowBigUp, ArrowBigDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useScheduleMatches } from "../../hooks/useScheduleMatches";
 import { formatMatchTime } from "../../utils/matchDisplay";
+import { formatBalance } from "../../utils/extraUnits";
 
 export default function SalesMatchTable({ selectedId, onSelectRow, scheduleDate, onSelectTeam, onOddsChanged, onFavoriteChanged, balances, balancesUnavailable, filter }: { selectedId: number | null; onSelectRow: (id: number | null) => void; balances: Map<number, SaleBalance>; balancesUnavailable: boolean; scheduleDate: string; onSelectTeam: (selection: SaleSelection) => void; onOddsChanged: (match: Match) => void; onFavoriteChanged: (match: Match) => void; filter: { hideByTime: boolean; now: number } }) {
   const { matches, visibleMatches, page, setPage, totalPages, teamName, refreshMatches } = useScheduleMatches(scheduleDate, filter);
@@ -110,10 +111,6 @@ export default function SalesMatchTable({ selectedId, onSelectRow, scheduleDate,
 
 
 
-function formatBalance(value: number, suffix: "H" | "O"): string {
-  const status = value < 0 ? (suffix === "H" ? "A" : "U") : suffix;
-  return `${Math.abs(value).toLocaleString("en-US", { useGrouping: false, maximumFractionDigits: 8 })}(${status})`;
-}
 
 function balanceColor(value: number): string {
   return value > 0 ? "sales-balance-upper" : value < 0 ? "sales-balance-lower" : "sales-balance-zero";

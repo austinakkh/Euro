@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FileSearch, X } from "lucide-react";
 import Pager, { size } from "../components/sales/SlipPager";
+import SlipDirection from "../components/sales/SlipDirection";
 import { getDiscountAccounts } from "../services/discountService";
 import { scheduleService } from "../services/scheduleService";
 import { salesService, type SlipRevision } from "../services/salesService";
@@ -18,7 +19,10 @@ const timestamp = new Intl.DateTimeFormat("en-GB", {
 });
 const fields = { units: "ယူနစ်", line: "ဂိုးကြော", adjustment: "ဈေး", commission: "ကော်မရှင်" };
 
+const lateTitle = "အချိန်ကျော်မှထပ်ထည့်ထားသောပွဲစဥ်များ";
+
 function reason({ change, before, after }: SlipRevision) {
+  if (change.kind === "lateSale") return lateTitle;
   if (!after) return "စလစ်ဖျက်သည်";
   if (change.kind === "customer") return "ထိုးသား/ဒိုင် ပြောင်းလဲသည်";
   if (change.kind === "detail") {
@@ -81,7 +85,7 @@ function Snapshot({ title, batch, names, changedId, deleted }: {
         <tbody>{batch?.items.slice(page * size, (page + 1) * size).map(item =>
           <tr key={item.id} className={item.id === changedId ? "active" : ""}>
             <td>{item.matchName}</td><td>{item.teamName}</td><td>{item.type === "Body" ? "ဘော်ဒီ" : "ဂိုးပေါင်း"}</td>
-            <td>{item.direction === "up" ? "↑" : "↓"}</td><td>{item.units}</td><td>{item.hdp}</td>
+            <td><SlipDirection direction={item.direction} /></td><td>{item.units}</td><td>{item.hdp}</td>
             <td>{item.odd.toFixed(2)}</td><td>{item.score}</td><td>{item.commission}</td>
           </tr>)}
           {deleted && <tr><td colSpan={9}>စလစ်ဖျက်ပြီးပါပြီ။</td></tr>}
@@ -138,8 +142,11 @@ export default function SaleLogPage() {
       </div>
     </section>
     <div className="log-snapshots" key={[date, account, index, selected?.changedAt].join("/")}>
+      {selected?.change.kind === "lateSale" ?
+        <Snapshot title={lateTitle} batch={selected.before} names={names} /> : <>
       <Snapshot title="မူရင်း" batch={selected?.before} names={names} changedId={changedId} />
       <Snapshot title="ပြင်ဆင်" batch={selected?.after} names={names} changedId={changedId} deleted={!!selected && !selected.after} />
+      </>}
     </div>
   </main>;
 }

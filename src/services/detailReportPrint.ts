@@ -18,7 +18,7 @@ export function detailReportPrint(columns: readonly string[], rows: string[][], 
     return index === 9 ? value.toFixed(2) : numbers.format(value);
   }));
   return {
-    title: "Report Details", subtitle, columns, rows: formatted,
+    title: "အလျှော်စာရင်း", subtitle, columns, rows: formatted,
     detailPrint: { total: complete ? numbers.format(totalCents / 100) : "—" },
   };
 }

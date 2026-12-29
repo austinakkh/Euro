@@ -92,7 +92,16 @@ function ResultsWorkspace({ scheduleDate }: { scheduleDate: string }) {
                 <td title={teamName(match.homeTeamId, myanmar)}>{teamName(match.homeTeamId, myanmar)}</td>
                 <td><GoalInput inputRef={node => { if (node) homeInputs.current.set(match.id, node); else homeInputs.current.delete(match.id); }} onFocused={() => setSelectedId(match.id)} onEnter={() => awayInputs.current.get(match.id)?.focus()} value={match.homeGoals ?? 0} label={`Home goals: ${teamName(match.homeTeamId, myanmar)}`} onSave={value => saveScore(match.id, "homeGoals", value)} onError={message => { setScoreError(message); setScoreStatus(""); }} /></td><td>-vs-</td><td><GoalInput inputRef={node => { if (node) awayInputs.current.set(match.id, node); else awayInputs.current.delete(match.id); }} onFocused={() => setSelectedId(match.id)} onEnter={() => focusNextRow(match.id)} value={match.awayGoals ?? 0} label={`Away goals: ${teamName(match.awayTeamId, myanmar)}`} onSave={value => saveScore(match.id, "awayGoals", value)} onError={message => { setScoreError(message); setScoreStatus(""); }} /></td>
                 <td title={teamName(match.awayTeamId, myanmar)}>{teamName(match.awayTeamId, myanmar)}</td>
-                <td><input type="checkbox" checked={match.end} disabled aria-label="End match" /></td>
+                <td><input type="checkbox" checked={!!match.end} aria-label="End match" onChange={event => {
+                  setScoreStatus("");
+                  try {
+                    matchService.setEnded(match.id, event.target.checked);
+                    refreshMatches();
+                    setScoreError("");
+                  } catch {
+                    setScoreError("ပွဲပြီးဆုံးမှု သိမ်းဆည်း၍ မရပါ။");
+                  }
+                }} /></td>
                 <td><input type="checkbox" checked={match.close} disabled aria-label="Close match" /></td>
               </tr>)}
               {matches.length === 0 && <tr><td colSpan={8}>{scheduleDate ? "No matches in this schedule." : "Select a schedule first."}</td></tr>}
@@ -144,11 +153,13 @@ function GoalInput({ value, label, onSave, onError, inputRef, onEnter, onFocused
 }) {
   const [draft, setDraft] = useState(String(value));
   const committed = useRef(value);
+  const edited = useRef(false);
   function commit() {
-    if (draft === String(committed.current)) return true;
+    if (!edited.current) return true;
+    edited.current = false;
     try {
       if (!/^\d+$/.test(draft)) throw new Error("ဂိုးအရေအတွက်ကို သုညနှင့်အထက် ကိန်းပြည့် ထည့်သွင်းပါ။");
-      if (Number(draft) !== committed.current) onSave(Number(draft));
+      onSave(Number(draft));
       committed.current = Number(draft);
       setDraft(String(Number(draft)));
       return true;
@@ -160,6 +171,7 @@ function GoalInput({ value, label, onSave, onError, inputRef, onEnter, onFocused
   }
   return <input ref={inputRef} className="results-goal-input" type="text" inputMode="numeric" aria-label={label} value={draft}
     onChange={event => setDraft(event.target.value)}
+    onInput={() => { edited.current = true; }}
     onFocus={event => { onFocused(); event.currentTarget.select(); }}
     onClick={event => { event.stopPropagation(); onFocused(); event.currentTarget.select(); }}
     onBlur={commit}
@@ -168,7 +180,7 @@ function GoalInput({ value, label, onSave, onError, inputRef, onEnter, onFocused
         event.preventDefault();
         if (!event.repeat && commit()) onEnter();
       }
-      if (event.key === "Escape") { event.preventDefault(); setDraft(String(committed.current)); }
+      if (event.key === "Escape") { event.preventDefault(); edited.current = false; setDraft(String(committed.current)); }
     }} />;
 }
 

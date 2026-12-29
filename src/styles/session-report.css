@@ -1,0 +1,46 @@
+.session-report {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 180px;
+  background: #fff;
+  color: #18344e;
+  font: 13px "Segoe UI", "Myanmar Text", sans-serif;
+}
+.session-grid { flex: 1; overflow: auto; }
+.session-grid table { width: 100%; min-width: 590px; table-layout: fixed; border-collapse: collapse; }
+.session-grid th, .session-grid td {
+  height: 30px;
+  padding: 2px 6px;
+  border: 1px solid #b6d1e1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.session-grid th, .session-grid td:first-child { background: linear-gradient(#e1f6ff, #8ccbeb); font-weight: 600; }
+.session-grid th:first-child { width: 20px; }
+.session-grid th:nth-child(2) { width: 24%; }
+.session-grid th:nth-child(4) { width: 33%; }
+.session-grid th:last-child { width: 20%; }
+.session-grid td:nth-child(2) { outline: 1px dotted #5e7788; outline-offset: -3px; }
+.session-grid td:last-child { padding: 0; }
+.session-report button { color: inherit; border: 1px solid #94bace; background: linear-gradient(#f9fcff, #d5e6ef); }
+.session-grid button { width: 100%; min-height: 29px; }
+.session-report footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 12px;
+  border-top: 6px solid #bce2f3;
+  background: #edf6fb;
+}
+.session-report footer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 106px;
+  height: 42px;
+  border-radius: 3px;
+  background: linear-gradient(#e5f7ff, #97d2f2);
+}
+.session-report footer svg { fill: #b32632; color: white; }
+.session-report button:hover { background: #b5e2fb; border-color: #4286af; }

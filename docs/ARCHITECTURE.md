@@ -1,4 +1,4 @@
-﻿# Architecture decisions
+# Architecture decisions
 
 ## Shared schedule selection and match views
 
@@ -267,3 +267,35 @@ For negative house percentages, settleHouseLine uses settleResult's payout less 
 - The discount service represents blank and zero Body/Goal commission settings as the string 0. Sales and slip transfers convert these settings to numeric rates. Existing slip snapshots and winning fee settings remain independent.
 
 - Win Lose sorts filtered rows across dates by displayed account name with $CASH first. Stable sorting preserves within-account order. Row numbers are assigned before pagination and printing, independently of saved slip numbers.
+
+### Late sales
+Results controls the match End flag. Sales capture ended lines once per new slip in the same write as the sale. These snapshots are independent of edit and deletion reconstruction. Mixed slips omit the whole-slip payment in the late snapshot.
+
+### Result calculation and End
+Score edits persist scoreEntered because calculation fills absent goals with zero. Legacy nonzero scores count as entered. Legacy 0-0 requires explicit input or manual End. Calculation preserves manual End and restores the previous match list on report write failure.
+
+### Bettor report
+The customer ribbon route shares the report page and detail settlement. Its separate row layout preserves slip numbers and uses the same column proportions for screen and paper.
+
+Slips and the bettor report share SlipDirection for consistent arrow size and colors.
+
+### Compact desktop layouts
+Screen-only media queries adjust control spacing and wrapping. Wide tables retain independent scrolling and short workspaces can scroll vertically. Print layouts are independent of the viewport breakpoints.
+
+### Match report
+The lazy-loaded competition report groups active saved sale lines by team ID for Body and by Over or Under for goals. Saved direction is retained for each arrow. Totals include all pages and require no result settlement.
+
+### Extra unit messages
+Use the Sales balance calculation and shared H/A and O/U formatting. Each fixture has its own selection even at identical kickoff times. The SMS draft uses a validated recipient and encoded preview text. The report does not persist phone numbers or track delivery.
+
+### Session report
+Login and initial setup capture the start timestamp in tab-scoped sessionStorage. The report reads IdentityContext and uses normal logout. Sale attribution excludes the timestamp. Other machines require a shared session service.
+
+### Sales changes
+The report reads the active schedule and displays fixture odds separately from saved line values. It uses the existing slip detail revision path and checks the selected line against current storage before saving. Time filters include both endpoints and allow overnight ranges.
+
+### Cleanup dialog
+The Settings route reads the existing schedule list. The native file picker displays a filename only. No file contents are imported and no data is deleted.
+
+### Receipt layout preferences
+Local browser storage holds validated receipt preferences. Before the first Update, missing or invalid preferences use the original receipt style. Configured width and upper-left offsets are in millimetres and fonts use CSS pixels. The browser controls physical print destinations.

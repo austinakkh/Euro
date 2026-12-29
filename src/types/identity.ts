@@ -5,7 +5,7 @@ export interface RecordIdentity {
   machineId?: string;
   machineName?: string;
 }
-export type IdentitySession = Required<RecordIdentity>;
+export type IdentitySession = Required<RecordIdentity> & { startedAt?: number };
 export interface IdentityFilter { operatorId?: string; machineId?: string }
 
 export function matchesIdentity(record: RecordIdentity, filter: IdentityFilter = {}) {

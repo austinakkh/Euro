@@ -116,6 +116,12 @@ export const matchService = {
   update,
   updateField,
   updateScore,
+  setEnded(id: number, end: boolean) {
+    const matches = getAll();
+    const current = matches.find(match => match.id === id);
+    if (!current) throw new Error("ပွဲစဉ်ကို ရှာမတွေ့ပါ။");
+    saveAll(matches.map(match => match === current ? { ...match, end } : match));
+  },
   setFavoriteTeam,
   remove,
 };
@@ -148,7 +154,7 @@ function updateScore(id: number, field: "homeGoals" | "awayGoals", value: number
   if (!matches.some(match => match.id === id)) {
     throw new Error("ပွဲစဉ်ကို ရှာမတွေ့ပါ။");
   }
-  saveAll(matches.map(match => match.id === id ? { ...match, [field]: value } : match));
+  saveAll(matches.map(match => match.id === id ? { ...match, [field]: value, scoreEntered: true } : match));
 }
 
 

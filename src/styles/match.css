@@ -294,3 +294,8 @@
 .match-ou {
   cursor: text !important;
 }
+@media screen and (max-width: 1000px) {
+  .match-actions, .match-main-actions { flex-wrap: wrap; gap: 4px; }
+  .match-main-actions { max-width: 100%; }
+  .match-action-button { height: 36px; padding: 3px 6px; gap: 3px; }
+}

@@ -187,7 +187,7 @@ function SalesWorkspace({ scheduleDate, unitPrice }: { scheduleDate: string; uni
   return <section className="sales-page">
     <header className="sales-title-bar">
       <span>Sale — {scheduleDate || "No schedule selected"}</span>
-      <SessionBadge />
+      <SessionBadge hasTemporarySales={items.length > 0} />
       {warning ? (
         <div className="sales-entry-error" role="alert" title={warning}>
           <TriangleAlert size={14} aria-hidden="true" />

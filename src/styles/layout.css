@@ -264,7 +264,7 @@
 
 .ribbon-field {
   display: grid;
-  grid-template-columns: auto 118px;
+  grid-template-columns: auto 132px;
   align-items: center;
 
   gap: 8px;
@@ -529,4 +529,31 @@
 
   color: #b91c1c;
   font-size: 12px;
+}
+
+@media screen and (max-width: 1280px) {
+  .ribbon-tab { min-width: 76px; padding: 5px 10px; gap: 5px; }
+  .ribbon-toolbar { min-height: 0; padding: 3px; gap: 2px; flex-wrap: wrap; }
+  .ribbon-group { padding: 1px; gap: 1px; max-width: 100%; flex-wrap: wrap; }
+  .ribbon .ribbon-button { min-width: 62px; min-height: 62px; padding: 2px 4px; gap: 2px; grid-template-rows: 26px auto; }
+  .ribbon .ribbon-button > svg { width: 24px; height: 24px; }
+  .ribbon .ribbon-button > .ribbon-label { font-size: 14px; }
+  .ribbon-fields { min-width: 0; padding: 2px; gap: 4px; }
+  .ribbon-field { gap: 4px; }
+  .ribbon-field select, .ribbon-field input { height: 27px; }
+}
+@media screen and (max-width: 1280px), screen and (max-height: 720px) {
+  .ribbon { max-height: 40dvh; overflow: auto; }
+  .main-workspace > :is(.reports-page, .match-page, .team-page, .results-page) { min-height: 260px; }
+}
+@media screen and (max-width: 1100px) {
+  .ribbon .ribbon-button { min-width: 52px; padding-inline: 2px; }
+  .ribbon .ribbon-button > .ribbon-label { font-size: 13px; }
+  .ribbon-tab { min-width: 0; }
+}
+@media screen and (max-width: 980px) {
+  .ribbon .ribbon-button { min-height: 50px; grid-template-rows: 20px auto; gap: 0; }
+  .ribbon .ribbon-button > svg { width: 20px; height: 20px; }
+  .ribbon-fields { gap: 2px; }
+  .ribbon-field select, .ribbon-field input { height: 25px; }
 }

@@ -8,7 +8,8 @@ import type { KeyboardEvent } from "react";
 
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowBigDown, ArrowBigUp, Mail, Smartphone, Printer, X } from "lucide-react";
+import { Mail, Smartphone, Printer, X } from "lucide-react";
+import SlipDirection from "../components/sales/SlipDirection";
 import { useSchedule } from "../context/ScheduleContext";
 import { getDiscountAccounts } from "../services/discountService";
 import { salesService } from "../services/salesService";
@@ -236,7 +237,7 @@ function SlipList({ date, dates, setDate, split, setSplit }: { date: string; dat
               onClick={event => event.currentTarget.focus()}
               onKeyDown={event => handleDelete(event, remove)}>
               <td>{item.matchName}</td><td>{item.teamName}</td><td>{item.type === "Body" ? "ဘော်ဒီ" : "ဂိုးပေါင်း"}</td>
-              <td>{item.direction === "up" ? <ArrowBigUp color="#bc2323" fill="#ff6258" size={18} /> : <ArrowBigDown color="#087036" fill="#30d475" size={18} />}</td>
+              <td><SlipDirection direction={item.direction} /></td>
               <td>{unitsFormat.format(item.units)}</td><td>{line}</td><td>{adjustment}</td>
               <td>{item.odd.toFixed(2)}</td><td>{item.score}</td><td>{item.commission.toFixed(2)}</td>
             </tr>;

@@ -66,7 +66,7 @@ function highestDeletedNumber(date: string) {
 interface Revision extends RecordIdentity {
   before: SavedSaleBatch;
   changedAt: string;
-  change: SlipChange;
+  change: SlipChange | { kind: "lateSale" };
 }
 
 function writeSchedule(date: string, batches: SavedSaleBatch[], history: Revision[]) {
@@ -116,6 +116,10 @@ function getHistory() {
       const { before } = revision;
       if (!before.items.length || !Number.isFinite(Date.parse(revision.changedAt))) throw new Error("Invalid slip history.");
       before.items.forEach(validateItem);
+      if (revision.change.kind === "lateSale") {
+        entries.push({ ...revision, after: undefined });
+        continue;
+      }
       entries.push({ ...revision, after: latest.get(before.id) });
       latest.set(before.id, before);
     }
@@ -170,19 +174,29 @@ function save(scheduleDate: string, items: TemporarySaleItem[], payment: string)
   const highest = existing.reduce((max, batch) => Math.max(max, batch.slipNumber ?? 0), highestDeletedNumber(scheduleDate));
   const slipNumber = highest + 1;
   if (!Number.isSafeInteger(slipNumber)) throw new Error("Slip number limit reached.");
-  const batches = [...existing, { slipNumber, id: crypto.randomUUID(), scheduleDate, savedAt: new Date().toISOString(), paidCents, items: fresh, ...actor }];
+  const batch = { slipNumber, id: crypto.randomUUID(), scheduleDate, savedAt: new Date().toISOString(), paidCents, items: fresh, ...actor };
+  const batches = [...existing, batch];
+  const late = fresh.filter(item => matches.get(item.matchId)?.end);
+  if (late.length) {
+    const before: SavedSaleBatch = { ...batch, items: late };
+    if (late.length !== fresh.length) delete before.paidCents;
+    history.push({ before, change: { kind: "lateSale" }, changedAt: batch.savedAt, ...actor });
+  }
   const balances = getBalances(batches);
   // One storage write commits the batch; UI clears drafts only after it succeeds.
   writeSchedule(scheduleDate, batches, history);
   return balances;
 }
 
-function revise(date: string, slipId: string, change: SlipChange) {
+function revise(date: string, slipId: string, change: SlipChange, expected?: TemporarySaleItem) {
   const actor = identityService.getActor();
   const { batches, history } = readSchedule(date);
   const index = batches.findIndex(batch => batch.id === slipId);
   if (index < 0) throw new Error("စလစ် ရှာမတွေ့ပါ။");
   const before = batches[index];
+  if (expected && JSON.stringify(before.items.find(item => item.id === expected.id)) !== JSON.stringify(expected)) {
+    throw new Error("စာရင်းပြောင်းလဲထားပါသည်။ ပယ်ဖျက်ပြီး ပြန်လည်ကြည့်ရှုပါ။");
+  }
   const updated = changeSlip(before, change);
   if (updated && JSON.stringify(updated) === JSON.stringify(before)) return batches;
   if (updated) {

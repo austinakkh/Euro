@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useEffect, useRef } from "react";
@@ -157,7 +157,7 @@ const otherTabs: Record<Exclude<RibbonTab, "Home">, RibbonGroup[]> = {
     ],
     [
       {
-        label: "အရောင်းစာရင်း",
+        label: "အရောင်းပြောင်း",
         path: "/reports/sales",
         icon: FilePenLine,
       },
@@ -174,7 +174,7 @@ const otherTabs: Record<Exclude<RibbonTab, "Home">, RibbonGroup[]> = {
     ],
     [
       {
-        label: "ပုံနှိပ်စက်",
+        label: "ပရင်တာ",
         path: "/settings/printer",
         icon: Printer,
       },

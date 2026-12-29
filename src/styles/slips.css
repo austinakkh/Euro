@@ -176,3 +176,10 @@
 .slip-delete-confirm footer { justify-content: center; gap: 14px; }
 .slip-delete-confirm footer button { min-width: 84px; justify-content: center; }
 .slip-delete-confirm footer button:first-child { color: #a62117; }
+
+@media screen and (max-width: 1200px) {
+  .slip-tools, .slip-toolbar-actions { flex-wrap: wrap; gap: 4px; }
+  .slip-toolbar-actions { max-width: 100%; }
+  .slip-tools select, .sale-log .slip-tools select { width: clamp(108px, 13vw, 145px); }
+  .slip-toolbar-actions button { min-width: 64px; min-height: 52px; padding: 2px 5px; }
+}

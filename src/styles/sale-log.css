@@ -1,3 +1,4 @@
+.log-snapshots > :only-child { grid-area: 1 / 1 / -1 / -1; }
 .slips-page.sale-log {
   grid-template-rows: 25px auto minmax(120px, 2fr) minmax(150px, 3fr);
   background: #c6e6f1;

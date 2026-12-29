@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 
 import { HashRouter, Routes, Route } from "react-router-dom";
 
@@ -19,6 +19,12 @@ const SalesPage = lazy(() => import("./pages/SalesPage"));
 const ResultsPage = lazy(() => import("./pages/ResultsPage"));
 const MatchPage = lazy(() => import("./pages/MatchPage"));
 const ReportsPage = lazy(() => import("./pages/ReportsPage"));
+const MatchReportPage = lazy(() => import("./pages/MatchReportPage"));
+const ExtraUnitsPage = lazy(() => import("./pages/ExtraUnitsPage"));
+const SessionPage = lazy(() => import("./pages/SessionPage"));
+const CleanupPage = lazy(() => import("./pages/CleanupPage"));
+const PrinterPage = lazy(() => import("./pages/PrinterPage"));
+const SalesChangePage = lazy(() => import("./pages/SalesChangePage"));
 const IdentitySetupPage = lazy(() => import("./pages/IdentitySetupPage"));
 
 const placeholderRoutes = [
@@ -45,10 +51,6 @@ const placeholderRoutes = [
     title: "စာတိုရန်",
   },
   {
-    path: "reports/sales",
-    title: "Sales Report",
-  },
-  {
     path: "reports/matches",
     title: "Match Report",
   },
@@ -61,36 +63,12 @@ const placeholderRoutes = [
     title: "Database",
   },
   {
-    path: "reports/customers",
-    title: "ထိုးသား စာရင်း",
-  },
-  {
-    path: "reports/competitions",
-    title: "ပြိုင်ပွဲစာရင်း",
-  },
-  {
-    path: "reports/message-extra-units",
-    title: "Message Extra Units",
-  },
-  {
-    path: "reports/session",
-    title: "Session",
-  },
-  {
     path: "settings/appearance",
     title: "Appearance",
   },
   {
-    path: "settings/printer",
-    title: "ပုံနှိပ်စက်",
-  },
-  {
     path: "settings/connection",
     title: "Set Connection",
-  },
-  {
-    path: "settings/cleanup",
-    title: "ဖိုင်ရှင်း",
   },
   {
     path: "settings/language",
@@ -133,6 +111,13 @@ export default function App() {
             <Route path="users" element={<IdentitySetupPage key="operators" kind="operators" />} />
             <Route path="computers" element={<IdentitySetupPage key="machines" kind="machines" />} />
             <Route path="reports/summary" element={<ReportsPage />} />
+            <Route path="reports/customers" element={<ReportsPage key="bettor" bettor />} />
+            <Route path="reports/competitions" element={<MatchReportPage key={scheduleDate} />} />
+            <Route path="reports/message-extra-units" element={<ExtraUnitsPage key={scheduleDate} />} />
+            <Route path="reports/session" element={<SessionPage />} />
+            <Route path="settings/cleanup" element={<CleanupPage />} />
+            <Route path="settings/printer" element={<PrinterPage />} />
+            <Route path="reports/sales" element={<SalesChangePage key={scheduleDate} />} />
 
             <Route path="leagues" element={<LeaguePage />} />
 

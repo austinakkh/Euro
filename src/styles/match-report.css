@@ -1,0 +1,88 @@
+.match-report {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 300px;
+  background: #edf6fb;
+  color: #19384f;
+  font: 13px "Myanmar Text", "Segoe UI", sans-serif;
+}
+.match-report form, .match-report label, .match-report button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.match-report form {
+  padding: 9px;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: linear-gradient(#f9fdff, #d5ecfa);
+  border-bottom: 1px solid #91bcd7;
+}
+.match-report label { white-space: nowrap; max-width: 100%; }
+.match-report select, .match-report button {
+  border: 1px solid #87afc9;
+  border-radius: 3px;
+  color: inherit;
+  background: white;
+  height: 30px;
+  padding: 2px 7px;
+}
+.match-report select { width: clamp(112px, 12vw, 160px); min-width: 0; }
+.match-report label:nth-child(2) select { width: clamp(180px, 24vw, 330px); }
+.match-report button {
+  height: 40px;
+  font-weight: 600;
+  background: linear-gradient(#e6f7ff, #87c7ec);
+}
+.match-report form button:first-of-type { background: linear-gradient(#fff4df, #f3b366); }
+.match-report form button:last-child svg, .match-report [role=alert] { color: #ac2733; }
+.match-report button:disabled { opacity: .55; cursor: default; }
+.match-report button:enabled:hover { border-color: #186597; box-shadow: inset 0 0 0 1px #fff; }
+.match-report-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 1200px);
+  padding: 4px;
+}
+.match-report-side {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-height: 0;
+  border: 1px solid #89b8da;
+  background: white;
+}
+.match-report h2, .match-report th, .match-report footer, .match-report td:first-child {
+  background: linear-gradient(#def4ff, #8bc9ec);
+  text-align: center;
+}
+.match-report h2, .match-report footer { margin: 0; padding: 4px; font: inherit; font-weight: 600; }
+.match-report-scroll { overflow: auto; }
+.match-report table { width: 100%; min-width: 380px; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.match-report th, .match-report td { height: 27px; padding: 1px 4px; border: solid #c4d9e7; border-width: 0 1px 1px 0; white-space: nowrap; }
+.match-report th { position: sticky; top: 0; }
+.match-report td { text-align: right; }
+.match-report td:first-child { width: 16px; padding: 0; color: #16538c; }
+.match-report td:nth-child(2), .match-report td:nth-child(5) { text-align: left; }
+.match-report td:nth-child(2) { width: 26%; white-space: normal; overflow-wrap: anywhere; }
+.match-report td:nth-child(3) { width: 28px; text-align: center; }
+.match-report td svg { vertical-align: middle; }
+.match-report tr[tabindex] { cursor: pointer; }
+.match-report tr.active { background: #175cb9; color: white; }
+.match-report footer { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.match-report .slip-pager { position: static; display: flex; align-items: center; gap: 4px; }
+.match-report footer button { height: 24px; padding: 2px; }
+.match-extra { min-height: 44px; text-align: center; font: 500 21px/44px "Segoe UI", sans-serif; color: #05777e; background: #f3faff; }
+@media (max-width: 950px) {
+  .match-report { font-size: 12px; }
+  .match-report form { gap: 5px; padding: 5px; }
+  .match-report form button { height: 34px; padding-inline: 4px; }
+  .match-report form svg { width: 18px; }
+  .match-report th, .match-report td { padding-inline: 2px; }
+}
+@media (max-width: 740px) {
+  .match-report-pair { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(220px, 1fr); overflow: auto; }
+}

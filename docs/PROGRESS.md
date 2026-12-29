@@ -589,3 +589,52 @@ Status: Completed
 - Commission inputs display 0 for missing or cleared rates. Verified legacy blanks, saved zero rates, full sale amounts, Body and Goal slip transfers and Daily Sales totals. Commission and report checks, lint and production build passed.
 
 - Win Lose now lists $CASH first and other accounts alphabetically. Verified numbering across dates, slip range filters and preserved slip numbers. Report checks, lint and production build passed.
+
+### Late sales in Sale Log
+Staff can mark matches ended in Results. Subsequent saves appear under အချိန်ကျော်မှထပ်ထည့်ထားသောပွဲစဥ်များ in ပြင်ဖျက်မှတ်တမ်း. Existing sales are unchanged.
+
+### Automatic End marks
+Confirming တွက်ရန် checks End for scored fixtures, including explicitly entered zeroes. Untouched rows stay open on repeated calculations.
+
+### Report date ranges
+All report headings use an em space before “to” in preview, print and PDF.
+
+The detail report label and printed heading now read အလျှော်စာရင်း.
+
+### ထိုးသားစာရင်း
+Added a paginated, printable line report with date and customer filters, direction arrows and selectable rows.
+
+ထိုးသားစာရင်း uses filled direction icons in the grid and printed report.
+
+Down arrows use blue across Sales, Slips, Sale Log and reports to distinguish direction from a win.
+
+### Laptop layouts
+Compacted the ribbon, Sales, Slips and report filters. Match and team controls wrap, and the Results website remains available on narrow screens. Checked control bounds in Edge on 11 routes at 1366×768, 1280×620, 1152×648, 1024×600, 900×540 and 800×520 with a fresh profile.
+
+### ပြိုင်ပွဲစာရင်း
+Added date, fixture and market filters, two paginated sales tables, unit totals and the difference under the larger side.
+
+The ribbon keeps a 132px field width in compact mode so the full schedule date fits beside the dropdown arrow.
+
+Wide windows above 1280 CSS pixels retain desktop ribbon sizing even at low heights. Short windows keep workspace scrolling.
+
+### Message Extra Units
+Added the scheduled match checklist, live message preview, copy action and PhoneNo dialog. Both send actions prepare a draft for the device SMS handler. Delivery requires a compatible app and user confirmation.
+
+### Reports Session
+Added the current machine, operator, login date and time, confirmed End Session and a separate Exit button. Older sessions display a dash until the next login.
+
+Logout warning text wraps inside the dialog even when opened from the single-line session badge.
+
+Logout warns about unsaved sales only while temporary sales rows remain. Saving or removing the last row restores the standard confirmation.
+
+### အရောင်းပြောင်း
+Renamed the Reports ribbon entry and added a paginated sale detail grid with match, market, account and local save time filters. The selected row supports inline changes, cancellation and audited saving.
+
+### Settings ဖိုင်ရှင်း
+Added the Clean Database dialog with schedule range selectors, range validation, file browsing and close controls. Cleanup, additional options and restore are disabled pending their business rules and backup format.
+
+Renamed the Settings printer button and page title to ပရင်တာ.
+
+### Settings ပရင်တာ
+Added the Printer Setting dialog, eleven configurable slip fields, per-field fonts, company name and position settings. Update stores local receipt preferences. Physical printer selection remains in the print dialog.

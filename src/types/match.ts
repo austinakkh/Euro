@@ -12,5 +12,6 @@
   close: boolean;
   homeFavorite?: boolean;
   homeGoals?: number;
+  scoreEntered?: boolean;
   awayGoals?: number;
 }

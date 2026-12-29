@@ -1,0 +1,70 @@
+.cleanup-dialog {
+  width: 446px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 0;
+  border: 2px solid #389ec9;
+  border-radius: 3px;
+  background: #f5f9fc;
+  color: #16304b;
+  box-shadow: 0 10px 30px #142c4940;
+  font: 14px "Segoe UI", "Myanmar Text", sans-serif;
+}
+.cleanup-dialog::backdrop { background: linear-gradient(#12213a1a, #24345566 45%, #43537826); }
+.cleanup-dialog header, .cleanup-dialog button, .cleanup-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cleanup-dialog header {
+  justify-content: space-between;
+  padding: 4px 6px 4px 9px;
+  background: linear-gradient(#4ab9ea, #1166b0);
+  color: white;
+}
+.cleanup-dialog :is(h1, h2) { margin: 0; font-size: 15px; font-weight: 600; }
+.cleanup-dialog button {
+  justify-content: center;
+  border: 1px solid #86b8d4;
+  border-radius: 3px;
+  background: linear-gradient(#f5fcff, #a9daf4);
+  font-weight: 600;
+  color: inherit;
+}
+.cleanup-dialog button:enabled:hover { border-color: #12679e; }
+.cleanup-dialog button:disabled { opacity: .72; cursor: not-allowed; }
+.cleanup-dialog header button { padding: 2px; color: white; background: #aa2a32; border-color: #ecafad; }
+.cleanup-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 13px; }
+.cleanup-dates label { padding-top: 4px; background: #171e31; color: white; text-align: center; }
+.cleanup-dialog select, .cleanup-dialog input[readonly] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 3px 6px;
+  border: 1px solid #91bbd5;
+  background: white;
+  color: #172f46;
+}
+.cleanup-dates select { margin-top: 4px; }
+.cleanup-dialog [role=alert] { color: #a61e28; margin: 0 13px 8px; }
+.cleanup-actions { padding: 0 13px 13px; }
+.cleanup-actions button { min-height: 54px; width: 32%; }
+.cleanup-actions svg { color: #bd202a; }
+.cleanup-actions button:first-child { width: 42px; min-height: 32px; margin-right: auto; }
+.cleanup-dialog section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 94px;
+  gap: 10px;
+  padding: 10px 13px 14px;
+  background: #d6f3f6;
+  border-top: 1px solid #a8dce6;
+}
+.cleanup-dialog h2 { grid-column: 1 / -1; }
+.cleanup-dialog section button { min-height: 36px; }
+@media (max-width: 410px) {
+  .cleanup-dates, .cleanup-actions { gap: 6px; padding-inline: 6px; }
+  .cleanup-actions button { width: 37%; gap: 4px; }
+  .cleanup-actions svg { width: 22px; }
+}

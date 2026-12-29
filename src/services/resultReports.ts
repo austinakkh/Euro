@@ -50,9 +50,12 @@ export function enableResultReports(date: string) {
     if (![homeGoals, awayGoals].every(value => Number.isSafeInteger(value) && value >= 0)) {
       throw new Error("ဂိုးအရေအတွက်ကို သုညနှင့်အထက် ကိန်းပြည့် ထည့်သွင်းပါ။");
     }
-    if (match.homeGoals === homeGoals && match.awayGoals === awayGoals) return match;
+    // Earlier calculations also stored untouched rows as 0-0.
+    const scoreEntered = match.scoreEntered ?? (homeGoals > 0 || awayGoals > 0);
+    const end = match.end || scoreEntered;
+    if (match.homeGoals === homeGoals && match.awayGoals === awayGoals && match.end === end) return match;
     changed = true;
-    return { ...match, homeGoals, awayGoals };
+    return { ...match, homeGoals, awayGoals, end, scoreEntered };
   });
   const accounts = new Set(salesService.getBySchedule(date).flatMap(slip => slip.items.map(item => item.accountId)));
   const winningFees: Record<string, number> = {};
@@ -64,9 +67,14 @@ export function enableResultReports(date: string) {
   }
   // Calculate confirms displayed scores and the account's currently configured fee.
   if (changed) matchService.saveAll(prepared);
-  localStorage.setItem(prefix + date, JSON.stringify({
-    matches: snapshot(prepared.filter(match => match.scheduleDate === date)), winningFees, cashDetailFee,
-  }));
+  try {
+    localStorage.setItem(prefix + date, JSON.stringify({
+      matches: snapshot(prepared.filter(match => match.scheduleDate === date)), winningFees, cashDetailFee,
+    }));
+  } catch (error) {
+    if (changed) matchService.saveAll(matches);
+    throw error;
+  }
 }
 
 export function hasCalculatedResults(date: string) {
